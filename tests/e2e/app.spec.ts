@@ -1,5 +1,5 @@
 import type { ChildProcess } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
@@ -218,13 +218,18 @@ test('signs in to OpenRouter, keeps the key, and lets go of it', async ({ launch
     await expect(first.page.getByText('sent over the internet')).toBeVisible();
     expect(await axe(first.page)).toEqual([]);
     expect(await first.page.content()).not.toContain(GOOD_KEY);
+    const { saved } = await first.page.evaluate(() => window.api.openRouter.status());
     await quit(first.app);
-    expect(readFileSync(join(userData, 'secrets.bin')).includes(GOOD_KEY)).toBe(false);
+    // Without a keyring, as in Linux CI, a key is saved only when the person asks for it.
+    const file = join(userData, 'secrets.bin');
+    expect(existsSync(file)).toBe(saved);
+    if (saved) expect(readFileSync(file).includes(GOOD_KEY)).toBe(false);
 
     const { page } = await launch(servers);
-    const { saved } = await page.evaluate(() => window.api.openRouter.status());
-    // Without a keyring, as in Linux CI, a key is saved only when the person asks for it.
-    if (!saved) return;
+    if (!saved) {
+      await expect(page.getByRole('button', { name: 'Connect an AI' })).toBeVisible();
+      return;
+    }
     await page.getByRole('button', { name: 'AI settings' }).click();
     await page.getByRole('button', { name: 'Disconnect' }).click();
     await expect(page.getByText('No AI is connected yet.')).toBeVisible();
