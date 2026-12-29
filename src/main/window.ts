@@ -33,7 +33,11 @@ export function refusePermissions(): void {
 }
 
 /** Opens the main window. `loaded` rejects when the interface can't be loaded. */
-export function createWindow(options: { devServerUrl: string | undefined; stateFile: string }): {
+export function createWindow(options: {
+  devServerUrl: string | undefined;
+  stateFile: string;
+  preloadFile: string;
+}): {
   window: BrowserWindow;
   loaded: Promise<void>;
 } {
@@ -53,6 +57,7 @@ export function createWindow(options: { devServerUrl: string | undefined; stateF
     // macOS and Windows show the app's own icon; Linux needs it on the window.
     ...(process.platform === 'linux' && { icon: join(icons, 'window.png') }),
     webPreferences: {
+      preload: options.preloadFile,
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
@@ -69,9 +74,14 @@ export function createWindow(options: { devServerUrl: string | undefined; stateF
     if (!window.isDestroyed() && crashes.mayReload(reason)) window.webContents.reload();
   });
 
+  // A page still loading fails as soon as its window closes, before the window counts as destroyed.
+  let closing = false;
+  window.once('close', () => {
+    closing = true;
+  });
   const loaded = window.loadURL(options.devServerUrl ?? APP_URL).catch((error: unknown) => {
     // Closing the window while it loads is not a failure.
-    if (!window.isDestroyed()) throw error;
+    if (!closing && !window.isDestroyed()) throw error;
   });
   return { window, loaded };
 }

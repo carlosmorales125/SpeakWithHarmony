@@ -74,15 +74,17 @@ The repository is named `SpeakWithHarmony`. It is public, under the same AGPL-3.
 | 2. Conversation | Typed chat through OpenRouter, Ollama or LM Studio | The same lesson works with each one, and continues after a restart |
 | 3. Voice | She speaks, her lips follow, she listens, and she can be interrupted | A full spoken lesson works offline with a local model |
 | 4. Teaching | Teaching methods, a planner that finds what works for each learner, and progress in speaking, reading and writing | Next day's lesson uses what was learned the day before |
-| 5. First-time setup | Choose a language, connect an AI, test the microphone | A new person reaches their first conversation without help |
+| 5. First-time setup | Choose the language you speak and the one to learn (built in milestone 2), connect an AI, test the microphone | A new person reaches their first conversation without help |
 | 6. Launch | Installers, website, legal texts, interface translations | Version 1.0 can be downloaded from Harmony's site |
+
+The design for milestone 2 is in [conversation.md](conversation.md).
 
 ### What milestone 1 left
 
 - The window, her moving face and a silent greeting (`src/`), unit tests, tests of the real window, and a CI workflow started by hand.
 - The first version's page is in `prototype/` and the code that paints her is in `art/`. See [face.md](face.md).
 - Tests passed on Windows and Linux. The first macOS run was still waiting for a machine on 2026-12-29.
-- Not copied from Alex yet: the worker process, the database, the tray and updates. `src/worker` and `legal` don't exist yet, and `site` holds only icons.
+- Not copied from Alex yet: the tray and updates. The worker process and database came with milestone 2. `legal` doesn't exist yet, and `site` holds only icons.
 
 ## Marketing site
 

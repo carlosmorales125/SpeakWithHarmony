@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HarmonyFace } from '@/components/harmony-face';
+import { StorageNotice } from '@/components/storage-notice';
 
 export function App() {
   const { t } = useTranslation();
@@ -30,6 +31,7 @@ export function App() {
           {greeted && t('home.greeting')}
         </p>
         <p className="text-soft">{t('home.soon')}</p>
+        <StorageNotice />
       </div>
     </main>
   );

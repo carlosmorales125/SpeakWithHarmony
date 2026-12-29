@@ -3,6 +3,10 @@
     "label": "Harmony, a painted woman with brown hair, a crown of roses, a plum veil and a gold halo",
     "failed": "Harmony's face can't be drawn on this computer."
   },
+  "storage": {
+    "locked": "Harmony can't unlock your saved lessons right now. Nothing was deleted, but this conversation won't be saved. Unlock your keychain or keyring, then open Harmony again.",
+    "error": "Harmony can't open your saved lessons. Nothing was deleted, but this conversation won't be saved."
+  },
   "home": {
     "title": "Harmony",
     "lead": "Your language tutor, face to face.",

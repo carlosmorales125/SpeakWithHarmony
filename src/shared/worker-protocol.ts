@@ -1,0 +1,28 @@
+import { z } from 'zod';
+
+/** A key for a server the user set up. It must reach only the address it was entered for. */
+export const localServerKeySchema = z.object({ address: z.url(), key: z.string().min(1) });
+export type LocalServerKey = z.infer<typeof localServerKeySchema>;
+
+/** Held in memory only. Never log these or send them to the renderer. */
+export const secretsSchema = z.object({
+  openRouterKey: z.string().nullable(),
+  localServerKey: localServerKeySchema.nullable(),
+});
+export type Secrets = z.infer<typeof secretsSchema>;
+
+/** What main can ask the worker. */
+export const workerMethods = {
+  ping: { input: z.void(), output: z.object({ pid: z.number() }) },
+  'secrets:set': { input: secretsSchema, output: z.void() },
+  shutdown: { input: z.void(), output: z.void() },
+};
+
+export const workerEvents = { ready: z.object({}) };
+
+export const workerStatusSchema = z.object({
+  state: z.enum(['starting', 'running', 'restarting', 'stopped']),
+  /** How many times the worker has been restarted since the app opened. */
+  restarts: z.number(),
+});
+export type WorkerStatus = z.infer<typeof workerStatusSchema>;
