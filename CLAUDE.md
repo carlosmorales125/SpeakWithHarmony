@@ -16,5 +16,5 @@ You have access to Carlos's Cloudflare account through Wrangler, and you set up 
 - Before pushing: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`. The CI workflow runs the same on macOS, Windows and Linux; start it by hand.
 - No text in components: it comes from `src/renderer/src/locales/`. Use logical classes (`ms-2`, not `ml-2`), since Arabic reads right to left.
 - Never loosen the content security policy in `src/main/security.ts` to make something work.
-- Built so far: milestone 1, the window with her moving face, and step 1 of milestone 2: the worker process, encrypted database, key storage and typed messaging. No AI, voice or teaching yet.
+- Built so far: milestone 1, the window with her moving face, and steps 1 and 2 of milestone 2: the worker process, encrypted database, key storage, typed messaging, and connecting OpenRouter, Ollama, LM Studio or another server. She can't chat, speak or teach yet.
 - After changing `src/main/db/schema.ts`, run `pnpm db:generate`. Never edit a migration that has shipped.

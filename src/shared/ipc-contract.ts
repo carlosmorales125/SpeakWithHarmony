@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { settingsPatchSchema, settingsSchema } from './settings';
+import { LOCAL_SERVER_KINDS } from './local-server';
+import { modelOverviewSchema } from './models';
+import {
+  connectInputSchema,
+  openRouterResultSchema,
+  openRouterStatusSchema,
+  saveKeyInputSchema,
+} from './openrouter';
+import { settingsSchema, windowPatchSchema } from './settings';
 import { workerStatusSchema } from './worker-protocol';
 
 export const appStatusSchema = z.object({
@@ -11,11 +19,47 @@ export const appStatusSchema = z.object({
 });
 export type AppStatus = z.infer<typeof appStatusSchema>;
 
+/** The only pages the window can open in the browser. */
+export const EXTERNAL_LINKS = {
+  openRouterKeys: 'https://openrouter.ai/settings/keys',
+  openRouterPrivacy: 'https://openrouter.ai/settings/privacy',
+  ollama: 'https://ollama.com/download',
+  lmStudio: 'https://lmstudio.ai/download',
+} as const;
+export type ExternalLink = keyof typeof EXTERNAL_LINKS;
+
 /** Everything the window can ask main. Both directions are checked. */
 export const ipcContract = {
   'app:status': { input: z.void(), output: appStatusSchema },
   'settings:get': { input: z.void(), output: settingsSchema },
-  'settings:set': { input: settingsPatchSchema, output: settingsSchema },
+  'settings:set': { input: windowPatchSchema, output: settingsSchema },
+  'app:openLink': {
+    input: z.enum(Object.keys(EXTERNAL_LINKS) as [ExternalLink, ...ExternalLink[]]),
+    output: z.void(),
+  },
+  'openrouter:status': { input: z.void(), output: openRouterStatusSchema },
+  /** Resolves when the user has finished in the browser, which can take minutes. */
+  'openrouter:connect': { input: connectInputSchema, output: openRouterResultSchema },
+  'openrouter:cancelConnect': { input: z.void(), output: z.void() },
+  'openrouter:saveKey': { input: saveKeyInputSchema, output: openRouterResultSchema },
+  /** Reads the account again, for the free replies left today. */
+  'openrouter:check': { input: z.void(), output: openRouterResultSchema },
+  'openrouter:removeKey': { input: z.void(), output: openRouterStatusSchema },
+  'models:overview': { input: z.void(), output: modelOverviewSchema },
+  /** Looks for model servers on their usual addresses on this computer. */
+  'models:detectLocal': {
+    input: z.void(),
+    output: z.array(z.object({ kind: z.enum(['ollama', 'lmstudio']), address: z.string() })),
+  },
+  'models:setLocalServer': {
+    /** Leave `key` out to keep the current one. */
+    input: z.strictObject({
+      kind: z.enum(LOCAL_SERVER_KINDS),
+      address: z.string().max(500),
+      key: z.string().max(500).optional(),
+    }),
+    output: z.enum(['ok', 'invalid', 'needs_https']),
+  },
 };
 export type IpcChannel = keyof typeof ipcContract;
 export type IpcInput<C extends IpcChannel> = z.infer<(typeof ipcContract)[C]['input']>;

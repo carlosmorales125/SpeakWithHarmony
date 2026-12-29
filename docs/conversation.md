@@ -1,6 +1,6 @@
 # Milestone 2: typed conversation
 
-Status: approved by Carlos on 2026-12-29. Step 1 is built, the rest is not.
+Status: approved by Carlos on 2026-12-29. Steps 1 and 2 are built, the rest is not.
 
 **Goal:** someone picks the language they speak and the one they want to learn, connects an AI and types with Harmony. Her replies arrive line by line with translations, and her lips and mood follow. After closing and reopening the app, the lesson continues.
 
@@ -37,6 +37,13 @@ The model judges the learner's level from the chat. Words due for review come wi
 - Both are in every tutor request. These texts exist in all 31 known languages: the two questions, the greeting's explanations and the prepared guardrail lines.
 - If no AI is connected, the chat asks for one before the first message.
 - Milestone 5 builds the full guided setup around these two questions.
+
+## Which AI answers
+
+- Harmony picks a model until the person does: a local one if a local server is set up, otherwise a free OpenRouter one. She never picks one that costs money, is too big for the computer, or is a local model known to pass text on to the internet.
+- A model needs room for 4,000 tokens, because LM Studio loads models with 4,096 by default. Ollama is asked for 8,192.
+- Other servers don't say which answer formats they accept, so only the prompt asks for the format. Alex tests each model instead, which costs requests.
+- The free models tried first are in `src/main/services/model-defaults.ts`. Check them against OpenRouter's list before each release.
 
 ## Changing languages later
 

@@ -1,10 +1,18 @@
 import { join } from 'node:path';
-import { app, BrowserWindow, dialog, ipcMain } from 'electron';
+import { totalmem } from 'node:os';
+import { app, BrowserWindow, dialog, ipcMain, net, shell } from 'electron';
+import { EXTERNAL_LINKS } from '@shared/ipc-contract';
+import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { looksEncrypted } from './db/encryption';
 import { createIpcRegistrar } from './ipc/register';
-import { isAppUrl } from './security';
+import { isAppUrl, isSafeExternalUrl } from './security';
+import { callbackPage } from './services/callback-page';
 import { electronVault } from './services/electron-vault';
+import { LocalModels } from './services/local-models';
+import { ModelCatalog } from './services/model-catalog';
+import { ModelService } from './services/model-service';
+import { OpenRouterService } from './services/openrouter-service';
 import { SecretsService } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
@@ -14,6 +22,22 @@ import { createWindow, lockDownWebContents, refusePermissions } from './window';
 
 // Only a development copy may load its page from the dev server.
 const devServerUrl = app.isPackaged ? undefined : process.env.ELECTRON_RENDERER_URL;
+
+/** Tests use stand-ins on this computer, so they never reach the real ones. */
+const testAddress = (name: string) => (app.isPackaged ? undefined : process.env[name]);
+
+function focusWindow(): void {
+  const window = BrowserWindow.getAllWindows()[0];
+  if (!window) return;
+  if (window.isMinimized()) window.restore();
+  window.show();
+  window.focus();
+}
+
+async function openInBrowser(url: string): Promise<void> {
+  if (!isSafeExternalUrl(url)) throw new Error('Refused to open an address');
+  await shell.openExternal(url);
+}
 
 function fail(error: unknown): void {
   console.error(error);
@@ -52,6 +76,36 @@ async function start(): Promise<void> {
     }),
   });
 
+  // Electron's fetch follows the system's proxy settings. Node's doesn't.
+  const fetch = (url: string, init: RequestInit) => net.fetch(url, init);
+  const openRouterUrl = testAddress('HARMONY_OPENROUTER_URL') ?? 'https://openrouter.ai';
+  const refreshSecrets = () => void worker.refreshSecrets();
+  const openRouter = new OpenRouterService({
+    baseUrl: openRouterUrl,
+    fetch,
+    secrets,
+    openBrowser: openInBrowser,
+    callbackPage,
+    onChange: refreshSecrets,
+  });
+  const local = new LocalModels({
+    fetch,
+    totalMemory: totalmem(),
+    defaults: {
+      ollama: testAddress('HARMONY_OLLAMA_URL') ?? DEFAULT_ADDRESSES.ollama,
+      lmstudio: testAddress('HARMONY_LMSTUDIO_URL') ?? DEFAULT_ADDRESSES.lmstudio,
+    },
+  });
+  const models = new ModelService({
+    openRouterUrl,
+    settings: { get: () => settings.get(), update: (patch) => settings.update(patch) },
+    isConnected: () => secrets.openRouterKey !== null,
+    catalog: new ModelCatalog({ baseUrl: openRouterUrl, fetch }),
+    local,
+    secrets,
+    onSecretsChange: refreshSecrets,
+  });
+
   // Only the app's own page, in its main frame, may ask for anything.
   const handle = createIpcRegistrar(
     ipcMain,
@@ -67,6 +121,22 @@ async function start(): Promise<void> {
   }));
   handle('settings:get', () => settings.get());
   handle('settings:set', (patch) => settings.update(patch));
+
+  handle('app:openLink', (link) => openInBrowser(EXTERNAL_LINKS[link]));
+  handle('openrouter:status', () => openRouter.status());
+  handle('openrouter:connect', async (input) => {
+    const result = await openRouter.connect(input);
+    // The user is still in the browser; bring them back to see how it went.
+    if (result.ok || result.reason !== 'cancelled') focusWindow();
+    return result;
+  });
+  handle('openrouter:cancelConnect', () => openRouter.cancelConnect());
+  handle('openrouter:saveKey', (input) => openRouter.saveKey(input));
+  handle('openrouter:check', () => openRouter.check());
+  handle('openrouter:removeKey', () => openRouter.removeKey());
+  handle('models:overview', () => models.overview());
+  handle('models:detectLocal', () => local.detect());
+  handle('models:setLocalServer', (input) => models.setLocalServer(input));
 
   let stopped = false;
   app.on('will-quit', (event) => {
@@ -93,13 +163,7 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   registerAppScheme();
   lockDownWebContents(devServerUrl);
-  app.on('second-instance', () => {
-    const window = BrowserWindow.getAllWindows()[0];
-    if (!window) return;
-    if (window.isMinimized()) window.restore();
-    window.show();
-    window.focus();
-  });
+  app.on('second-instance', focusWindow);
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
   });

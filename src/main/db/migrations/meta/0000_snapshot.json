@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "953630b3-e5ae-4182-8cd9-1a737079534e",
+  "id": "cb76df44-84aa-4242-8884-43d77c0bd6b5",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "lessons": {
@@ -112,52 +112,6 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
-    "model_capabilities": {
-      "name": "model_capabilities",
-      "columns": {
-        "server": {
-          "name": "server",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "model": {
-          "name": "model",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "structured": {
-          "name": "structured",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "checked_at": {
-          "name": "checked_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "model_capabilities_server_model_pk": {
-          "columns": [
-            "server",
-            "model"
-          ],
-          "name": "model_capabilities_server_model_pk"
-        }
-      },
       "uniqueConstraints": {},
       "checkConstraints": {}
     },

@@ -4,6 +4,12 @@ import { z } from 'zod';
 export const localServerKeySchema = z.object({ address: z.url(), key: z.string().min(1) });
 export type LocalServerKey = z.infer<typeof localServerKeySchema>;
 
+/** The key, if it was entered for the server at `address`. */
+export function keyFor(address: string, saved: LocalServerKey | null | undefined): string | null {
+  if (!saved) return null;
+  return URL.parse(saved.address)?.origin === URL.parse(address)?.origin ? saved.key : null;
+}
+
 /** Held in memory only. Never log these or send them to the renderer. */
 export const secretsSchema = z.object({
   openRouterKey: z.string().nullable(),

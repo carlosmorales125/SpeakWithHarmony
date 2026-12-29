@@ -17,14 +17,6 @@ CREATE TABLE `llm_usage` (
 	`created_at` integer NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE `model_capabilities` (
-	`server` text NOT NULL,
-	`model` text NOT NULL,
-	`structured` text NOT NULL,
-	`checked_at` integer NOT NULL,
-	PRIMARY KEY(`server`, `model`)
-);
---> statement-breakpoint
 CREATE TABLE `settings` (
 	`key` text PRIMARY KEY NOT NULL,
 	`value_json` text NOT NULL

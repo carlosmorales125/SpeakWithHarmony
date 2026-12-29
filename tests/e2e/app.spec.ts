@@ -1,3 +1,4 @@
+import type { ChildProcess } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -9,6 +10,8 @@ import {
   type ElectronApplication,
   type Page,
 } from '@playwright/test';
+import { startModelServer } from '../fixtures/local-server';
+import { GOOD_KEY, startOpenRouterStub } from '../fixtures/openrouter-server';
 
 interface Harmony {
   app: ElectronApplication;
@@ -16,9 +19,12 @@ interface Harmony {
   problems: string[];
 }
 
+/** Kept from the start: Playwright forgets the process as soon as it ends. */
+const processes = new WeakMap<ElectronApplication, ChildProcess>();
+
 /** Quits the way a user does, so the worker stops and the database closes. */
 async function quit(app: ElectronApplication): Promise<void> {
-  const child = app.process();
+  const child = processes.get(app)!;
   if (child.exitCode !== null || child.signalCode !== null) return;
   const ended = new Promise((done) => child.once('exit', done));
   void app.evaluate(({ app: harmony }) => void setTimeout(() => harmony.quit(), 0)).catch(() => {});
@@ -28,10 +34,23 @@ async function quit(app: ElectronApplication): Promise<void> {
   expect(child.exitCode).toBe(0);
 }
 
+/** Nothing listens here, so a test never reaches the real OpenRouter or the developer's own AI. */
+const NO_SERVERS = {
+  HARMONY_OPENROUTER_URL: 'http://127.0.0.1:9',
+  HARMONY_OLLAMA_URL: 'http://127.0.0.1:9',
+  HARMONY_LMSTUDIO_URL: 'http://127.0.0.1:9',
+};
+const inherited = () =>
+  Object.fromEntries(
+    Object.entries(process.env).filter(
+      (entry): entry is [string, string] => entry[1] !== undefined,
+    ),
+  );
+
 /** Every launch in one test shares the same user data folder. */
 const test = base.extend<{
   userData: string;
-  launch: () => Promise<Harmony>;
+  launch: (servers?: Record<string, string>) => Promise<Harmony>;
   harmony: Harmony;
 }>({
   // eslint-disable-next-line no-empty-pattern
@@ -42,8 +61,9 @@ const test = base.extend<{
   },
   launch: async ({ userData }, use) => {
     const running = new Set<ElectronApplication>();
-    await use(async () => {
+    await use(async (servers) => {
       const app = await _electron.launch({
+        env: { ...inherited(), ...NO_SERVERS, ...servers },
         args: [
           '.',
           `--user-data-dir=${userData}`,
@@ -54,6 +74,7 @@ const test = base.extend<{
           ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
         ],
       });
+      processes.set(app, app.process());
       running.add(app);
       app.once('close', () => running.delete(app));
       const page = await app.firstWindow();
@@ -146,7 +167,7 @@ test('keeps what it saves after a restart, encrypted', async ({ launch, userData
   expect(start === 'SQLite format 3').toBe(!encrypted);
 
   const second = await launch();
-  expect(await second.page.evaluate(() => window.api.settings.get())).toEqual({
+  expect(await second.page.evaluate(() => window.api.settings.get())).toMatchObject({
     known_language: null,
     learning_language: 'ja',
   });
@@ -167,4 +188,88 @@ test('says so when the saved lessons cannot be opened, and leaves the file', asy
   const { page } = await launch();
   await expect(page.getByRole('alert')).toContainText('Nothing was deleted');
   expect(readFileSync(file).equals(before)).toBe(true);
+});
+
+const axe = async (page: Page) =>
+  (await new AxeBuilder({ page }).setLegacyMode().analyze()).violations.map(({ id }) => id);
+
+test('signs in to OpenRouter, keeps the key, and lets go of it', async ({ launch, userData }) => {
+  const stub = await startOpenRouterStub();
+  try {
+    const servers = { HARMONY_OPENROUTER_URL: stub.url };
+    const first = await launch(servers);
+    // Stands in for the browser: remembers the page instead of opening it.
+    await first.app.evaluate(({ shell }) => {
+      shell.openExternal = (url) => {
+        (globalThis as { opened?: string }).opened = url;
+        return Promise.resolve();
+      };
+    });
+    await first.page.getByRole('button', { name: 'Connect an AI' }).click();
+    await first.page.getByRole('button', { name: 'Sign in to OpenRouter' }).click();
+    await expect(first.page.getByText('Finish signing in in your browser.')).toBeVisible();
+    const opened = () => first.app.evaluate(() => (globalThis as { opened?: string }).opened);
+    await expect.poll(opened).toContain('/auth?');
+    expect(await stub.approve((await opened())!)).toContain('Harmony is connected');
+
+    await expect(first.page.getByText('key ending in beef')).toBeVisible();
+    await expect(first.page.getByText('47 of 50 free replies left today.')).toBeVisible();
+    await expect(first.page.getByText('Using Z.ai: GLM 5.3 (free)')).toBeVisible();
+    await expect(first.page.getByText('sent over the internet')).toBeVisible();
+    expect(await axe(first.page)).toEqual([]);
+    expect(await first.page.content()).not.toContain(GOOD_KEY);
+    await quit(first.app);
+    expect(readFileSync(join(userData, 'secrets.bin')).includes(GOOD_KEY)).toBe(false);
+
+    const { page } = await launch(servers);
+    const { saved } = await page.evaluate(() => window.api.openRouter.status());
+    // Without a keyring, as in Linux CI, a key is saved only when the person asks for it.
+    if (!saved) return;
+    await page.getByRole('button', { name: 'AI settings' }).click();
+    await page.getByRole('button', { name: 'Disconnect' }).click();
+    await expect(page.getByText('No AI is connected yet.')).toBeVisible();
+  } finally {
+    await stub.close();
+  }
+});
+
+test('finds Ollama, uses a model that fits, and lets the person pick', async ({ launch }) => {
+  const server = await startModelServer();
+  try {
+    const servers = { HARMONY_OLLAMA_URL: server.url };
+    const { page, problems } = await launch(servers);
+    await page.getByRole('button', { name: 'Connect an AI' }).click();
+    await page.getByRole('button', { name: 'Use Ollama' }).click();
+    await expect(page.getByText('Using llama3.2')).toBeVisible();
+    await expect(page.getByText('stays on this computer')).toBeVisible();
+    await page.getByRole('radio', { name: /^huge/ }).check();
+    await expect(page.getByText('Using huge')).toBeVisible();
+    expect(await page.evaluate(() => window.api.settings.get())).toMatchObject({
+      model: { provider: 'local', model: 'huge:latest' },
+    });
+    expect(await axe(page)).toEqual([]);
+    expect(problems).toEqual([]);
+  } finally {
+    await server.close();
+  }
+});
+
+test('connects LM Studio by address, and says what is wrong with a bad one', async ({
+  harmony: { page },
+}) => {
+  const server = await startModelServer();
+  server.state.speaks.ollama = false;
+  try {
+    await page.getByRole('button', { name: 'Connect an AI' }).click();
+    await page.getByLabel('Program').selectOption('lmstudio');
+    await page.getByLabel('Address').fill('http://ai.example.com');
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('https');
+    await page.getByLabel('Address').fill(server.url);
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await expect(page.getByText('Connected.')).toBeVisible();
+    await expect(page.getByRole('radio', { name: /Gemma 4 26B A4B/ })).toBeEnabled();
+  } finally {
+    await server.close();
+  }
 });

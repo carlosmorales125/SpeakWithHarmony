@@ -1,4 +1,4 @@
-import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 export const settings = sqliteTable('settings', {
   key: text('key').primaryKey(),
@@ -50,15 +50,3 @@ export const llmUsage = sqliteTable('llm_usage', {
   cost: real('cost'),
   createdAt: integer('created_at').notNull(),
 });
-
-/** What a quick test found out about models on servers that don't describe them. */
-export const modelCapabilities = sqliteTable(
-  'model_capabilities',
-  {
-    server: text('server').notNull(),
-    model: text('model').notNull(),
-    structured: text('structured').notNull(),
-    checkedAt: integer('checked_at').notNull(),
-  },
-  (table) => [primaryKey({ columns: [table.server, table.model] })],
-);

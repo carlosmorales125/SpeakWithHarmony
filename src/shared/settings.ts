@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { TAUGHT_LANGUAGES } from './languages';
+import { DEFAULT_ADDRESSES, localServerSchema } from './local-server';
+import { modelRefSchema } from './models';
 
 /** Everything saved in the settings table. Unknown or damaged rows fall back to the defaults. */
 export const settingsSchema = z.strictObject({
@@ -7,6 +9,10 @@ export const settingsSchema = z.strictObject({
   known_language: z.enum(TAUGHT_LANGUAGES).nullable(),
   /** The language being learned. Null until the person picks one. */
   learning_language: z.enum(TAUGHT_LANGUAGES).nullable(),
+  /** The model the person picked. Null lets Harmony pick one. */
+  model: modelRefSchema.nullable(),
+  use_local: z.boolean(),
+  local_server: localServerSchema,
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type SettingKey = keyof Settings;
@@ -15,6 +21,18 @@ export type SettingKey = keyof Settings;
 export const settingsPatchSchema = z.strictObject({
   known_language: settingsSchema.shape.known_language.exactOptional(),
   learning_language: settingsSchema.shape.learning_language.exactOptional(),
+  model: settingsSchema.shape.model.exactOptional(),
+  use_local: settingsSchema.shape.use_local.exactOptional(),
+  local_server: settingsSchema.shape.local_server.exactOptional(),
 });
 
-export const DEFAULT_SETTINGS: Settings = { known_language: null, learning_language: null };
+/** What the window may change itself. The server's address goes through `models:setLocalServer`. */
+export const windowPatchSchema = settingsPatchSchema.omit({ local_server: true });
+
+export const DEFAULT_SETTINGS: Settings = {
+  known_language: null,
+  learning_language: null,
+  model: null,
+  use_local: false,
+  local_server: { kind: 'ollama', address: DEFAULT_ADDRESSES.ollama },
+};

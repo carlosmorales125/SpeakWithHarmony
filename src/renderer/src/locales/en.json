@@ -12,6 +12,102 @@
     "lead": "Your language tutor, face to face.",
     "hello": "Say hello",
     "greeting": "Hello! My name is Harmony. It's lovely to meet you.",
-    "soon": "This is an early version. Harmony can't speak out loud or teach yet."
+    "soon": "This is an early version. You can connect an AI, but Harmony can’t chat yet."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony is connected",
+      "message": "You can close this page and go back to Harmony."
+    },
+    "denied": {
+      "title": "Harmony was not connected",
+      "message": "Nothing was changed. You can close this page and go back to Harmony."
+    }
+  },
+  "ai": {
+    "open": "Connect an AI",
+    "change": "AI settings",
+    "title": "Harmony’s AI",
+    "close": "Close",
+    "lead": "Harmony thinks with an AI you choose. Use a free online one, or one that runs on your computer.",
+    "loadError": "Something went wrong. Close this and try again.",
+    "using": "Using {{model}}",
+    "none": "No AI is connected yet.",
+    "runs": {
+      "this_computer": "What you type stays on this computer.",
+      "elsewhere": "What you type is sent over the internet to the company that runs this model.",
+      "unknown": "What you type goes to the server you set up. Harmony can’t tell whether it leaves that server."
+    },
+    "openRouter": {
+      "title": "Online, with OpenRouter",
+      "lead": "Sign in with a free account. Free models allow about 50 replies a day.",
+      "connect": "Sign in to OpenRouter",
+      "waiting": "Finish signing in in your browser.",
+      "cancel": "Cancel",
+      "connected": "Connected, with the key ending in {{ending}}.",
+      "left": "{{remaining}} of {{limit}} free replies left today.",
+      "notSaved": "The key is forgotten when Harmony closes.",
+      "remove": "Disconnect",
+      "rememberWeak": "Save the key anyway. This computer can’t protect it well.",
+      "noProtection": "This computer can’t protect a saved key, so you’ll sign in again next time.",
+      "paste": "Use a key instead",
+      "key": "OpenRouter key",
+      "save": "Save key",
+      "getKey": "Get a key",
+      "privacy": "OpenRouter’s privacy settings",
+      "problem": {
+        "bad_key": "OpenRouter doesn’t accept this key.",
+        "offline": "OpenRouter can’t be reached. Check your internet connection.",
+        "service": "OpenRouter has a problem right now. Try again later.",
+        "denied": "OpenRouter wasn’t given permission. Nothing was changed.",
+        "timeout": "Signing in took too long. Try again.",
+        "cancelled": "Signing in was cancelled.",
+        "browser": "Your browser could not be opened. Use a key instead."
+      }
+    },
+    "local": {
+      "title": "On this computer",
+      "lead": "Private, with no daily limit. You need Ollama or LM Studio with a model in it.",
+      "found": "{{name}} is running on this computer.",
+      "use": "Use {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Another server"
+      },
+      "address": "Address",
+      "key": "Key, if it needs one",
+      "keySaved": "A key is saved. Leave this empty to keep it.",
+      "save": "Connect",
+      "off": "Stop using it",
+      "get": "Get {{name}}",
+      "state": {
+        "running": "Connected.",
+        "empty": "It’s running, but has no model yet. Download one there, then connect again.",
+        "not_running": "Nothing answers at this address. Open the program and try again.",
+        "needs_key": "This server needs a key.",
+        "not_recognized": "Something answers at this address, but it isn’t the program you chose."
+      },
+      "problem": {
+        "invalid": "This isn’t an address Harmony can use.",
+        "needs_https": "A server on the internet needs an address that starts with https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Search models",
+      "automatic": "Let Harmony choose",
+      "shown": "Showing {{shown}} of {{total}}. Search to see others.",
+      "offline": "OpenRouter’s list can’t be loaded right now.",
+      "free": "Free",
+      "local": "On your own server, no cost",
+      "cost": "About {{cost}} for 100 replies",
+      "problem": {
+        "small_context": "It can’t hold a whole conversation.",
+        "too_big": "It may be too big for this computer’s memory.",
+        "sends_out": "It sends what you type to the internet."
+      }
+    }
   }
 }

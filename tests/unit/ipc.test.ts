@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { RpcError } from '@shared/rpc';
+import { DEFAULT_SETTINGS } from '@shared/settings';
 import { createIpcRegistrar } from '../../src/main/ipc/register';
 
 type Listener = (event: unknown, input: unknown) => Promise<unknown>;
@@ -16,10 +17,10 @@ function setup(trusted = true) {
 describe('createIpcRegistrar', () => {
   it('returns the handler result', async () => {
     const { handle, send } = setup();
-    handle('settings:get', () => ({ known_language: 'en', learning_language: 'fr' }));
+    handle('settings:get', () => DEFAULT_SETTINGS);
     await expect(send('settings:get')).resolves.toEqual({
       ok: true,
-      data: { known_language: 'en', learning_language: 'fr' },
+      data: DEFAULT_SETTINGS,
     });
   });
 
@@ -42,6 +43,15 @@ describe('createIpcRegistrar', () => {
       ok: false,
       code: 'invalid',
     });
+    expect(fn).not.toHaveBeenCalled();
+  });
+
+  it('keeps the window from pointing the local server anywhere itself', async () => {
+    const { handle, send } = setup();
+    const fn = vi.fn();
+    handle('settings:set', fn);
+    const local_server = { kind: 'custom', address: 'http://localhost:1/v1' };
+    expect(await send('settings:set', { local_server })).toEqual({ ok: false, code: 'invalid' });
     expect(fn).not.toHaveBeenCalled();
   });
 
