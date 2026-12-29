@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Meet Harmony</title>
+<meta name="claude:search" content="A talking language tutor named Harmony. A painted woman with a rose crown and a gold halo, set in a scalloped brass frame, listens, answers aloud and moves her lips as she speaks. Pick a language, then talk or type to practise conversation, with translations beside each line. An AI avatar, speaking partner and language teacher.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--wood:#3b0f16;--deep:#260810;--ink:#ffeceb;--soft:#e3b3b4;--rose:#ff9fae;--brass:#d9ad55}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px}
+h1{font:400 28px/1.05 Gloock,Georgia,serif;margin:0 auto 0 0}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:22px;border:1px solid #ffffff2e;background:var(--deep)}
+button{padding:0 16px;cursor:pointer}select{padding:0 12px;max-width:44vw}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+main{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);gap:12px;padding:0 16px 12px}
+#stage{position:relative;justify-self:center;width:min(100%,50dvh);aspect-ratio:1;box-shadow:0 18px 40px #0009}
+#stage canvas,#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hello{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);background:var(--rose);color:#3b0714;border:0;font-weight:600;font-size:19px;min-height:54px;border-radius:27px;padding:0 28px;white-space:nowrap;box-shadow:0 6px 20px #0008}
+#state{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);background:#260810d9;border-radius:14px;padding:3px 14px;font-size:15px;white-space:nowrap}
+#state:empty,[hidden]{display:none!important}
+#talk{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;width:100%;max-width:640px;justify-self:center}
+#log{overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+#log>*{flex-shrink:0}#log>:first-child{margin-top:auto}#log>.intro{margin-block:auto;font-size:19px;color:var(--ink);max-width:26em}
+.h{display:block;text-align:start;border:0;border-radius:10px;background:none;padding:5px 10px;min-height:0;font-size:20px;line-height:1.35}
+.h small{display:block;color:var(--soft);font-size:15px}
+.h.on{background:#ffffff17}
+.me{align-self:flex-end;background:#7d2338;border-radius:18px 18px 4px 18px;padding:8px 14px;margin:6px 0;max-width:85%}
+.note{color:var(--soft);font-size:15px;padding:4px 10px;margin:0}
+#ideas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#ideas button{flex:none;font-size:15px}
+form{display:flex;gap:8px}form input{flex:1;padding:0 18px}
+#mic,#send{flex:none;width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center}
+#mic{background:var(--rose);color:#3b0714;border:0}#mic.on{background:#fff}form input{height:52px;border-radius:26px}
+@media(min-width:860px){main{grid-template:minmax(0,1fr)/minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:0 clamp(16px,3vw,48px) 24px}#stage{width:min(100%,calc(100dvh - 100px));align-self:center}#talk{justify-self:start}}
+@media(max-width:430px){header select{max-width:31vw}h1{font-size:24px}header{gap:8px;padding:8px 12px}#stage{width:min(100%,46dvh)}}
+</style></head><body>
+<header><h1>Harmony</h1>
+<button id="pace" aria-pressed="false">Slower</button>
+<select id="lang" aria-label="Language to learn"></select><claude-share></claude-share></header>
+<main>
+<div id="stage"><canvas id="face" role="img" aria-label="Harmony, a painted woman with brown hair, a crown of roses, a plum veil and a gold halo"></canvas><svg id="frame" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+<span id="state" role="status"></span><button id="hello" disabled>Waking Harmony…</button></div>
+<section id="talk" aria-label="Conversation"><div id="log" aria-live="polite"><p class="note intro">Choose a language above, then say hello. Harmony speaks out loud, so turn your sound on.</p></div>
+<div id="ideas" hidden></div>
+<form id="form" hidden><button type="button" id="mic" aria-label="Speak to Harmony" aria-pressed="false" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<input id="say" autocomplete="off" placeholder="Type to Harmony" aria-label="Your message"><button id="send" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></section>
+</main>
+<script src="face.js"></script><script src="speech.js"></script><script src="art.js"></script>
+<script>{
+const $ = i => document.getElementById(i), nap = ms => new Promise(r => setTimeout(r, ms));
+// name, code, hello in that language, "What's your name?"
+const LANGS = [['Spanish','es','¡Hola! Me llamo Harmony.','¿Cómo te llamas?'],['French','fr','Bonjour ! Je m’appelle Harmony.','Comment tu t’appelles ?'],['Italian','it','Ciao! Mi chiamo Harmony.','Come ti chiami?'],['Portuguese','pt','Olá! Meu nome é Harmony.','Qual é o seu nome?'],['German','de','Hallo! Ich heiße Harmony.','Wie heißt du?'],['English','en','Hello! My name is Harmony.','What is your name?'],['Japanese','ja','こんにちは！ハーモニーです。','お名前は何ですか？'],['Korean','ko','안녕하세요! 저는 하모니예요.','이름이 뭐예요?'],['Mandarin Chinese','zh','你好！我叫 Harmony。','你叫什么名字？'],['Arabic','ar','مرحبًا! اسمي هارموني.','ما اسمك؟'],['Hindi','hi','नमस्ते! मेरा नाम हार्मनी है।','आपका नाम क्या है?'],['Russian','ru','Привет! Меня зовут Гармония.','Как тебя зовут?'],['Dutch','nl','Hallo! Ik heet Harmony.','Hoe heet jij?'],['Turkish','tr','Merhaba! Benim adım Harmony.','Senin adın ne?'],['Polish','pl','Cześć! Mam na imię Harmony.','Jak masz na imię?'],['Greek','el','Γεια σου! Με λένε Harmony.','Πώς σε λένε;'],['Swedish','sv','Hej! Jag heter Harmony.','Vad heter du?'],['Vietnamese','vi','Xin chào! Mình tên là Harmony.','Bạn tên là gì?'],['Indonesian','id','Halo! Nama saya Harmony.','Siapa nama kamu?'],['Swahili','sw','Habari! Jina langu ni Harmony.','Jina lako ni nani?']];
+$('lang').innerHTML = LANGS.map((l, i) => `<option value="${i}">${l[0]}</option>`).join('');
+const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem('harmony.' + k); localStorage.setItem('harmony.' + k, v); } catch { return null; } };
+const known = LANGS.findIndex(l => l[1] === keep('lang')); if (known >= 0) $('lang').value = known;
+const lang = () => LANGS[$('lang').value];
+
+// brass frame with scalloped inner edge
+{ const n = 5, e = 28, r = (1000 - 2 * e) / n / 2; let d = 'M0 0H1000V1000H0ZM' + e + ' ' + e;
+  const side = (x, y) => { for (let i = 0; i < n; i++) d += `a${r} ${r * .42} ${x ? 0 : 90} 0 1 ${x * 2 * r} ${y * 2 * r}`; };
+  side(0, 1); side(1, 0); side(0, -1); side(-1, 0);
+  $('frame').innerHTML = `<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#f3dc97"/><stop offset=".2" stop-color="#a97f35"/><stop offset=".42" stop-color="#e3bf6b"/><stop offset=".6" stop-color="#8d6526"/><stop offset=".8" stop-color="#dcb45c"/><stop offset="1" stop-color="#7c5520"/></linearGradient></defs><path d="${d}Z" transform="translate(9 14)" fill="#0007"/><path d="${d}Z" fill="url(#b)" stroke="#fbe9b4" stroke-width="3"/><path d="M0 0L52 52M1000 0L948 52M0 1000L52 948M1000 1000L948 948" stroke="#5c3f14" stroke-width="3"/><rect x="3" y="3" width="994" height="994" fill="none" stroke="#6d4b1a" stroke-width="6"/>`; }
+
+let face = null, faceNote = '';
+try { face = createFace($('face')); } catch (e) { console.error(e); }
+let history = [], busy = false, started = false, listening = false, sample = null, dict = null, ctl = null, turn = 0;
+const setState = (mode, text = '') => { $('state').textContent = text; if (face) face.mode = mode; };
+const settle = () => { if (!busy && !listening && !voice.speaking) setState('idle'); };
+const voice = createVoice({
+  onLine(line) { document.querySelectorAll('.h.on').forEach(e => e.classList.remove('on')); if (line) { line.el?.classList.add('on'); line.el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setState('speaking'); } },
+  onIdle() { document.querySelectorAll('.h.on').forEach(e => e.classList.remove('on')); settle(); }
+});
+if (face) { face.onframe = () => { face.shape = voice.shape(); }; face.ready.then(() => { face.start(); wake(); }, wake); } else { faceNote = 'This browser can’t draw Harmony’s face, but you can still talk with her.'; wake(); }
+function wake() { $('hello').disabled = false; $('hello').textContent = 'Say hello'; }
+
+const use = n => window.claude?.use ? claude.use(n).catch(() => null) : Promise.resolve(null);
+const wantSample = use('sample').then(s => sample = s), wantTts = use('tts').then(t => { if (t) voice.use(t); return t; });
+use('dictation').then(d => { dict = d; if (d) { $('mic').hidden = false; wireMic(); } });
+
+const bottom = () => { $('log').scrollTop = $('log').scrollHeight; };
+function show(line) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'h'; b.title = 'Hear it again'; b.dir = 'auto'; b.append(line.text);
+  if (line.gloss) { const s = document.createElement('small'); s.dir = 'auto'; s.textContent = line.gloss; b.append(s); }
+  line.el = b; b.onclick = () => { if (busy) return; voice.stop(); voice.say(line); }; $('log').append(b); bottom();
+}
+const note = t => { const p = document.createElement('p'); p.className = 'note'; p.textContent = t; $('log').append(p); bottom(); };
+const mine = t => { const p = document.createElement('div'); p.className = 'me'; p.dir = 'auto'; p.textContent = t; $('log').append(p); bottom(); };
+const speak = line => { show(line); voice.say(line); };
+
+function parse(row) {
+  row = row.trim().replace(/^[-*•]\s+/, ''); if (!row) return null;
+  const mood = row.match(/^mood\s*[:~]\s*(\w+)/i); if (mood) return { mood: mood[1].toLowerCase() };
+  const p = row.split('~').map(s => s.trim()), code = /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(p[0]) && p[1];
+  return code ? { text: p[1], lang: p[0], gloss: p[2] || '' } : { text: p.join(' '), lang: 'en', gloss: '' };
+}
+const rules = l => `You are Harmony, a warm, feminine, playful and patient language tutor, in a live face-to-face spoken conversation. You are teaching ${l[0]} (code ${l[1]}) to one learner, whose helper language is English unless they show otherwise. If they ask for another language, switch happily.
+Speak as a person would aloud: short, natural, one idea at a time, ending with one easy question or a phrase to try. No lists, emoji, markdown or stage directions.
+Fit the level the learner shows. Beginners: mostly English with one short new phrase at a time, and invite them to say it. Stronger learners: mostly ${l[0]}. When they make a mistake, first answer what they meant, then give the correct phrase kindly in a few words. Their words may come from speech recognition, so forgive spelling and odd mishearings. Never claim to have heard their accent. If they mention something serious, set the lesson aside and be kind and sensible. If asked, say you are an AI tutor.
+Reply format, nothing else. First line: mood: warm | delighted | curious | encouraging | thinking | gentle (pick one). Then 1 to 4 lines, each a single sentence in a single language:
+language code ~ the sentence to say ~ English translation (leave the last part out for English lines)
+Never mix two languages in one line: put a ${l[0]} phrase on its own line so it is pronounced properly.
+Example:
+mood: encouraging
+en ~ Lovely, you're getting it.
+${l[1]} ~ ${l[2]} ~ Hello! My name is Harmony.
+en ~ Now you try, with your own name.`;
+
+async function reply() {
+  busy = true; const me = ++turn; setState('thinking', 'Harmony is thinking'); $('ideas').hidden = true;
+  let used = 0, raw = '';
+  const take = (text, end) => { if (me !== turn) return; const rows = text.split('\n'), n = end ? rows.length : rows.length - 1;
+    for (; used < n; used++) { const l = parse(rows[used]); if (!l) continue; if (l.mood) { if (face) face.mood = l.mood; } else if (l.text) { if (l.gloss === l.text || l.lang === 'en') l.gloss = ''; speak(l); } } };
+  try {
+    if (!sample) sample = await Promise.race([wantSample, nap(8000)]);
+    if (!sample) throw { code: 'missing' };
+    ctl = new AbortController(); const past = history.slice(-24); while (past[0]?.role === 'assistant') past.shift();
+    past[0] = { role: 'user', content: rules(lang()) + '\n\nThe learner says: ' + past[0].content };
+    const r = await sample(past, { cache: false, signal: ctl.signal, onText: ({ text }) => { raw = text; if (text.includes('~')) take(text); } });
+    if (me !== turn) return; raw = r.text; take(raw, true); history.push({ role: 'assistant', content: raw });
+  } catch (e) {
+    if (me !== turn) return; console.error(e);
+    history.pop(); const c = e?.code;
+    note(c === 'missing' || c === 'not_granted' ? 'Harmony can’t think of an answer here. Open this page on claude.ai while signed in, and allow it to ask Claude.' : c === 'rate_limited' ? 'Harmony needs a short rest because a usage limit was reached. Try again in a little while.' : 'Harmony lost her train of thought. Please say that again.');
+  }
+  busy = false; ctl = null; save(); settle();
+}
+function send(text) {
+  text = text.trim(); if (!text) return; if (busy) { turn++; ctl?.abort(); busy = false; if (history.at(-1)?.role === 'user') text = history.pop().content + '\n' + text; }
+  voice.stop(); mine(text); history.push({ role: 'user', content: text }); reply();
+}
+function greet() {
+  const l = lang(); history = []; $('log').textContent = ''; if (faceNote) note(faceNote); if (face) face.mood = 'delighted';
+  const lines = l[1] === 'en' ? [['en', l[2]], ['en', l[3]]] : [[l[1], l[2], 'Hello! My name is Harmony.'], ['en', `I'm so happy you're here. We can learn ${l[0]} together, at your pace.`], [l[1], l[3], 'What is your name?']];
+  lines.forEach(([lang, text, gloss = '']) => speak({ text, lang, gloss }));
+  history.push({ role: 'user', content: '(The learner has just sat down with you.)' }, { role: 'assistant', content: 'mood: delighted\n' + lines.map(x => x.filter(Boolean).join(' ~ ')).join('\n') });
+  $('ideas').hidden = false; save();
+}
+const IDEAS = ['I’m a complete beginner', 'Teach me to order a coffee', 'Let’s just chat, I know some', 'Help me with pronunciation'];
+$('ideas').innerHTML = IDEAS.map(t => `<button type="button">${t}</button>`).join('');
+$('ideas').onclick = e => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); };
+$('hello').onclick = async () => { $('hello').disabled = true; $('hello').textContent = 'One moment…'; await Promise.race([wantTts, nap(5000)]); if (voice.kind === 'silent') voice.use(null); started = true; $('hello').hidden = true; $('form').hidden = false; history.length ? settle() : greet(); if (voice.kind === 'browser' && !window.speechSynthesis?.getVoices().length) note('No voice is available in this browser, so Harmony’s lips move without sound here.'); if (!dict) $('say').placeholder = 'Type, or use your keyboard’s mic'; };
+$('form').onsubmit = e => { e.preventDefault(); const t = $('say').value; $('say').value = ''; send(t); };
+$('lang').onchange = () => { keep('lang', lang()[1]); if (started) { turn++; ctl?.abort(); busy = false; voice.stop(); greet(); } };
+$('pace').onclick = () => { const on = $('pace').getAttribute('aria-pressed') !== 'true'; $('pace').setAttribute('aria-pressed', on); $('pace').style.background = on ? '#7d2338' : ''; voice.slow = on; };
+
+function wireMic() {
+  $('say').placeholder = 'Tap the mic and talk, or type'; let heard = '', timer = 0;
+  const finish = async () => { clearTimeout(timer); try { await dict.stop(); } catch {} };
+  dict.onPartial(({ text }) => { clearTimeout(timer); $('say').value = (heard + ' ' + text).trim(); });
+  dict.onFinal(({ text }) => { heard = (heard + ' ' + text).trim(); $('say').value = heard; clearTimeout(timer); timer = setTimeout(finish, 1500); });
+  dict.onState(({ state }) => { const on = state === 'listening'; $('mic').classList.toggle('on', on); $('mic').setAttribute('aria-pressed', on);
+    if (on) { listening = true; setState('listening', 'Harmony is listening'); }
+    else if (state === 'idle' && listening) { listening = false; const t = heard; heard = ''; clearTimeout(timer); if (t) { $('say').value = ''; send(t); } else settle(); } });
+  $('mic').onclick = () => { if (listening) return finish(); voice.stop(); heard = ''; dict.start().catch(e => { listening = false; settle(); if (e?.code === 'not_granted') { $('mic').hidden = true; note('The microphone is off, so type to Harmony instead.'); } else if (e?.code !== 'dismissed') note('The microphone didn’t start. Tap it again, or type.'); }); };
+}
+// carry the conversation across an update of this page
+function save() { window.claude?.hot?.snapshot?.(() => ({ history, lang: $('lang').value, draft: $('say').value })); }
+window.claude?.hot?.ready?.(d => { if (!d?.history?.length) return; $('lang').value = d.lang; history = d.history; $('say').value = d.draft || ''; $('log').textContent = ''; history.slice(1).forEach(h => h.role === 'user' ? mine(h.content) : h.content.split('\n').map(parse).forEach(l => l?.text && show(l))); $('hello').textContent = 'Keep talking'; });
+$('say').addEventListener('input', save);
+}</script></body></html>

@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+test-results/
+playwright-report/
+.env*
+.DS_Store
+*.log
+art/flat.jpg
+models/
