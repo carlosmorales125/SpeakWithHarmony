@@ -40,7 +40,7 @@ The model judges the learner's level from the chat. Words due for review come wi
 
 ## Which AI answers
 
-- Harmony picks a model until the person does: a local one if a local server is set up, otherwise a free OpenRouter one. She never picks one that costs money, is too big for the computer, or is a local model known to pass text on to the internet.
+- Harmony picks a model until the person does: a local one if a local server is set up, otherwise a free OpenRouter one. If the local server stops, she never goes online by herself: the person has to pick an online model. She never picks one that costs money, is too big for the computer, or is a local model known to pass text on to the internet.
 - A model needs room for 4,000 tokens, because LM Studio loads models with 4,096 by default. Ollama is asked for 8,192.
 - Other servers don't say which answer formats they accept, so only the prompt asks for the format. Alex tests each model instead, which costs requests.
 - The free models tried first are in `src/main/services/model-defaults.ts`. Check them against OpenRouter's list before each release.

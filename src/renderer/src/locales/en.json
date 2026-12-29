@@ -33,6 +33,7 @@
     "loadError": "Something went wrong. Close this and try again.",
     "using": "Using {{model}}",
     "none": "No AI is connected yet.",
+    "localOnly": "No model on your own server is ready. Harmony won’t go online unless you pick an online model.",
     "runs": {
       "this_computer": "What you type stays on this computer.",
       "elsewhere": "What you type is sent over the internet to the company that runs this model.",

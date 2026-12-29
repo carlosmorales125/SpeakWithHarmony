@@ -42,10 +42,12 @@ export class ModelService {
 
     let chosen: ModelRef | null = picked && usable[picked.provider] ? picked : null;
     const automatic = chosen === null;
-    // Someone who set up a local server likely wants their words to stay there.
-    for (const { models } of [local, cloud]) {
-      const model = chosen ? null : chooseModel(models);
-      if (model) chosen = { provider: models[0]!.provider, model };
+    if (!chosen) {
+      // Someone who set up a local server expects their words to stay there. When it stops or has
+      // no model that fits, nothing goes online instead: that takes picking an online model.
+      const provider = use_local ? 'local' : 'openrouter';
+      const model = chooseModel(use_local ? local.models : cloud.models);
+      if (model) chosen = { provider, model };
     }
     const info = this.find(chosen, [...local.models, ...cloud.models]);
     return {

@@ -95,6 +95,23 @@ describe('the model that answers', () => {
       runs: 'this_computer',
     });
   });
+  it.each<[string, LocalModelList]>([
+    ['has stopped', { state: 'not_running', models: [] }],
+    ['has no model', { state: 'running', models: [] }],
+    [
+      'has only a model that is too big',
+      { state: 'running', models: [localInfo('xl', { tooBig: true })] },
+    ],
+    ['only passes text on', { state: 'running', models: [localInfo('c', { runs: 'elsewhere' })] }],
+  ])('never goes online by itself when the local server %s', async (_why, list) => {
+    settings.use_local = true;
+    local = list;
+    expect((await service.overview()).chosen).toBeNull();
+    expect(await service.target()).toBeNull();
+    // Picking an online model is a clear choice.
+    settings.model = { provider: 'openrouter', model: free };
+    expect(await service.target()).toMatchObject({ provider: 'openrouter' });
+  });
   it('is the one the person picked, also while the list is unavailable', async () => {
     settings.model = { provider: 'openrouter', model: 'a/paid' };
     cloud = { state: 'unavailable', models: [] };

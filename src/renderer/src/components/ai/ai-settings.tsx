@@ -88,7 +88,9 @@ export function AiSettings() {
               <div role="status">
                 {ai && (
                   <p className="text-lg font-semibold">
-                    {chosen ? t('ai.using', { model: name }) : t('ai.none')}
+                    {chosen
+                      ? t('ai.using', { model: name })
+                      : t(ai.settings.use_local ? 'ai.localOnly' : 'ai.none')}
                   </p>
                 )}
                 {chosen && runs && <p>{t(`ai.runs.${runs}`)}</p>}
