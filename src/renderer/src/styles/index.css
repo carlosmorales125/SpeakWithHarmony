@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+@import '@fontsource/gloock';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Gloock', Georgia, serif;
+  /* The plum and rose of her portrait. `wood` must match WINDOW_BACKGROUND. */
+  --color-wood: #3b0f16;
+  --color-deep: #260810;
+  --color-ink: #ffeceb;
+  --color-soft: #e3b3b4;
+  --color-rose: #ff9fae;
+  --color-rose-bright: #ffb7c2;
+}
+
+:root {
+  color-scheme: dark;
+}
+body {
+  background: var(--color-wood);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--color-rose);
+  outline-offset: 3px;
+}

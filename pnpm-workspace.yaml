@@ -1,0 +1,6 @@
+# Only these packages may run install scripts.
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+ignoredBuiltDependencies:
+  - electron-winstaller

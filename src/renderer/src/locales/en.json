@@ -1,0 +1,13 @@
+{
+  "face": {
+    "label": "Harmony, a painted woman with brown hair, a crown of roses, a plum veil and a gold halo",
+    "failed": "Harmony's face can't be drawn on this computer."
+  },
+  "home": {
+    "title": "Harmony",
+    "lead": "Your language tutor, face to face.",
+    "hello": "Say hello",
+    "greeting": "Hello! My name is Harmony. It's lovely to meet you.",
+    "soon": "This is an early version. Harmony can't speak out loud or teach yet."
+  }
+}

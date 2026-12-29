@@ -1,0 +1,14 @@
+pnpm-lock.yaml
+out/
+dist/
+test-results/
+playwright-report/
+art/
+prototype/
+docs/
+build/
+site/
+CLAUDE.md
+README.md
+# Moved from the prototype as it was: the drawing code is easier to compare that way.
+src/renderer/src/face/*.js

@@ -8,10 +8,27 @@ She is a sibling of [Alex](https://github.com/carlosmorales125/GetHiredWithAlex)
 
 ## Where things stand
 
-There is no desktop app yet. This repository holds the first talking version of Harmony's face and the design of how she teaches.
+The desktop app opens a window with Harmony's animated face. She can greet you, with moving lips but no sound yet. She can't teach yet either.
+
+## Running the app
+
+You need [Node.js](https://nodejs.org) 22.12 or newer and [pnpm](https://pnpm.io).
+
+```sh
+pnpm install
+pnpm dev
+```
+
+`pnpm lint`, `pnpm typecheck` and `pnpm test` check the code. `pnpm build && pnpm test:e2e` tests the real window. `pnpm package` builds an installer into `dist/`; installers are unsigned for now.
+
+## What's here
 
 | Folder | What it holds |
 | --- | --- |
+| `src/main/` | The desktop app's window and its security rules. |
+| `src/renderer/` | What you see: Harmony's face and the screens. |
+| `src/shared/` | What both use, such as the list of languages. |
+| `tests/` | Unit tests, and tests of the real window. |
 | `prototype/` | The first talking version, one web page. `face.js` draws and moves her face, `speech.js` times her lips, `art.js` holds her painted layers. |
 | `art/` | The code that paints those layers. |
 | `build/`, `site/public/` | Icons for the app and the website. |

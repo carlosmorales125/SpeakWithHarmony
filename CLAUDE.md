@@ -7,3 +7,11 @@ Read before working: `docs/teaching.md` (methods and how she adapts), `docs/lang
 ## Cloudflare
 
 You have access to Carlos's Cloudflare account through Wrangler, and you set up the DNS, Pages, Workers, D1 and Turnstile that Harmony needs. Check with `npx wrangler whoami` first; if it isn't signed in, ask Carlos to run `npx wrangler login`. Follow the rules in `docs/cloudflare.md`, above all: never touch Alex's resources.
+
+## Code
+
+- Electron, React, Tailwind and TypeScript, laid out like Alex. Copy a piece from Alex when it's needed, with its tests, and leave job-application code behind.
+- Before pushing: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`. The CI workflow runs the same on macOS, Windows and Linux; start it by hand.
+- No text in components: it comes from `src/renderer/src/locales/`. Use logical classes (`ms-2`, not `ml-2`), since Arabic reads right to left.
+- Never loosen the content security policy in `src/main/security.ts` to make something work.
+- Built so far: milestone 1, the window with her moving face. No AI, voice or teaching yet.
