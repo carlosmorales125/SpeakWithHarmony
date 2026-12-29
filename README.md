@@ -32,7 +32,7 @@ pnpm dev
 | `prototype/` | The first talking version, one web page. `face.js` draws and moves her face, `speech.js` times her lips, `art.js` holds her painted layers. |
 | `art/` | The code that paints those layers. |
 | `build/`, `site/public/` | Icons for the app and the website. |
-| `docs/` | How she teaches, the list of languages, the guardrails, and the Cloudflare setup. |
+| `docs/` | The build plan, how she teaches, her face, the list of languages, the guardrails, and the Cloudflare setup. |
 
 The prototype gets its replies, voice and microphone from claude.ai, so opened from this folder it shows her face but can't hold a conversation. It also lists 20 languages, including Mandarin and Swahili, which are outside the 31 the app will teach.
 
@@ -57,7 +57,9 @@ This writes `build/` (the app's icons for macOS, Windows and Linux, the tray and
 
 ## Documents
 
+- [Build plan](docs/plan.md)
 - [How Harmony teaches](docs/teaching.md)
+- [Her face](docs/face.md)
 - [Languages](docs/languages.md)
 - [Guardrails](docs/guardrails.md)
 - [Cloudflare](docs/cloudflare.md)
