@@ -39,19 +39,21 @@ The prototype gets its replies, voice and microphone from claude.ai, so opened f
 ## Repainting her
 
 ```sh
-pnpm exec playwright install chromium
+npm install playwright && npx playwright install chromium
 node art/build.js
 ```
 
-This paints Harmony from `art/art.html` into `src/renderer/src/assets/face/`, at 2400 x 2400 pixels. Remake the icons afterwards.
+This rewrites `prototype/art.js` and saves a flat preview at `art/flat.jpg`.
 
 ## Remaking the icons
 
+`art/portrait.png` is the still of Harmony that every icon comes from.
+
 ```sh
-pnpm icons
+node art/icons.js && python3 art/icons.py
 ```
 
-This writes `build/` (the app's icons for macOS, Windows and Linux, the tray and the badge) and `site/public/` (the website's icons and the link preview picture). It needs Python with Pillow. Icons up to 64 pixels, and the 96-pixel favicon, are drawn as simple shapes, because a shrunken painting only blurs. `art/portrait.png` is the picture the icons were first modeled on.
+This writes `build/` (the app's icons for macOS, Windows and Linux, the tray and the badge) and `site/public/` (the website's icons and the link preview picture). The second step needs Pillow. Sizes under 64 pixels use a close-up of her face, because the full frame blurs that small.
 
 ## Documents
 

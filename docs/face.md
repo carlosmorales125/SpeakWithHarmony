@@ -11,7 +11,7 @@ An original painted woman, inspired by framed portraits Carlos found while thrif
 - `src/renderer/src/face/face.js` draws four painted layers with WebGL and moves them. `createFace(canvas, art)` returns the face, or null without WebGL. Set `mood`, `mode` and `shape`; `onframe` runs before each frame. `face.d.ts` lists the values.
 - `src/renderer/src/face/mouth-track.js` turns text in any of her languages into timed mouth shapes, in units of about 66 ms.
 - `src/renderer/src/components/harmony-face.tsx` joins the two.
-- The layers are in `src/renderer/src/assets/face/`. `node art/build.js` repaints them at 2400 x 2400 pixels, and `pnpm icons` then remakes every icon from them. Positions in the code use a 1200 x 1200 space.
+- The layers are in `src/renderer/src/assets/face/`. `node art/build.js` repaints `prototype/art.js`, which holds the same layers; copy them over by hand after repainting.
 
 ## Next
 

@@ -3,9 +3,7 @@
 export function createFace(canvas, art) {
   const EYES = { y: 565, x: [517, 683], half: 47 }, MOUTH = { x: 600, y: 754 };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const opts = { alpha: false, antialias: true };
-  // WebGL 2 can shrink the large layers smoothly (mipmaps); WebGL 1 can't at their size.
-  const gl2 = canvas.getContext('webgl2', opts), gl = gl2 || canvas.getContext('webgl', opts);
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: true });
   if (!gl) return null;
 
   const VS = `attribute vec2 p;uniform vec4 rect;uniform vec4 head;uniform vec4 body;varying vec2 uv;
@@ -35,14 +33,13 @@ export function createFace(canvas, art) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   const tex = src => {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-    for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, src && gl2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
-    if (src) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); if (gl2) gl.generateMipmap(gl.TEXTURE_2D); } return t;
+    for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+    if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); return t;
   };
   const layers = {}, full = [0, 0, 1200, 1200];
   const ready = Promise.all(Object.entries(art).map(async ([k, u]) => { const i = new Image(); i.src = u; await i.decode(); layers[k] = tex(i); }));
 
-  const PAD = 3; // eyes and mouth are drawn at three times the 1200 space
-  const pad = (x, y, w, h) => { const c = document.createElement('canvas'); c.width = w * PAD; c.height = h * PAD; const g = c.getContext('2d'); g.setTransform(PAD, 0, 0, PAD, -x * PAD, -y * PAD); g.lineCap = g.lineJoin = 'round'; return { c, g, rect: [x, y, w, h], t: tex() }; };
+  const pad = (x, y, w, h) => { const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, -x * 2, -y * 2); g.lineCap = g.lineJoin = 'round'; return { c, g, rect: [x, y, w, h], t: tex() }; };
   const eyes = pad(435, 470, 330, 155), mouth = pad(505, 700, 190, 140);
   const clear = l => l.g.clearRect(...l.rect);
   const lin = (g, y0, y1, s) => { const r = g.createLinearGradient(0, y0, 0, y1); s.forEach(([o, c]) => r.addColorStop(o, c)); return r; };
@@ -57,7 +54,7 @@ export function createFace(canvas, art) {
     g.beginPath(); g.moveTo(-H - 1, 5); g.bezierCurveTo(-H * .6, -up - 22, H * .55, -up - 24, H + 5, -7); g.lineTo(H, -5);
     g.bezierCurveTo(H * .5, low * 1.2, -H * .45, low * 1.2, -H, 5); g.closePath();
     g.fillStyle = lin(g, -up - 16, low, [[0, side ? '#b4735a' : '#cd8d6d'], [.6, side ? '#c98765' : '#e2a67e'], [1, '#a9604f']]);
-    g.shadowColor = '#7d3c36aa'; g.shadowBlur = 5 * PAD; g.fill(); g.shadowColor = 'transparent';
+    g.shadowColor = '#7d3c36aa'; g.shadowBlur = 10; g.fill(); g.shadowColor = 'transparent';
     // eyeball
     g.save(); g.beginPath(); g.moveTo(-H, 5); g.bezierCurveTo(...upper()); g.bezierCurveTo(H * .5, low * 1.25, -H * .45, low * 1.3, -H, 5); g.clip();
     g.fillStyle = lin(g, -26, 16, [[0, '#a98d86'], [.45, '#f3e6da'], [1, '#e9d2c4']]); g.fillRect(-60, -40, 120, 80);
@@ -84,7 +81,7 @@ export function createFace(canvas, art) {
     g.strokeStyle = '#7a3730aa'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-H + 4, -6); g.bezierCurveTo(-H * .5, -up - 14 + close * 5, H * .5, -up - 17 + close * 5, H + 3, -12); g.stroke();
     // brow
     const by = -53 - s.brow * 9 + close * 1.5, inn = 10 + s.worry * 7;
-    g.shadowColor = '#4a201c'; g.shadowBlur = 2.5 * PAD; g.fillStyle = '#42201bdd'; g.beginPath(); g.moveTo(-H - 2, by + 11 - inn);
+    g.shadowColor = '#4a201c'; g.shadowBlur = 5; g.fillStyle = '#42201bdd'; g.beginPath(); g.moveTo(-H - 2, by + 11 - inn);
     g.bezierCurveTo(-H * .4, by - 3 - inn * .4, H * .35, by - 11, H + 15, by + 9); g.bezierCurveTo(H * .4, by - 3, -H * .3, by + 9 - inn * .4, -H + 1, by + 20 - inn); g.closePath(); g.fill();
     g.shadowColor = 'transparent'; g.restore();
   }
@@ -106,7 +103,7 @@ export function createFace(canvas, art) {
       g.strokeStyle = '#a98a7a44'; g.lineWidth = 1; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(cx + i * 9.5, iu - 5); g.lineTo(cx + i * 9.3, iu + th - 1.5 - Math.abs(i)); g.stroke(); }
     }
     g.restore();
-    g.shadowBlur = 2.5 * PAD;
+    g.shadowBlur = 5;
     // upper lip
     g.shadowColor = '#a5464a'; g.fillStyle = lin(g, top, iu + 3, [[0, '#c4585a'], [.55, '#a93b44'], [1, '#7c2230']]);
     g.beginPath(); g.moveTo(L, c); g.bezierCurveTo(cx - hw * .6, cy - 8 - o * 3, cx - 24, top - 1, cx - 12, top); g.quadraticCurveTo(cx - 4, top + 1, cx, top + 5); g.quadraticCurveTo(cx + 4, top + 1, cx + 12, top); g.bezierCurveTo(cx + 24, top - 1, cx + hw * .6, cy - 8 - o * 3, R, c);
@@ -114,7 +111,7 @@ export function createFace(canvas, art) {
     // lower lip
     g.shadowColor = '#b9545a'; g.fillStyle = lin(g, il - 2, bot + 1, [[0, '#a93c46'], [.35, '#d3646a'], [.7, '#c4545b'], [1, '#97373f']]);
     g.beginPath(); g.moveTo(L + 1, c); g.bezierCurveTo(cx - hw * .55, il + 1, cx - hw * .3, il, cx, il); g.bezierCurveTo(cx + hw * .3, il, cx + hw * .55, il + 1, R - 1, c); g.bezierCurveTo(cx + hw * .72, bot - 5, cx + hw * .4, bot + 1, cx, bot + 1); g.bezierCurveTo(cx - hw * .4, bot + 1, cx - hw * .72, bot - 5, L + 1, c); g.fill();
-    g.shadowColor = '#ffd9cf'; g.shadowBlur = 3 * PAD; g.fillStyle = '#ffd5cb77'; g.beginPath(); g.ellipse(cx - 9, il + 8, hw * .26, 2.6, .03, 0, 7); g.fill(); g.shadowBlur = 0; g.shadowColor = 'transparent';
+    g.shadowColor = '#ffd9cf'; g.shadowBlur = 6; g.fillStyle = '#ffd5cb77'; g.beginPath(); g.ellipse(cx - 9, il + 8, hw * .26, 2.6, .03, 0, 7); g.fill(); g.shadowBlur = 0; g.shadowColor = 'transparent';
     if (o < .1) { g.strokeStyle = '#4f121ccc'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(L + 1, c); g.bezierCurveTo(cx - hw * k, iu, cx - 9, iu - 1, cx, iu + 2); g.bezierCurveTo(cx + 9, iu - 1, cx + hw * k, iu, R - 1, c); g.stroke(); }
     // corners
     for (const x of [L, R]) { q = g.createRadialGradient(x, c, 0, x, c, 8); q.addColorStop(0, '#6e2a2a99'); q.addColorStop(1, '#6e2a2a00'); g.fillStyle = q; g.fillRect(x - 9, c - 9, 18, 18); }
@@ -149,7 +146,7 @@ export function createFace(canvas, art) {
   function render(breath) {
     clear(eyes); drawEye(eyes.g, 0, s); drawEye(eyes.g, 1, s); upload(eyes);
     clear(mouth); drawMouth(mouth.g, s); upload(mouth);
-    const px = Math.min(2000, Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1))) || 600;
+    const px = Math.min(1200, Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1))) || 600;
     if (canvas.width !== px) canvas.width = canvas.height = px;
     gl.viewport(0, 0, px, px);
     draw(layers.bg, full, 0, 0); draw(layers.back, full, 1, breath); draw(layers.face, full, 2, breath);
