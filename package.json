@@ -23,7 +23,7 @@
     "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "icons": "node art/icons.js && python3 art/icons.py"
+    "icons": "python3 art/icons.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -39,7 +39,7 @@ The prototype gets its replies, voice and microphone from claude.ai, so opened f
 ## Repainting her
 
 ```sh
-npm install playwright && npx playwright install chromium
+pnpm exec playwright install chromium
 node art/build.js
 ```
 
@@ -47,13 +47,22 @@ This rewrites `prototype/art.js` and saves a flat preview at `art/flat.jpg`.
 
 ## Remaking the icons
 
-`art/portrait.png` is the still of Harmony that every icon comes from.
+Every icon comes from four pictures in `art/icons/`, made with Nano Banana from `art/portrait.png`:
+
+| Picture | Used for |
+| --- | --- |
+| `harmony-app-icon.png` | The app icon, 128 pixels and up, and the website's large icons |
+| `harmony-small-icon.png` | The app icon at 48 and 64 pixels |
+| `harmony-tray-icon.png` | The rose: 32 pixels and under, the menu bar or tray, and browser tabs |
+| `harmony-link-preview.png` | The picture shown when someone shares the website |
+
+To change one, replace the picture and run:
 
 ```sh
-node art/icons.js && python3 art/icons.py
+pnpm icons
 ```
 
-This writes `build/` (the app's icons for macOS, Windows and Linux, the tray and the badge) and `site/public/` (the website's icons and the link preview picture). The second step needs Pillow. Sizes under 64 pixels use a close-up of her face, because the full frame blurs that small.
+This writes `build/` and `site/public/`. It needs Python with Pillow.
 
 ## Documents
 

@@ -1,4 +1,7 @@
-const {chromium}=require('playwright');const fs=require('fs');
+import fs from 'node:fs';
+import { chromium } from '@playwright/test';
+const __dirname = import.meta.dirname;
+
 (async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
 await p.goto('file://'+__dirname+'/art.html');const o={};
 for(const [k,t,q] of [['bg','image/jpeg',.86],['back','image/webp',.88],['face','image/webp',.92],['front','image/webp',.88]])o[k]=await p.evaluate(a=>out(...a),[k,t,q]);
