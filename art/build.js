@@ -1,8 +1,25 @@
-const {chromium}=require('playwright');const fs=require('fs');
-(async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto('file://'+__dirname+'/art.html');const o={};
-for(const [k,t,q] of [['bg','image/jpeg',.86],['back','image/webp',.88],['face','image/webp',.92],['front','image/webp',.88]])o[k]=await p.evaluate(a=>out(...a),[k,t,q]);
-fs.writeFileSync(__dirname+'/../prototype/art.js','// Harmony\'s painted layers (1200x1200 each): sky, veil and dress, face, hair and roses.\nwindow.ART='+JSON.stringify(o,null,1)+';\n');
-for(const k in o)console.log(k,o[k].length);
-const u=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=1200;const x=c.getContext('2d');for(const k of['bg','back','face','front'])x.drawImage(L[k].canvas,0,0);return c.toDataURL('image/jpeg',.9)});
-fs.writeFileSync(__dirname+'/flat.jpg',Buffer.from(u.split(',')[1],'base64'));await b.close()})()
+// Paints Harmony's layers from art.html into the app. Run `node art/build.js`, then `node art/icons.js`.
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from '@playwright/test';
+
+const out = path.join(import.meta.dirname, '../src/renderer/src/assets/face');
+const layers = [
+  ['bg', 'jpg', 'image/jpeg', 0.88],
+  ['back', 'webp', 'image/webp', 0.88],
+  ['face', 'webp', 'image/webp', 0.92],
+  ['front', 'webp', 'image/webp', 0.9],
+];
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  page.on('pageerror', (error) => console.log('ERR', error.message));
+  await page.goto('file://' + path.join(import.meta.dirname, 'art.html'));
+  for (const [name, ext, type, quality] of layers) {
+    const url = await page.evaluate((args) => window.out(...args), [name, type, quality]);
+    const bytes = Buffer.from(url.split(',')[1], 'base64');
+    fs.writeFileSync(path.join(out, `${name}.${ext}`), bytes);
+    console.log(name, Math.round(bytes.length / 1024), 'KB');
+  }
+  await browser.close();
+})();

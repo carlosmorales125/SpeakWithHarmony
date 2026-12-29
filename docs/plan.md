@@ -136,6 +136,6 @@ The website, DNS, email sign-up API and the rules for touching Carlos's account 
 
 **Minimum age:** 16, as with Alex.
 
-**Icons:** Harmony's framed portrait, for the app and the website. Sizes under 64 pixels use a close-up of her face in a gold ring.
+**Icons:** Harmony's framed portrait, for the app and the website. Sizes up to 64 pixels use a simple drawing of her face in a gold ring.
 
 **Web address:** speakwithharmony.com, bought on Cloudflare on December 29, 2026. The marketing site will be hosted on Cloudflare Pages, as with Alex.

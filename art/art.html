@@ -1,6 +1,10 @@
 <!DOCTYPE html><body style="margin:0;background:#777"><script>
-const S=1200;let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
-const mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.lineCap=x.lineJoin='round';return x};
+// Everything is drawn in 1200 x 1200 units and painted at Z times that, so the picture is the same at any size.
+const S=1200,Z=2;let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
+const mk=()=>{const c=document.createElement('canvas');c.width=c.height=S*Z;const x=c.getContext('2d');x.scale(Z,Z);x.lineCap=x.lineJoin='round';
+  // Canvas ignores the scale for shadows and blurs, so those are scaled here.
+  const proto=CanvasRenderingContext2D.prototype,own=(k,f)=>{const d=Object.getOwnPropertyDescriptor(proto,k);Object.defineProperty(x,k,{set(v){d.set.call(x,f(v))},get(){return d.get.call(x)}})};
+  own('shadowBlur',v=>v*Z);own('shadowOffsetY',v=>v*Z);own('filter',v=>v.replace(/[\d.]+(?=px)/,n=>n*Z));return x};
 const P=d=>new Path2D(d);
 const mir=(x,f)=>{f(x);x.save();x.translate(S,0);x.scale(-1,1);f(x);x.restore()};
 const blur=(x,b,f)=>{x.save();x.filter=`blur(${b}px)`;f(x);x.restore()};
@@ -30,9 +34,11 @@ function rose(x,cx,cy,r,h,rot=0){ // h:[dark,mid,light]
 function leaf(x,cx,cy,l,a){x.save();x.translate(cx,cy);x.rotate(a);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=8;
   x.fillStyle=lin(x,0,-l*.3,0,l*.3,[[0,'#8a9a5c'],[.5,'#4c6340'],[1,'#22382c']]);x.fill(P(`M0 0C${l*.25} ${-l*.36} ${l*.7} ${-l*.3} ${l} 0C${l*.7} ${l*.26} ${l*.25} ${l*.3} 0 0`));
   x.shadowColor='transparent';x.strokeStyle='#b9c07e88';x.lineWidth=1.5;x.stroke(P(`M0 0Q${l*.5} ${-l*.06} ${l} 0`));x.restore()}
-function grain(x,amt,atop=true){const n=mk(),im=n.createImageData(S,S);for(let i=0;i<S*S;i++){const v=R()<.5?0:255;im.data.set([v,v,v,R()*amt],i*4)}n.putImageData(im,0,0);
-  x.save();x.setTransform(1,0,0,1,0,0);if(atop)x.globalCompositeOperation='source-atop';x.filter='blur(.7px)';x.drawImage(n.canvas,0,0);
-  x.restore()}
+function grain(x,amt){ // fine canvas grain, light enough to keep edges crisp
+  let g=99;const G=()=>(g=(g*16807)%2147483647)/2147483647,n=mk(),W=S*Z,im=n.createImageData(W,W);
+  for(let i=0;i<W*W;i++){const v=G()<.5?0:255;im.data.set([v,v,v,G()*amt*.4],i*4)}n.putImageData(im,0,0);
+  for(let i=0;i<S*S*2;i++)R(); // keeps the brush strokes that follow where they have always been
+  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(n.canvas,0,0);x.restore()}
 function daub(x,n,cols,len,area,al=.12,ang=()=>rr(0,3)){x.save();x.globalCompositeOperation='source-atop';for(let i=0;i<n;i++){const a=ang(),l=rr(.4,1)*len,px=rr(area[0],area[2]),py=rr(area[1],area[3]);x.globalAlpha=al*R();x.strokeStyle=cols[R()*cols.length|0];x.lineWidth=rr(2,9);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a)*l*.5+4,py+Math.sin(a)*l*.5-4,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}x.restore()}
 const gold=(x,a,b,c,d)=>lin(x,a,b,c,d,[[0,'#8a5a1c'],[.25,'#f2cf74'],[.45,'#c58f35'],[.65,'#ffe7a0'],[1,'#94611f']]);
 const FACE='M600 318C700 318 758 385 767 480C772 545 768 610 755 668C745 717 729 764 693 804C662 838 632 863 600 863C568 863 538 838 507 804C471 764 455 717 445 668C432 610 428 545 433 480C442 385 500 318 600 318Z';
