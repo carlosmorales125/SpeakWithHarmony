@@ -23,6 +23,7 @@
     "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "eval:guardrails": "vitest run --config vitest.evals.config.ts",
     "icons": "python3 art/icons.py",
     "db:generate": "drizzle-kit generate"
   },

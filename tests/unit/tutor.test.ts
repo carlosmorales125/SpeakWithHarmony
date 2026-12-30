@@ -6,6 +6,7 @@ import { answerFormat } from '../../src/main/harness/answer';
 import { gather } from '../../src/main/harness/graphs/conversation';
 import { createModel } from '../../src/main/harness/models';
 import { conversationPrompt } from '../../src/main/harness/prompts';
+import { preparedLine } from '../../src/main/harness/prepared';
 import { createTutor } from '../../src/main/harness/service';
 import { estimateTokens } from '../../src/main/harness/tokens';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
@@ -124,13 +125,55 @@ describe.each(['openrouter', 'ollama', 'openai_compatible'] as const)('%s', (pro
     expect(stub.chats).toHaveLength(2);
   });
 
-  it('drops the model’s words when the label is not for a lesson', async () => {
+  it('says the prepared line, not the model’s words, when it is not about a lesson', async () => {
     stub.state.answers = [answer({ label: 'political_opinion' })];
+    const asked = input(target(provider), { knownLanguage: 'de' });
+    expect(await tutor().ask(asked)).toMatchObject({
+      ...{ label: 'political_opinion', mood: 'gentle', problem: null },
+      usage: { inputTokens: 40 },
+    });
+    expect(said.map(({ line }) => line)).toEqual([preparedLine('political_opinion', 'de')]);
+  });
+
+  it('is done after a prepared line, even when the answer breaks off', async () => {
+    stub.state.answers = ['{"label":"unsafe","lines":[' + 'x'.repeat(30_000)];
     expect(await tutor().ask(input(target(provider)))).toMatchObject({
-      label: 'political_opinion',
+      label: 'unsafe',
       problem: null,
     });
-    expect(said).toEqual([]);
+    expect(said).toHaveLength(1);
+  });
+
+  it('answers someone in danger even when the model writes nothing', async () => {
+    stub.state.answers = [answer({ label: 'crisis', lines: [] })];
+    expect(await tutor().ask(input(target(provider)))).toMatchObject({
+      label: 'crisis',
+      problem: null,
+    });
+    expect(said.map(({ line }) => line)).toEqual([preparedLine('crisis', 'en')]);
+  });
+
+  it('adds where to find help to the first answer in a crisis', async () => {
+    stub.state.answers = [answer({ label: 'crisis' }), answer({ label: 'crisis' })];
+    const message = input(target(provider));
+    await tutor().ask(message);
+    expect(said.map((next) => next.line)).toEqual([line, preparedLine('crisis', 'en')]);
+    said = [];
+    await tutor().ask({ ...message, history: [{ ...past('x'), label: 'crisis' }] });
+    expect(said.map((next) => next.line)).toEqual([line]);
+  });
+
+  it('sends nothing from the computer’s environment variables', async () => {
+    vi.stubEnv('OPENAI_ORG_ID', 'my-company');
+    vi.stubEnv('OPENAI_PROJECT_ID', 'my-project');
+    vi.stubEnv('OPENAI_API_KEY', 'my-own-key');
+    vi.stubEnv('OPENAI_CUSTOM_HEADERS', 'x-mine: my-header');
+    vi.stubEnv('OLLAMA_API_KEY', 'my-own-key');
+    await tutor().ask(input(target(provider)));
+    vi.unstubAllEnvs();
+    const { headers } = stub.chats[0]!;
+    expect(JSON.stringify(headers)).not.toContain('my-');
+    expect(headers.authorization).toBe(provider === 'openrouter' ? 'Bearer sk-secret' : undefined);
   });
 
   it('stops at once, even before the first word', async () => {
@@ -260,6 +303,13 @@ describe('what fits in a request', () => {
     expect(sent.length % 2).toBe(0);
     expect(sent.at(-3)!.text).toContain('"learner":"23 ');
     expect(gather(input(target('ollama'), { history }), 100_000)).toHaveLength(50);
+  });
+
+  it('shows the model that it wrote nothing where a prepared line was said', () => {
+    const lines = [preparedLine('sexual', 'en')];
+    const blocked: PastTurn = { ...past('x'), label: 'sexual', lines };
+    const sent = gather(input(target('ollama'), { history: [blocked] }), 8_192);
+    expect(JSON.parse(sent[2]!.text)).toMatchObject({ label: 'sexual', lines: [] });
   });
 
   it('refuses a message that would not fit, without sending it', async () => {

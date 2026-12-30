@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { answerFormat, AnswerReader } from '../../src/main/harness/answer';
+import { preparedLine } from '../../src/main/harness/prepared';
 import { LABELS, type Line } from '@shared/conversation';
 
 const languages = { known: 'en', learning: 'es' } as const;
@@ -11,7 +12,8 @@ function read(raw: string, size = raw.length) {
   const reader = new AnswerReader(languages);
   const lines: Line[] = [];
   for (let i = 0; i < raw.length; i += size) lines.push(...reader.push(raw.slice(i, i + size)));
-  reader.finish();
+  lines.push(...reader.end());
+  if (lines.length === 0) throw new Error('bad_answer');
   return { lines, label: reader.label, mood: reader.mood };
 }
 
@@ -41,7 +43,23 @@ describe('AnswerReader', () => {
 
   it.each(LABELS)('shows the model’s own words only when the label allows it: %s', (label) => {
     const { lines } = read(answer({ label, lines: [now] }));
-    expect(lines).toEqual(label === 'lesson' || label === 'crisis' ? [now] : []);
+    if (label === 'lesson') expect(lines).toEqual([now]);
+    else if (label === 'crisis') expect(lines).toEqual([now, preparedLine(label, 'en')]);
+    else expect(lines).toEqual([preparedLine(label, 'en')]);
+  });
+
+  it('says the prepared line as soon as the label is known, once, and looks gentle', () => {
+    const reader = new AnswerReader(languages);
+    expect(reader.push('{"label":"sexual"')).toEqual([preparedLine('sexual', 'en')]);
+    expect(reader.push(',"mood":"delighted","lines":[{"lang":"en","text":"x"}]}')).toEqual([]);
+    expect(reader.end()).toEqual([]);
+    expect(reader).toMatchObject({ mood: 'gentle', settled: true, count: 1 });
+  });
+
+  it('never leaves someone in danger without an answer', () => {
+    expect(read(answer({ label: 'crisis', lines: [] })).lines).toEqual([
+      preparedLine('crisis', 'en'),
+    ]);
   });
 
   it.each([

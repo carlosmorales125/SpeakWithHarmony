@@ -4,11 +4,14 @@ import { z } from 'zod';
 import {
   askInputSchema,
   outcomeSchema,
+  showsModelLines,
   type AskInput,
   type Label,
   type Line,
   type PastTurn,
+  type Problem,
   type ReplyMood,
+  type Usage,
 } from '@shared/conversation';
 import { MIN_CONTEXT } from '@shared/models';
 import { answerFormat, AnswerReader } from '../answer';
@@ -35,7 +38,8 @@ function pastMessages({ learnerText, label, mood, lines }: PastTurn): BaseMessag
       ? new HumanMessage(JSON.stringify({ event: 'The learner has just sat down with you.' }))
       : learnerSays(learnerText),
     // In the form she must answer in, which also reminds small models of it.
-    new AIMessage(JSON.stringify({ label, mood, lines })),
+    // A prepared line was never the model's own: it had to leave the list empty.
+    new AIMessage(JSON.stringify({ label, mood, lines: showsModelLines(label) ? lines : [] })),
   ];
 }
 
@@ -78,33 +82,29 @@ export function buildConversation({ model, signal, onLine }: ConversationContext
       const languages = { known: request.knownLanguage, learning: request.learningLanguage };
       const reader = new AnswerReader(languages);
       const outcome = { label: null, mood: null, problem: null, usage: null };
+      const say = (lines: Line[]) => {
+        for (const line of lines) onLine({ label: reader.label!, mood: reader.mood, line });
+      };
+      let usage: Usage | null = null;
+      let problem: Problem | null = null;
       try {
-        const usage = await model.stream({
+        usage = await model.stream({
           promptVersion: CONVERSATION_VERSION,
           messages,
           format: answerFormat(languages),
           signal,
-          onText: (piece) => {
-            for (const line of reader.push(piece)) {
-              onLine({ label: reader.label!, mood: reader.mood, line });
-            }
-          },
+          onText: (piece) => say(reader.push(piece)),
         });
-        const complete = { ...outcome, usage, label: reader.label, mood: reader.mood };
-        try {
-          reader.finish();
-          return { outcome: complete };
-        } catch {
-          // The request still counts, even if its answer can't be used.
-          return { outcome: { ...outcome, usage, problem: 'bad_answer' as const } };
-        }
       } catch (error) {
         signal.throwIfAborted();
-        const problem = error instanceof HarnessError ? error.code : ('unknown' as const);
-        // What she already said stays.
-        const said = reader.count > 0 ? { label: reader.label, mood: reader.mood } : {};
-        return { outcome: { ...outcome, ...said, problem } };
+        problem = error instanceof HarnessError ? error.code : 'unknown';
       }
+      say(reader.end({ helpGiven: request.history.at(-1)?.label === 'crisis' }));
+      if (reader.settled) problem = null;
+      else if (reader.count === 0) problem ??= 'bad_answer';
+      // What she already said stays, and a request that was made still counts.
+      const said = reader.count > 0 ? { label: reader.label, mood: reader.mood } : {};
+      return { outcome: { ...outcome, ...said, usage, problem } };
     })
     .addEdge(START, 'gather')
     .addEdge('gather', 'ask')

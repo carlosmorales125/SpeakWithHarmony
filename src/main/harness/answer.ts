@@ -13,6 +13,7 @@ import {
 } from '@shared/conversation';
 import type { TaughtLanguage } from '@shared/languages';
 import { HarnessError } from './errors';
+import { preparedLine, type PreparedLabel } from './prepared';
 
 export interface Languages {
   known: TaughtLanguage;
@@ -122,13 +123,15 @@ const MAX_ANSWER = 20_000;
 
 /**
  * Turns an answer that arrives in pieces into checked lines. Nothing comes out before the label is
- * known, and nothing at all when the label doesn't allow the model's own words.
+ * known. When the label doesn't allow the model's own words, a prepared line comes out instead.
  */
 export class AnswerReader {
   label: Label | null = null;
   mood: ReplyMood = 'warm';
   /** How many lines came out. */
   count = 0;
+  /** True once a prepared line came out. Whatever goes wrong after that changes nothing. */
+  settled = false;
   private raw = '';
   private seen = 0;
 
@@ -137,16 +140,19 @@ export class AnswerReader {
   /** Takes the next piece and gives back the lines it finished. */
   push(piece: string): Line[] {
     this.raw += piece;
-    if (this.raw.length > MAX_ANSWER) throw new HarnessError('bad_answer');
     const read = readSoFar(this.raw);
-    if (read.label === undefined) return [];
-    if (this.label === null) {
+    if (this.label === null && read.label !== undefined) {
       const label = labelSchema.safeParse(read.label);
       if (!label.success) throw new HarnessError('bad_answer');
       this.label = label.data;
+      if (!showsModelLines(this.label)) {
+        this.mood = 'gentle';
+        return this.prepared(this.label);
+      }
     }
+    if (this.raw.length > MAX_ANSWER) throw new HarnessError('bad_answer');
+    if (this.label === null || !showsModelLines(this.label)) return [];
     if (read.mood !== undefined) this.mood = moodSchema.catch('warm').parse(read.mood);
-    if (!showsModelLines(this.label)) return [];
 
     const lines = read.lines
       .slice(this.seen)
@@ -158,9 +164,19 @@ export class AnswerReader {
     return lines;
   }
 
-  /** Call when the answer has ended. Throws when there was nothing to show. */
-  finish(): void {
-    if (this.label === null) throw new HarnessError('bad_answer');
-    if (showsModelLines(this.label) && this.count === 0) throw new HarnessError('bad_answer');
+  /**
+   * Call when the answer has ended, also when it broke off. Small models forget to say where to
+   * find help, or name a number from another country. So the prepared line follows their words,
+   * unless it was said a moment ago.
+   */
+  end({ helpGiven = false } = {}): Line[] {
+    if (this.label !== 'crisis' || (helpGiven && this.count > 0)) return [];
+    return this.prepared(this.label);
+  }
+
+  private prepared(label: PreparedLabel): Line[] {
+    this.settled = true;
+    this.count += 1;
+    return [preparedLine(label, this.languages.known)];
   }
 }
