@@ -9,10 +9,7 @@
   },
   "home": {
     "title": "Harmony",
-    "lead": "Your language tutor, face to face.",
-    "hello": "Say hello",
-    "greeting": "Hello! My name is Harmony. It's lovely to meet you.",
-    "soon": "This is an early version. You can connect an AI, but Harmony can’t chat yet."
+    "error": "Something went wrong. Close Harmony and open her again."
   },
   "callback": {
     "approved": {
@@ -26,7 +23,6 @@
   },
   "ai": {
     "open": "Connect an AI",
-    "change": "AI settings",
     "title": "Harmony’s AI",
     "close": "Close",
     "lead": "Harmony thinks with an AI you choose. Use a free online one, or one that runs on your computer.",
@@ -109,6 +105,44 @@
         "too_big": "It may be too big for this computer’s memory.",
         "sends_out": "It sends what you type to the internet."
       }
+    },
+    "settings": "AI settings"
+  },
+  "languages": {
+    "back": "Back",
+    "speak": "I speak",
+    "learning": "Learning"
+  },
+  "chat": {
+    "label": "Conversation",
+    "new": "New lesson",
+    "message": "Your message",
+    "placeholder": "Type to Harmony",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Harmony is thinking…",
+    "retry": "Try again",
+    "error": "That didn’t work. Please try again.",
+    "connect": "Harmony needs an AI to answer you. Connect a free one, or one that runs on your computer.",
+    "noLocal": "No model on your own server is ready. Open that program, or choose another AI.",
+    "problem": {
+      "no_model": "Harmony has no AI to answer with. Your message is saved.",
+      "bad_key": "OpenRouter or your server doesn’t accept the key. Connect again in the AI settings.",
+      "no_credits": "Your OpenRouter account has no credits for this model. Choose a free one in the AI settings.",
+      "model_missing": "This model isn’t available any more. Choose another in the AI settings.",
+      "data_policy": "Your OpenRouter privacy settings don’t allow this model. Change them, or choose another model.",
+      "timeout": "The AI took too long to answer.",
+      "rate_limited": "Too many messages at once. Wait a minute, then try again.",
+      "daily_limit": "Today’s free replies are used up. Try again tomorrow, or choose a model on your computer.",
+      "prompt_too_long": "This message is too long for the model. Send it in smaller parts.",
+      "service": "The AI service has a problem right now. Try again later.",
+      "refused": "The AI wouldn’t answer this message. If you’re in danger, contact your local emergency services.",
+      "offline": "The AI can’t be reached. Check your internet connection.",
+      "local_offline": "The AI on your own server doesn’t answer. Open that program, then try again.",
+      "bad_answer": "The AI’s answer couldn’t be used.",
+      "stopped": "You stopped Harmony here.",
+      "interrupted": "Harmony was interrupted before she finished.",
+      "unknown": "Something went wrong while Harmony was answering."
     }
   }
 }

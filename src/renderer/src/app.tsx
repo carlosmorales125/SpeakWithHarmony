@@ -1,39 +1,86 @@
-import { useCallback, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AiSettings } from '@/components/ai/ai-settings';
+import type { TaughtLanguage } from '@shared/languages';
+import type { Settings } from '@shared/settings';
+import { Button, Problem } from '@/components/ai/ui';
+import { Chat } from '@/components/chat/chat';
 import { HarmonyFace } from '@/components/harmony-face';
+import { LanguageQuestion } from '@/components/language-question';
 import { StorageNotice } from '@/components/storage-notice';
+import { useSpeech } from '@/lib/use-speech';
+import questions from '@/locales/questions.json';
+
+type Languages = Pick<Settings, 'known_language' | 'learning_language'>;
 
 export function App() {
   const { t } = useTranslation();
-  const [line, setLine] = useState<string | null>(null);
-  const [greeted, setGreeted] = useState(false);
-  const said = useCallback(() => setLine(null), []);
+  const speech = useSpeech();
+  const [thinking, setThinking] = useState(false);
+  const [languages, setLanguages] = useState<Languages | null>(null);
+  const [suggested, setSuggested] = useState<TaughtLanguage | null>(null);
+  const [failed, setFailed] = useState(false);
 
+  useEffect(() => {
+    Promise.all([window.api.settings.get(), window.api.app.status()]).then(
+      ([settings, { systemLanguage }]) => {
+        setSuggested(systemLanguage);
+        setLanguages(settings);
+      },
+      () => setFailed(true),
+    );
+  }, []);
+
+  /** Shown only once it is saved, because main opens the lesson from the saved languages. */
+  const save = (next: Partial<Languages>) => {
+    window.api.settings.set(next).then(
+      (settings) => {
+        setFailed(false);
+        setLanguages(settings);
+      },
+      () => setFailed(true),
+    );
+  };
+
+  const { known_language: known = null, learning_language: learning = null } = languages ?? {};
   return (
-    <main className="grid h-dvh grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-12 p-8">
+    <main className="grid h-dvh grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-10 p-8">
       <div className="flex justify-center">
-        <HarmonyFace line={line} onSaid={said} />
+        <HarmonyFace line={speech.line} thinking={thinking} onSaid={speech.next} />
       </div>
-      <div className="max-w-md space-y-6">
-        <h1 className="font-display text-6xl">{t('home.title')}</h1>
-        <p className="text-xl text-soft">{t('home.lead')}</p>
-        <button
-          type="button"
-          className="min-h-14 rounded-full bg-rose px-8 text-lg font-semibold text-deep hover:bg-rose-bright"
-          onClick={() => {
-            setGreeted(true);
-            setLine(t('home.greeting'));
-          }}
-        >
-          {t('home.hello')}
-        </button>
-        <p aria-live="polite" className="min-h-8 text-2xl">
-          {greeted && t('home.greeting')}
-        </p>
-        <p className="text-soft">{t('home.soon')}</p>
-        <AiSettings />
+      <div className="flex h-full min-h-0 flex-col gap-4">
+        <h1 className="font-display text-4xl">{t('home.title')}</h1>
         <StorageNotice />
+        {failed && <Problem>{t('home.error')}</Problem>}
+        {languages && !known && (
+          <LanguageQuestion
+            question={questions[suggested ?? 'en'].speak}
+            questionLanguage={suggested ?? 'en'}
+            suggested={suggested}
+            // Only when the other one was chosen first.
+            without={learning}
+            onPick={(language) => save({ known_language: language })}
+          />
+        )}
+        {known && !learning && (
+          <LanguageQuestion
+            question={questions[known].learn}
+            questionLanguage={known}
+            without={known}
+            onPick={(language) => save({ learning_language: language })}
+          >
+            <Button onClick={() => save({ known_language: null })}>{t('languages.back')}</Button>
+          </LanguageQuestion>
+        )}
+        {known && learning && (
+          <Chat
+            pair={{ known, learning }}
+            onPair={(pair) =>
+              save({ known_language: pair.known, learning_language: pair.learning })
+            }
+            speech={speech}
+            onThinking={setThinking}
+          />
+        )}
       </div>
     </main>
   );

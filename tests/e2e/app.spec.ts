@@ -90,6 +90,13 @@ const test = base.extend<{
   harmony: async ({ launch }, use) => use(await launch()),
 });
 
+/** Answers both first questions the way a person does. */
+async function pickLanguages(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await page.getByRole('button', { name: 'Español', exact: true }).click();
+  await expect(page.getByText('¡Hola! Me llamo Harmony.')).toBeVisible();
+}
+
 const mouth = async (page: Page) => {
   const box = (await page.getByTestId('face').boundingBox())!;
   // Her mouth and chin, in the middle of the lower half of the picture.
@@ -112,10 +119,9 @@ test('shows Harmony, alive, with nothing broken', async ({ harmony: { page, prob
   expect(problems).toEqual([]);
 });
 
-test('moves her lips when she says hello', async ({ harmony: { page } }) => {
+test('moves her lips when she greets', async ({ harmony: { page } }) => {
   await expect(page.getByTestId('face')).toHaveAttribute('data-awake', 'true');
-  await page.getByRole('button', { name: 'Say hello' }).click();
-  await expect(page.getByText('Hello! My name is Harmony.')).toBeVisible();
+  await pickLanguages(page);
   const seen = new Set<string>();
   for (let i = 0; i < 5; i++) seen.add((await mouth(page)).toString('base64'));
   expect(seen.size).toBeGreaterThan(2);
@@ -205,6 +211,7 @@ test('signs in to OpenRouter, keeps the key, and lets go of it', async ({ launch
         return Promise.resolve();
       };
     });
+    await pickLanguages(first.page);
     await first.page.getByRole('button', { name: 'Connect an AI' }).click();
     await first.page.getByRole('button', { name: 'Sign in to OpenRouter' }).click();
     await expect(first.page.getByText('Finish signing in in your browser.')).toBeVisible();
@@ -214,8 +221,10 @@ test('signs in to OpenRouter, keeps the key, and lets go of it', async ({ launch
 
     await expect(first.page.getByText('key ending in beef')).toBeVisible();
     await expect(first.page.getByText('47 of 50 free replies left today.')).toBeVisible();
-    await expect(first.page.getByText('Using Z.ai: GLM 5.3 (free)')).toBeVisible();
-    await expect(first.page.getByText('sent over the internet')).toBeVisible();
+    await expect(
+      first.page.getByRole('dialog').getByText('Using Z.ai: GLM 5.3 (free)'),
+    ).toBeVisible();
+    await expect(first.page.getByRole('dialog').getByText('sent over the internet')).toBeVisible();
     expect(await axe(first.page)).toEqual([]);
     expect(await first.page.content()).not.toContain(GOOD_KEY);
     const { saved } = await first.page.evaluate(() => window.api.openRouter.status());
@@ -243,12 +252,13 @@ test('finds Ollama, uses a model that fits, and lets the person pick', async ({ 
   try {
     const servers = { HARMONY_OLLAMA_URL: server.url };
     const { page, problems } = await launch(servers);
+    await pickLanguages(page);
     await page.getByRole('button', { name: 'Connect an AI' }).click();
     await page.getByRole('button', { name: 'Use Ollama' }).click();
-    await expect(page.getByText('Using llama3.2')).toBeVisible();
-    await expect(page.getByText('stays on this computer')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('Using llama3.2')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('stays on this computer')).toBeVisible();
     await page.getByRole('radio', { name: /^huge/ }).check();
-    await expect(page.getByText('Using huge')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('Using huge')).toBeVisible();
     expect(await page.evaluate(() => window.api.settings.get())).toMatchObject({
       model: { provider: 'local', model: 'huge:latest' },
     });
@@ -265,6 +275,7 @@ test('connects LM Studio by address, and says what is wrong with a bad one', asy
   const server = await startModelServer();
   server.state.speaks.ollama = false;
   try {
+    await pickLanguages(page);
     await page.getByRole('button', { name: 'Connect an AI' }).click();
     await page.getByLabel('Program').selectOption('lmstudio');
     await page.getByLabel('Address').fill('http://ai.example.com');
@@ -290,20 +301,11 @@ const reply = (text: string) =>
   });
 
 /** Sends a message and waits for the whole answer, as the chat will. */
-const say = (page: Page, text: string) =>
-  page.evaluate(
-    (message) =>
-      new Promise<unknown>((resolve, reject) => {
-        const { conversation } = window.api;
-        const off = conversation.onTurn((turn) => {
-          if (turn.answering) return;
-          off();
-          resolve(turn);
-        });
-        conversation.send(message).catch(reject);
-      }),
-    text,
-  );
+async function say(page: Page, text: string): Promise<void> {
+  await page.getByLabel('Your message').fill(text);
+  await page.getByLabel('Your message').press('Enter');
+}
+const log = (page: Page) => page.getByRole('log');
 
 for (const kind of ['openrouter', 'ollama', 'lmstudio'] as const) {
   test(`holds a lesson through ${kind}, and continues it after a restart`, async ({ launch }) => {
@@ -326,18 +328,17 @@ for (const kind of ['openrouter', 'ollama', 'lmstudio'] as const) {
         },
         { kind, address: server.url, key: GOOD_KEY },
       );
-      expect(await say(first.page, 'Hi')).toMatchObject({
-        label: 'lesson',
-        mood: 'delighted',
-        problem: null,
-        lines: [{ lang: 'es', text: '¡Hola!' }, { lang: 'en' }],
-      });
+      // The languages were set behind the screen's back.
+      await first.page.reload();
+      await say(first.page, 'Hi');
+      await expect(log(first.page)).toContainText('¡Hola!A translationNow you try.');
       await quit(first.app);
 
       const { page } = await launch(servers);
-      const lesson = await page.evaluate(() => window.api.conversation.open());
-      expect(lesson!.turns).toMatchObject([{ learnerText: 'Hi', answering: false }]);
-      expect(await say(page, 'Hola')).toMatchObject({ lines: [{ text: '¡Muy bien!' }, {}] });
+      await expect(log(page).getByText('Hi', { exact: true })).toBeVisible();
+      await expect(log(page).getByText('¡Hola!', { exact: true })).toBeVisible();
+      await say(page, 'Hola');
+      await expect(log(page).getByText('¡Muy bien!')).toBeVisible();
       expect(JSON.stringify(server.chats[1]!.body.messages)).toContain('¡Hola!');
       expect(server.chats).toHaveLength(2);
     } finally {
@@ -345,3 +346,82 @@ for (const kind of ['openrouter', 'ollama', 'lmstudio'] as const) {
     }
   });
 }
+
+test('asks both questions once, in the language the learner speaks', async ({ launch }) => {
+  const first = await launch();
+  const { page } = first;
+  // Which language comes first depends on the computer.
+  await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+  await expect(page.getByRole('listitem')).toHaveCount(31);
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Deutsch' }).click();
+  await expect(page.getByRole('heading', { name: 'Was möchtest du lernen?' })).toBeFocused();
+  await expect(page.getByRole('listitem')).toHaveCount(30);
+  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Español', exact: true }).click();
+  await page.getByRole('button', { name: 'العربية' }).click();
+  await expect(log(page)).toContainText('اسمي هارموني');
+  await expect(log(page)).toContainText('Me alegra mucho que estés aquí.');
+  await quit(first.app);
+  const again = await launch();
+  await expect(again.page.getByLabel('Learning')).toHaveValue('ar');
+  await expect(again.page.getByLabel('I speak')).toHaveValue('es');
+});
+
+test('switches languages, comes back to the lesson, and starts a new one', async ({ launch }) => {
+  const server = await startModelServer();
+  server.state.answers = [reply('¡Muy bien!')];
+  try {
+    const { page, problems } = await launch({ HARMONY_OLLAMA_URL: server.url });
+    await pickLanguages(page);
+    await page.evaluate(
+      (address) => window.api.models.setLocalServer({ kind: 'ollama', address }),
+      server.url,
+    );
+    await say(page, 'Remember this');
+    await expect(log(page).getByText('¡Muy bien!')).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+
+    const learning = page.getByLabel('Learning');
+    await expect(learning.getByRole('option', { name: 'English' })).toHaveCount(0);
+    await learning.selectOption('ja');
+    await expect(log(page)).toContainText('ハーモニーです');
+    await expect(log(page)).not.toContainText('Remember this');
+    await learning.selectOption('es');
+    await expect(log(page)).toContainText('Remember this');
+    await page.getByRole('button', { name: 'New lesson' }).click();
+    await expect(log(page)).not.toContainText('Remember this');
+    await expect(log(page)).toContainText('Me llamo Harmony');
+    expect(problems).toEqual([]);
+  } finally {
+    await server.close();
+  }
+});
+
+test('stops, says what is wrong, and tries again when asked', async ({ harmony: { page } }) => {
+  const server = await startModelServer();
+  try {
+    await pickLanguages(page);
+    // No AI yet: the words are kept.
+    await say(page, 'Teach me');
+    await expect(log(page)).toContainText('Harmony has no AI to answer with.');
+    await page.evaluate(
+      (address) => window.api.models.setLocalServer({ kind: 'ollama', address }),
+      server.url,
+    );
+    server.state.hang = true;
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByText('Harmony is thinking…')).toBeVisible();
+    await expect.poll(() => server.chats.length).toBe(1);
+    await page.getByRole('button', { name: 'Stop' }).click();
+    await expect(log(page)).toContainText('You stopped Harmony here.');
+    server.state.hang = false;
+    server.state.answers = [reply('Claro')];
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(log(page).getByText('Claro')).toBeVisible();
+    await expect(log(page).getByText('Teach me')).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  } finally {
+    await server.close();
+  }
+});

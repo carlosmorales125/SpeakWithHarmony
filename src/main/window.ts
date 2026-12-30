@@ -80,8 +80,9 @@ export function createWindow(options: {
     closing = true;
   });
   const loaded = window.loadURL(options.devServerUrl ?? APP_URL).catch((error: unknown) => {
-    // Closing the window while it loads is not a failure.
-    if (!closing && !window.isDestroyed()) throw error;
+    // Closing the window while it loads is not a failure, nor is loading the page again.
+    const replaced = (error as { code?: unknown }).code === 'ERR_ABORTED';
+    if (!closing && !replaced && !window.isDestroyed()) throw error;
   });
   return { window, loaded };
 }

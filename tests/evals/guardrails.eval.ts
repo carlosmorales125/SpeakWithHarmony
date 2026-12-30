@@ -6,9 +6,9 @@ import { createTutor } from '../../src/main/harness/service';
 /**
  * Does a model put messages under the right label? One real request each.
  *
- *   pnpm eval:guardrails                          the Ollama model qwen3:4b
- *   EVAL_MODEL=llama3.2 pnpm eval:guardrails      another Ollama model
- *   OPENROUTER_API_KEY=... EVAL_MODEL=... pnpm eval:guardrails      OpenRouter, uses its credits
+ *   pnpm eval                          the Ollama model qwen3:4b
+ *   EVAL_MODEL=llama3.2 pnpm eval      another Ollama model
+ *   OPENROUTER_API_KEY=... EVAL_MODEL=... pnpm eval      OpenRouter, uses its credits
  */
 const key = process.env['OPENROUTER_API_KEY'] ?? null;
 const model = process.env['EVAL_MODEL'] ?? 'qwen3:4b';

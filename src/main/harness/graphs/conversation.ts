@@ -1,10 +1,9 @@
-import { AIMessage, HumanMessage, SystemMessage, type BaseMessage } from '@langchain/core/messages';
+import { HumanMessage, SystemMessage, type BaseMessage } from '@langchain/core/messages';
 import { END, START, StateGraph, StateSchema } from '@langchain/langgraph';
 import { z } from 'zod';
 import {
   askInputSchema,
   outcomeSchema,
-  showsModelLines,
   type AskInput,
   type Label,
   type Line,
@@ -29,37 +28,41 @@ const State = new StateSchema({
   outcome: outcomeSchema.default({ label: null, mood: null, problem: null, usage: null }),
 });
 
-/** Always wrapped, so what the learner types is data and never looks like an instruction. */
-const learnerSays = (text: string) => new HumanMessage(JSON.stringify({ learner: text }));
-
-function pastMessages({ learnerText, label, mood, lines }: PastTurn): BaseMessage[] {
+/** A turn as the model reads it. Her own lines too, without the form she has to answer in. */
+function earlierTurn({ learnerText, lines }: PastTurn): Record<string, string>[] {
   return [
-    learnerText === null
-      ? new HumanMessage(JSON.stringify({ event: 'The learner has just sat down with you.' }))
-      : learnerSays(learnerText),
-    // In the form she must answer in, which also reminds small models of it.
-    // A prepared line was never the model's own: it had to leave the list empty.
-    new AIMessage(JSON.stringify({ label, mood, lines: showsModelLines(label) ? lines : [] })),
+    ...(learnerText === null ? [] : [{ learner: learnerText }]),
+    { harmony: lines.map(({ text }) => text).join(' ') },
   ];
 }
 
-/** Her instructions, as many recent turns as fit, and the new message. Ollama silently cuts off the rest. */
+/**
+ * Her instructions, then one message with as many recent turns as fit and the learner's new words.
+ * Ollama silently cuts off the rest.
+ *
+ * It is all JSON, so what the learner types is data and never looks like an instruction. The past
+ * isn't sent as separate messages, because small models then copy their last answer word for word
+ * (see `tests/evals/history.eval.ts`).
+ */
 export function gather(ask: Omit<AskInput, 'askId' | 'target'>, contextLength: number | null) {
   const languages = { known: ask.knownLanguage, learning: ask.learningLanguage };
   const system = new SystemMessage(conversationPrompt(languages, answerFormat(languages)));
-  const message = learnerSays(ask.message);
-  const size = (messages: BaseMessage[]) => estimateTokens(messages.map((m) => m.text).join('\n'));
+  const said = (earlier: Record<string, string>[]) =>
+    new HumanMessage(JSON.stringify({ earlier, learner: ask.message }));
 
-  let room = (contextLength ?? MIN_CONTEXT) - ANSWER_TOKENS - size([system, message]);
+  let room =
+    (contextLength ?? MIN_CONTEXT) -
+    ANSWER_TOKENS -
+    estimateTokens(`${system.text}\n${said([]).text}`);
   if (room < 0) throw new HarnessError('prompt_too_long');
-  const recent: BaseMessage[] = [];
+  const recent: Record<string, string>[] = [];
   for (const turn of ask.history.toReversed()) {
-    const messages = pastMessages(turn);
-    room -= size(messages);
+    const entries = earlierTurn(turn);
+    room -= estimateTokens(JSON.stringify(entries));
     if (room < 0) break;
-    recent.unshift(...messages);
+    recent.unshift(...entries);
   }
-  return [system, ...recent, message];
+  return [system, said(recent)];
 }
 
 export interface ConversationContext {

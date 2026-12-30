@@ -6,6 +6,7 @@ import faceLayer from '@/assets/face/face.webp';
 import front from '@/assets/face/front.webp';
 import { createFace, type Face } from '@/face/face';
 import { mouthTrack } from '@/face/mouth-track';
+import type { SpokenLine } from '@/lib/use-speech';
 import { BrassFrame } from './brass-frame';
 
 /** Milliseconds for one unit of the mouth track, at an easy speaking pace. */
@@ -15,7 +16,15 @@ const MS_PER_UNIT = 66;
  * Harmony's face. While `line` is set her lips say it, then `onSaid` is called. There is no sound
  * yet: the timing comes from the text alone until her voice is added.
  */
-export function HarmonyFace({ line, onSaid }: { line: string | null; onSaid: () => void }) {
+export function HarmonyFace({
+  line,
+  thinking,
+  onSaid,
+}: {
+  line: SpokenLine | null;
+  thinking: boolean;
+  onSaid: () => void;
+}) {
   const { t } = useTranslation();
   const canvas = useRef<HTMLCanvasElement>(null);
   const face = useRef<Face | null>(null);
@@ -45,13 +54,18 @@ export function HarmonyFace({ line, onSaid }: { line: string | null; onSaid: () 
   }, []);
 
   useEffect(() => {
-    if (!line) return;
-    const track = mouthTrack(line);
-    const started = performance.now();
     const drawn = face.current;
+    if (!line) {
+      if (drawn) drawn.mode = thinking ? 'thinking' : 'idle';
+      return;
+    }
+    // Her first words wait until she can be seen.
+    if (!awake && !failed) return;
+    const track = mouthTrack(line.text);
+    const started = performance.now();
     if (drawn) {
       drawn.mode = 'speaking';
-      drawn.mood = 'delighted';
+      drawn.mood = line.mood;
       drawn.onframe = (now) => {
         drawn.shape = track.at((now - started) / MS_PER_UNIT);
       };
@@ -63,9 +77,8 @@ export function HarmonyFace({ line, onSaid }: { line: string | null; onSaid: () 
       drawn.onframe = null;
       drawn.shape = null;
       drawn.mode = 'idle';
-      drawn.mood = 'warm';
     };
-  }, [line, onSaid]);
+  }, [line, thinking, awake, failed, onSaid]);
 
   return (
     <div

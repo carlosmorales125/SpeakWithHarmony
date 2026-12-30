@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { totalmem } from 'node:os';
 import { app, BrowserWindow, dialog, ipcMain, net, shell } from 'electron';
 import { EXTERNAL_LINKS, ipcEvents, type IpcEvent, type IpcPayload } from '@shared/ipc-contract';
+import { firstTaught } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase } from './db';
@@ -141,6 +142,7 @@ async function start(): Promise<void> {
     storage: storage.state,
     encrypted: storage.encrypted,
     worker: worker.status,
+    systemLanguage: firstTaught(app.getPreferredSystemLanguages()),
   }));
   handle('settings:get', () => settings.get());
   handle('settings:set', (patch) => settings.update(patch));

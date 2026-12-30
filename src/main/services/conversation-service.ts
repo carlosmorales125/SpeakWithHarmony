@@ -3,6 +3,7 @@ import type { AskInput, Lesson, Outcome, Said, Turn } from '@shared/conversation
 import type { ModelTarget } from '@shared/models';
 import { RpcError } from '@shared/rpc';
 import type { Settings } from '@shared/settings';
+import { greeting } from './greetings';
 import type { LanguagePair, LessonStore, SavedTurn } from './lesson-store';
 
 interface Options {
@@ -35,6 +36,7 @@ export class ConversationService {
     const lesson = store.latest(pair) ?? store.create(pair);
     // She was answering in another lesson.
     if (this.active && this.active.turn.lessonId !== lesson.id) this.stop();
+    if (!store.lastTurn(lesson.id)) store.addGreeting(lesson.id, greeting(pair));
     return { ...lesson, turns: store.turns(lesson.id).map((turn) => this.show(turn)) };
   }
 
@@ -45,7 +47,9 @@ export class ConversationService {
     if (!pair) return null;
     const { store } = this.options;
     const current = store.latest(pair);
-    if (!current || store.lastTurn(current.id)) store.create(pair);
+    // One with only her greeting is still new.
+    const last = current && store.lastTurn(current.id);
+    if (last && last.learnerText !== null) store.create(pair);
     return this.open();
   }
 
@@ -91,8 +95,10 @@ export class ConversationService {
   private answer(turn: SavedTurn, lesson: Lesson): Turn {
     const askId = randomUUID();
     this.active = { askId, turn };
+    const shown = this.show(turn);
+    this.options.onTurn(shown);
     void this.request(askId, turn, lesson);
-    return this.show(turn);
+    return shown;
   }
 
   private async request(askId: string, turn: SavedTurn, lesson: Lesson): Promise<void> {

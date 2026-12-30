@@ -8,6 +8,7 @@ import {
   moodSchema,
   problemSchema,
   type Lesson,
+  type Line,
   type PastTurn,
   type Turn,
   type Usage,
@@ -137,6 +138,17 @@ export class LessonStore {
       tx.update(lessons).set({ updatedAt: at }).where(eq(lessons.id, lessonId)).run();
       return readTurn(row);
     });
+  }
+
+  /** The first turn of a lesson, which the learner didn't start. */
+  addGreeting(lessonId: string, lines: Line[]): void {
+    this.database.db
+      .insert(turns)
+      .values({
+        ...{ lessonId, label: 'lesson', mood: 'delighted', createdAt: this.now() },
+        linesJson: JSON.stringify(lines),
+      })
+      .run();
   }
 
   updateTurn(id: number, { lines, ...change }: TurnChange): SavedTurn {

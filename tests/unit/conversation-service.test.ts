@@ -9,6 +9,7 @@ import { DEFAULT_SETTINGS, type Settings } from '@shared/settings';
 import { openDatabase, type HarmonyDatabase } from '../../src/main/db';
 import { llmUsage } from '../../src/main/db/schema';
 import { ConversationService } from '../../src/main/services/conversation-service';
+import { greeting } from '../../src/main/services/greetings';
 import { LessonStore } from '../../src/main/services/lesson-store';
 
 const migrationsFolder = join(import.meta.dirname, '../../src/main/db/migrations');
@@ -20,6 +21,12 @@ const usage: Usage = {
   inputTokens: 40,
   outputTokens: 10,
   cost: 0,
+};
+const greeted = {
+  learnerText: null,
+  label: 'lesson',
+  mood: 'delighted',
+  lines: greeting({ known: 'en', learning: 'es' }),
 };
 const done: Outcome = { label: 'lesson', mood: 'warm', problem: null, usage };
 const MODEL: ModelTarget = {
@@ -68,7 +75,8 @@ async function converse(text: string) {
   end.resolve(done);
   await vi.waitFor(() => expect(told.at(-1)?.answering).toBe(false));
 }
-const turns = () => service.open()!.turns;
+/** Without her greeting, which starts every lesson. */
+const turns = () => service.open()!.turns.slice(1);
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'harmony lessons '));
@@ -93,16 +101,30 @@ describe('ConversationService', () => {
     expect(() => service.send('Hi')).toThrow();
   });
 
+  it('starts with a greeting, once, that uses no request', () => {
+    const [first, ...rest] = service.open()!.turns;
+    expect(first).toMatchObject({ ...greeted, problem: null, answering: false });
+    expect(first!.lines[0]).toEqual({
+      ...{ lang: 'es', text: '¡Hola! Me llamo Harmony.' },
+      translation: 'Hello! My name is Harmony.',
+    });
+    expect(rest).toEqual([]);
+    expect(service.open()!.turns).toHaveLength(1);
+    expect(() => service.retry()).toThrow();
+    expect(asked).toEqual([]);
+  });
+
   it('saves the message first, then each line, then the end', async () => {
     const first = service.send('Hi');
     expect(first).toMatchObject({ learnerText: 'Hi', lines: [], answering: true, problem: null });
     const { input, end } = await askedTimes(1);
-    expect(input).toMatchObject({ message: 'Hi', history: [], knownLanguage: 'en' });
+    expect(input).toMatchObject({ message: 'Hi', history: [greeted], knownLanguage: 'en' });
     service.said({ askId: input.askId, label: 'lesson', mood: 'curious', line: hola });
     expect(turns()[0]).toMatchObject({ lines: [hola], mood: 'curious', answering: true });
     end.resolve(done);
-    await vi.waitFor(() => expect(told).toHaveLength(2));
-    expect(told[1]).toEqual({
+    await vi.waitFor(() => expect(told).toHaveLength(3));
+    expect(told[0]).toEqual(first);
+    expect(told[2]).toEqual({
       ...first,
       ...{ label: 'lesson', mood: 'warm', lines: [hola], answering: false },
     });
@@ -117,6 +139,7 @@ describe('ConversationService', () => {
     service.send('Again');
     const { input } = await askedTimes(2);
     expect(input.history).toEqual([
+      greeted,
       { learnerText: 'Hi', label: 'lesson', mood: 'warm', lines: [hola] },
     ]);
   });
@@ -164,7 +187,7 @@ describe('ConversationService', () => {
       { learnerText: 'Two', answering: true },
     ]);
     // She never answered the first one.
-    expect((await askedTimes(2)).input.history).toEqual([]);
+    expect((await askedTimes(2)).input.history).toEqual([greeted]);
   });
 
   it('says why there is no answer, and tries again on request only', async () => {
@@ -192,7 +215,7 @@ describe('ConversationService', () => {
     service.send('More');
     const { input } = await askedTimes(2);
     settings = { ...settings, learning_language: 'ja' };
-    expect(service.open()).toMatchObject({ learningLanguage: 'ja', turns: [] });
+    expect(service.open()).toMatchObject({ learningLanguage: 'ja', turns: [{}] });
     expect(stopped).toEqual([input.askId]);
     settings = { ...settings, learning_language: 'es' };
     expect(service.open()).toMatchObject({ id: spanish });
@@ -203,17 +226,19 @@ describe('ConversationService', () => {
     await converse('Hi');
     const old = service.open()!.id;
     const fresh = service.startNew()!;
-    expect(fresh.turns).toEqual([]);
+    expect(fresh.turns).toMatchObject([{ learnerText: null }]);
     expect(fresh.id).not.toBe(old);
     expect(service.startNew()!.id).toBe(fresh.id);
     expect(service.open()!.id).toBe(fresh.id);
-    expect(new LessonStore(database).turns(old)).toHaveLength(1);
+    expect(new LessonStore(database).turns(old)).toHaveLength(2);
   });
 
   it('still opens a lesson with a damaged turn', async () => {
     await converse('Hi');
     database.client
-      .prepare("update turns set lines_json = '{', label = 'x', mood = 'x', problem = 'x'")
+      .prepare(
+        "update turns set lines_json = '{', label = 'x', mood = 'x', problem = 'x' where id > 1",
+      )
       .run();
     expect(turns()).toMatchObject([
       { learnerText: 'Hi', lines: [], label: null, mood: null, problem: 'unknown' },

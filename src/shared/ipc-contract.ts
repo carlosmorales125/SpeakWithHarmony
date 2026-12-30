@@ -17,6 +17,8 @@ export const appStatusSchema = z.object({
   /** False where the system can't protect a key, such as Linux without a keyring. */
   encrypted: z.boolean(),
   worker: workerStatusSchema,
+  /** The computer's own language, to suggest it first. Null when Harmony can't teach in it. */
+  systemLanguage: settingsSchema.shape.known_language,
 });
 export type AppStatus = z.infer<typeof appStatusSchema>;
 
@@ -64,7 +66,7 @@ export const ipcContract = {
   /** The last lesson in the chosen languages. Null until both are chosen. */
   'conversation:open': { input: z.void(), output: lessonSchema.nullable() },
   'conversation:new': { input: z.void(), output: lessonSchema.nullable() },
-  /** Returns once the message is saved. Her answer comes as `conversation:turn` events. */
+  /** Returns once the message is saved. The turn itself comes as `conversation:turn` events. */
   'conversation:send': { input: messageSchema, output: turnSchema },
   'conversation:retry': { input: z.void(), output: turnSchema },
   'conversation:stop': { input: z.void(), output: z.void() },
@@ -72,7 +74,7 @@ export const ipcContract = {
 
 /** What main tells the window. */
 export const ipcEvents = {
-  /** A turn as it is now. Sent for every line, and once more when she is done. */
+  /** A turn as it is now. Sent when it starts, for every line, and when she is done. */
   'conversation:turn': turnSchema,
 };
 export type IpcEvent = keyof typeof ipcEvents;

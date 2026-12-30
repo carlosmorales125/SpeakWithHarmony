@@ -21,7 +21,7 @@ body {
   background: var(--color-wood);
   color: var(--color-ink);
 }
-:focus-visible {
+:focus-visible:not([tabindex='-1']) {
   outline: 3px solid var(--color-rose);
   outline-offset: 3px;
 }
