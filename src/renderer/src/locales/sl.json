@@ -320,6 +320,7 @@
     "read": "Preberi: {{name}}",
     "back": "Nazaj",
     "accept": "Imam najmanj 16 let in sprejemam Uporabniško pogodbo in Pravilnik o zasebnosti.",
+    "changes": "Razumem, da se lahko oboje kadar koli spremeni in da me bo Harmony takrat obvestila in znova prosila za soglasje.",
     "continue": "Nadaljuj",
     "binding": "Zavezujoče je angleško besedilo.",
     "version": "Različica z dne {{date}}",

@@ -320,6 +320,7 @@
     "read": "Oku: {{name}}",
     "back": "Geri",
     "accept": "En az 16 yaşındayım; Kullanıcı Sözleşmesi’ni ve Gizlilik Politikası’nı kabul ediyorum.",
+    "changes": "İkisinin de her an değişebileceğini, bu durumda Harmony’nin bana haber verip yeniden onayımı isteyeceğini biliyorum.",
     "continue": "Devam et",
     "binding": "Geçerli olan İngilizce metindir.",
     "version": "{{date}} tarihli sürüm",

@@ -320,6 +320,7 @@
     "read": "Citește: {{name}}",
     "back": "Înapoi",
     "accept": "Am cel puțin 16 ani și accept Acordul de utilizare și Politica de confidențialitate.",
+    "changes": "Înțeleg că ambele se pot schimba oricând și că Harmony mă va anunța și îmi va cere să le accept din nou.",
     "continue": "Continuă",
     "binding": "Textul în engleză este cel valabil.",
     "version": "Versiunea din {{date}}",

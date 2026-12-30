@@ -3,9 +3,9 @@
 Status on 2026-12-30:
 
 - **Live:** the email API (`harmony-email` at api.speakwithharmony.com), its database `harmony-signups`, and the Turnstile widget "SpeakWithHarmony Support". The site key is in the repository variable `SITE_TURNSTILE_SITE_KEY`, and the secret only in the Worker.
-- **Made by accident:** a Worker called `speakwithharmony`, a copy of the email API without an address. Wrangler 4.177.0 no longer creates a Pages project with `wrangler pages project create`: it deploys the current folder as a Worker, and took api.speakwithharmony.com along until `harmony-email` was deployed again. Don't run `wrangler pages` commands in this repo. The copy can be deleted once Carlos agrees.
+- **Don't run `wrangler pages` commands in this repo.** Wrangler 4.177.0 deploys the current folder as a Worker instead, and moves its address along. A copy of the email API made that way was deleted on 2026-12-30.
 - **Prepared, not deployed:** the website as the Worker `harmony-site` (`site/wrangler.toml`), and `harmony-www`. Workers replaced the planned Pages project because Wrangler now steers Pages to Workers, and a Worker connects the main domain by itself.
-- **Decided by Carlos on 2026-12-30:** the site goes live when the first download is available. Publishing the 1.0 release starts the Site workflow, which refuses to deploy while the newest release has no downloads. The two Cloudflare secrets are on GitHub since 2026-12-30. Before that release: merge to `main`, because the workflow runs from there.
+- **Decided by Carlos on 2026-12-30:** the site goes live when the first download is available. Publishing the 1.0 release starts the Site workflow, which refuses to deploy while the newest release has no downloads. The two Cloudflare secrets are on GitHub since 2026-12-30. 
 
 The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's `worker/` folder, `site/` folder and Site workflow.
 

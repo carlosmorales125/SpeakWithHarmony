@@ -3,7 +3,7 @@ title: 'Privacy Policy'
 version: '2026-12-30'
 effective_date: '2026-12-30'
 summary: 'The first version.'
-draft: true
+draft: false
 ---
 
 This policy explains what happens to your information when you use the SpeakWithHarmony desktop app ("Harmony") and the website speakwithharmony.com. Both are made by **Quanhex LLC** ("Quanhex", "we", "us"), Roswell, Georgia, USA.
@@ -103,7 +103,7 @@ Your lessons stay on your computer and under your control, and we never receive 
 
 ## 8. Changes to this policy
 
-When this policy changes, it gets a new date at the top, and Harmony shows it to you the next time she starts.
+**We may change this policy at any time, and by accepting it you agree to that.** Each version has a date at the top. When it changes, we notify you in Harmony: a version of Harmony with a new policy shows you a summary of what changed and asks you to accept it before you go on. If you don't accept it, stop using Harmony. The newest version is always on our website.
 
 ## 9. Contact
 

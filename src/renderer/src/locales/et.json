@@ -320,6 +320,7 @@
     "read": "Loe: {{name}}",
     "back": "Tagasi",
     "accept": "Olen vähemalt 16-aastane ning nõustun Kasutajalepingu ja Privaatsuspoliitikaga.",
+    "changes": "Mõistan, et mõlemad võivad igal ajal muutuda ning et Harmony teatab mulle sellest ja küsib uuesti minu nõusolekut.",
     "continue": "Jätka",
     "binding": "Määrav on ingliskeelne tekst.",
     "version": "Versiooni kuupäev: {{date}}",

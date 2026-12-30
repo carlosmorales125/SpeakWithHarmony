@@ -320,6 +320,7 @@
     "read": "Pročitaj: {{name}}",
     "back": "Natrag",
     "accept": "Imam najmanje 16 godina i prihvaćam Korisnički ugovor i Pravila o privatnosti.",
+    "changes": "Razumijem da se oboje može promijeniti u bilo kojem trenutku i da će me Harmony tada obavijestiti i ponovno zatražiti moj pristanak.",
     "continue": "Nastavi",
     "binding": "Mjerodavan je engleski tekst.",
     "version": "Verzija od {{date}}",

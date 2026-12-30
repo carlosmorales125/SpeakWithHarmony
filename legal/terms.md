@@ -3,7 +3,7 @@ title: 'User Agreement'
 version: '2026-12-30'
 effective_date: '2026-12-30'
 summary: 'The first version.'
-draft: true
+draft: false
 ---
 
 This User Agreement is between you and **Quanhex LLC** ("Quanhex", "we", "us"), Roswell, Georgia, USA. It covers the SpeakWithHarmony desktop app and its tutor ("Harmony") and the website speakwithharmony.com. By using Harmony you agree to it. If you don't agree, don't use Harmony.
@@ -71,7 +71,7 @@ Some places don't allow these limits, so some of them may not apply to you.
 
 ## 9. Changes to this agreement
 
-We may change this agreement at any time. Each version has a date at the top. When it changes, Harmony shows you a summary of the change and asks you to accept the new version before you go on. If you don't accept it, stop using Harmony.
+**We may change this agreement at any time, and by accepting it you agree to that.** Each version has a date at the top. When it changes, we notify you in Harmony: a version of Harmony with a new agreement shows you a summary of what changed and asks you to accept it before you go on. If you don't accept it, stop using Harmony. The newest version is always on our website.
 
 ## 10. Governing law
 

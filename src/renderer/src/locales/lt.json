@@ -320,6 +320,7 @@
     "read": "Skaityti: {{name}}",
     "back": "Atgal",
     "accept": "Man yra ne mažiau kaip 16 metų ir aš sutinku su Naudotojo sutartimi ir Privatumo politika.",
+    "changes": "Suprantu, kad abu dokumentai gali bet kada pasikeisti ir kad tada Harmony man apie tai praneš ir vėl paprašys mano sutikimo.",
     "continue": "Tęsti",
     "binding": "Galioja tekstas anglų kalba.",
     "version": "Versijos data: {{date}}",

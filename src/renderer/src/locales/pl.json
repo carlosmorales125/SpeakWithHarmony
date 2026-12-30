@@ -320,6 +320,7 @@
     "read": "Przeczytaj: {{name}}",
     "back": "Wstecz",
     "accept": "Mam co najmniej 16 lat i akceptuję Umowę użytkownika oraz Politykę prywatności.",
+    "changes": "Rozumiem, że oba dokumenty mogą się w każdej chwili zmienić, a Harmony powiadomi mnie o tym i ponownie poprosi o ich akceptację.",
     "continue": "Kontynuuj",
     "binding": "Wiążący jest tekst angielski.",
     "version": "Wersja z dnia {{date}}",

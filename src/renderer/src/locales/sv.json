@@ -320,6 +320,7 @@
     "read": "Läs: {{name}}",
     "back": "Tillbaka",
     "accept": "Jag är minst 16 år och godkänner användaravtalet och integritetspolicyn.",
+    "changes": "Jag förstår att båda kan ändras när som helst, och att Harmony då meddelar mig och ber mig godkänna dem igen.",
     "continue": "Fortsätt",
     "binding": "Det är den engelska texten som gäller.",
     "version": "Version från {{date}}",

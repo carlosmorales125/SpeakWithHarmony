@@ -320,6 +320,7 @@
     "read": "Đọc {{name}}",
     "back": "Quay lại",
     "accept": "Tôi từ 16 tuổi trở lên, và tôi chấp nhận Thỏa thuận người dùng và Chính sách quyền riêng tư.",
+    "changes": "Tôi hiểu rằng cả hai có thể thay đổi bất cứ lúc nào, và khi đó Harmony sẽ báo cho tôi và đề nghị tôi đồng ý lại.",
     "continue": "Tiếp tục",
     "binding": "Bản tiếng Anh là bản có giá trị.",
     "version": "Phiên bản ngày {{date}}",

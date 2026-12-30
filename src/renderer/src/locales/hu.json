@@ -320,6 +320,7 @@
     "read": "Elolvasás: {{name}}",
     "back": "Vissza",
     "accept": "Legalább 16 éves vagyok, és elfogadom a Felhasználói megállapodást és az Adatvédelmi szabályzatot.",
+    "changes": "Tudomásul veszem, hogy mindkettő bármikor megváltozhat, és hogy Harmony ilyenkor értesít, és újra kéri a hozzájárulásomat.",
     "continue": "Tovább",
     "binding": "Az angol szöveg az irányadó.",
     "version": "Változat dátuma: {{date}}",

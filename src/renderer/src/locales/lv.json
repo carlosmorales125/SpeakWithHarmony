@@ -320,6 +320,7 @@
     "read": "Lasīt: {{name}}",
     "back": "Atpakaļ",
     "accept": "Man ir vismaz 16 gadu, un es piekrītu Lietotāja līgumam un Privātuma politikai.",
+    "changes": "Es saprotu, ka abi dokumenti var jebkurā laikā mainīties un ka tad Harmony man par to paziņos un vēlreiz lūgs manu piekrišanu.",
     "continue": "Turpināt",
     "binding": "Noteicošais ir teksts angļu valodā.",
     "version": "Versijas datums: {{date}}",

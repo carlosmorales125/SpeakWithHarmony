@@ -320,6 +320,7 @@
     "read": "{{name}} lezen",
     "back": "Terug",
     "accept": "Ik ben minstens 16 jaar oud en ik ga akkoord met de gebruikersovereenkomst en het privacybeleid.",
+    "changes": "Ik begrijp dat beide op elk moment kunnen veranderen, en dat Harmony me dat dan laat weten en me vraagt ze opnieuw te accepteren.",
     "continue": "Doorgaan",
     "binding": "De Engelse tekst is bindend.",
     "version": "Versie van {{date}}",

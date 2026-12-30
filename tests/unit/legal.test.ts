@@ -14,6 +14,14 @@ describe('the legal texts', () => {
     expect(() => parseLegal('# Hello')).toThrow();
   });
 
+  it('say that they can change at any time, and that people are told and asked again', () => {
+    for (const { body } of Object.values(LEGAL)) {
+      expect(body).toMatch(/may change this \w+ at any time, and by accepting it you agree/);
+      expect(body).toContain('we notify you in Harmony');
+      expect(body).toContain('asks you to accept it before you go on');
+    }
+  });
+
   it('let only their own links be opened', () => {
     expect(legalLinks()).toContain('https://openrouter.ai/settings/privacy');
     expect(legalLinks()).not.toContain('https://example.com');

@@ -624,6 +624,7 @@ test('guides a new person to their first conversation', async ({ launch, userDat
 
     await expect(page.getByRole('heading', { name: 'Before you start' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    await expect(page.getByRole('checkbox', { name: /can change at any time/ })).toBeVisible();
     expect(await axe(page)).toEqual([]);
     await page.getByRole('button', { name: 'Read the Privacy Policy' }).click();
     await expect(page.getByRole('heading', { name: 'Your microphone' })).toBeVisible();
@@ -741,3 +742,19 @@ async function startEmailStub() {
     close: () => new Promise((done) => server.close(done)),
   };
 }
+
+test('tells people when the agreement changed, and asks them again', async ({ launch }) => {
+  const first = await launch();
+  await pickLanguages(first.page);
+  // As if they had accepted an older version.
+  await first.page.evaluate((accepted) => window.api.settings.set({ legal_accepted: accepted }), {
+    ...legal_accepted,
+    terms: '2020-01-01',
+  });
+  await quit(first.app);
+  const { page } = await launch();
+  await expect(page.getByRole('heading', { name: 'Something changed' })).toBeVisible();
+  await expect(page.getByLabel('Your message')).toHaveCount(0);
+  await acceptLegal(page);
+  await expect(page.getByLabel('Your message')).toBeVisible();
+});

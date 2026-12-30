@@ -320,6 +320,7 @@
     "read": "Prečítať: {{name}}",
     "back": "Späť",
     "accept": "Mám aspoň 16 rokov a prijímam Používateľskú zmluvu a Zásady ochrany súkromia.",
+    "changes": "Beriem na vedomie, že sa oboje môže kedykoľvek zmeniť a že mi to Harmony oznámi a požiada ma o nový súhlas.",
     "continue": "Pokračovať",
     "binding": "Záväzné je anglické znenie.",
     "version": "Verzia zo dňa {{date}}",

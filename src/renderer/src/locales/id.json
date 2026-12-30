@@ -320,6 +320,7 @@
     "read": "Baca {{name}}",
     "back": "Kembali",
     "accept": "Aku berusia minimal 16 tahun, dan aku menyetujui Perjanjian Pengguna dan Kebijakan Privasi.",
+    "changes": "Aku mengerti bahwa keduanya bisa berubah kapan saja, dan Harmony akan memberitahuku serta meminta persetujuanku lagi.",
     "continue": "Lanjutkan",
     "binding": "Yang berlaku adalah teks bahasa Inggris.",
     "version": "Versi {{date}}",

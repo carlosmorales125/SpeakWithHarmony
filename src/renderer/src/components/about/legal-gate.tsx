@@ -75,7 +75,9 @@ export function LegalGate({
           checked={agreed}
           onChange={(event) => setAgreed(event.target.checked)}
         />
-        {t('legal.accept')}
+        <span>
+          {t('legal.accept')} {t('legal.changes')}
+        </span>
       </label>
       <Button
         main
