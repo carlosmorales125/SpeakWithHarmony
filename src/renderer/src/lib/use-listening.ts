@@ -44,7 +44,14 @@ export function useListening({
     };
     setProblem(null);
     setState('starting');
-    const result = await window.api.voice.listen().catch(() => 'failed' as const);
+    const [result, microphone] = await Promise.all([
+      window.api.voice.listen().catch(() => 'failed' as const),
+      // Without the setting, the system's own choice still works.
+      window.api.settings.get().then(
+        (settings) => settings.microphone,
+        () => '',
+      ),
+    ]);
     if (!current()) return;
     if (result === 'missing') {
       stop();
@@ -54,6 +61,7 @@ export function useListening({
     if (result !== 'ok') return give(result);
     try {
       const closeMicrophone = await openMicrophone({
+        device: microphone,
         onLost: () => give('no_device'),
         onFrames: (samples) => {
           if (!current()) return;

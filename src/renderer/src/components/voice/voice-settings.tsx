@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SPEAKERS, type PartStatus, type VoicePart } from '@shared/voice';
 import { Button, Problem } from '@/components/ai/ui';
 import type { VoiceState } from '@/lib/use-voice';
+import { MicrophoneChoice } from './microphone-choice';
 import { play, type Playing } from '@/voice/playback';
 
 /** Downloading, continuing or removing her voice or her hearing. */
@@ -169,6 +170,12 @@ export function VoiceSettings({
                 <h3 className="font-display text-2xl">{t('voice.hearing.title')}</h3>
                 <p className="text-soft">{t('voice.hearing.lead')}</p>
                 <PartDownload part="hearing" status={status.hearing} attempt={attempt} />
+                {status.hearing.state === 'ready' && (
+                  <MicrophoneChoice
+                    chosen={settings.microphone}
+                    onPick={(microphone) => change({ microphone })}
+                  />
+                )}
               </section>
             </>
           )}

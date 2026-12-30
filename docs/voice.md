@@ -53,7 +53,6 @@ Put the models in `resources/voice` (not in the repository) to run `tests/unit/e
 ## Left for later
 
 - Listening through OpenRouter, for slow computers.
-- Choosing a microphone.
 - A try with real speakers: echo cancellation is on, but was only tested without them.
 - Pronunciation of all 31 languages, checked by native speakers.
 - **The license.** The voice model is under OpenRAIL-M. It allows commercial use and sharing, but its use restrictions must be passed on to everyone who uses the app, with a copy of the license. The user agreement needs them in milestone 6, and a lawyer should check.

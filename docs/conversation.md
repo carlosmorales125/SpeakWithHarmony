@@ -36,7 +36,7 @@ Where it is: `src/main/harness/` runs in the worker (prompt, model calls, `answe
 - A turn counts as interrupted from the moment it is saved until her answer ends, so a crash needs no repair.
 - If the saved lessons can't be opened, the lesson works but lasts only until the app closes.
 
-## First open: two questions
+## First open: two questions and a guide
 
 1. **"Which language do you speak?"** Harmony explains and translates in it. The computer's own language is suggested first.
 2. **"What do you want to learn?"** The language from step 1 is left out.
@@ -45,7 +45,18 @@ Where it is: `src/main/harness/` runs in the worker (prompt, model calls, `answe
 - Nothing is chosen for them: both settings stay empty until picked. Later opens go straight to the last lesson.
 - Both are in every tutor request. These texts exist in all 31 known languages: the two questions, the greeting's explanations and the prepared guardrail lines.
 - If no AI is connected, the chat asks for one before the first message.
-- Milestone 5 builds the full guided setup around these two questions.
+
+A guide in three steps follows (`src/renderer/src/components/setup/`). Every step can be done later, and the whole guide can be skipped. Everything in it is also in the settings.
+
+1. **Connect an AI:** OpenRouter, or a server found on this computer.
+2. **Her voice and hearing:** two downloads, which go on while the person continues.
+3. **Test the microphone:** pick one, talk, and see what Harmony heard.
+
+## What an online AI gets to see
+
+Someone who talked to a model on their own computer didn't agree to send that text online later. So each turn records where it was sent (`turns.sent_to`). It is sent again, as earlier conversation or in the review of a lesson, only to the same address or to a model on this computer. Turns from before this was recorded count as private. After a switch to an online AI, she therefore doesn't know what was said before.
+
+The learner's level and the phrases to practise do go to the AI in use, whichever model they were learned with. The progress screen says so.
 
 ## Which AI answers
 

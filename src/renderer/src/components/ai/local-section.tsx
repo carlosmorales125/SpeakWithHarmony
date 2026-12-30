@@ -6,7 +6,16 @@ import { Button, fieldClass, LinkButton, Problem } from './ui';
 
 type Found = Awaited<ReturnType<typeof window.api.models.detectLocal>>;
 
-export function LocalSection({ ai, refresh }: { ai: Ai; refresh: () => Promise<void> }) {
+export function LocalSection({
+  ai,
+  refresh,
+  brief = false,
+}: {
+  ai: Ai;
+  refresh: () => Promise<void>;
+  /** Folds the address form away: most people need only the button. */
+  brief?: boolean;
+}) {
   const { t } = useTranslation();
   const id = useId();
   const { settings } = ai;
@@ -53,6 +62,78 @@ export function LocalSection({ ai, refresh }: { ai: Ai; refresh: () => Promise<v
     (server) =>
       !settings.use_local || server.kind !== current.kind || server.address !== current.address,
   );
+  const form = (
+    <form
+      className="grid gap-3 sm:grid-cols-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void connect({ kind, address, ...(key.trim() ? { key } : {}) });
+      }}
+    >
+      <label className="space-y-1">
+        <span className="font-semibold">{t('ai.local.kind')}</span>
+        <select
+          className={fieldClass}
+          value={kind}
+          onChange={(event) => {
+            const next = event.target.value as LocalServerKind;
+            setKind(next);
+            setAddress(DEFAULT_ADDRESSES[next]);
+            setProblem(null);
+          }}
+        >
+          {LOCAL_SERVER_KINDS.map((value) => (
+            <option key={value} value={value}>
+              {t(`ai.local.kinds.${value}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="space-y-1">
+        <span className="font-semibold">{t('ai.local.address')}</span>
+        <input
+          dir="ltr"
+          spellCheck={false}
+          className={fieldClass}
+          value={address}
+          onChange={(event) => setAddress(event.target.value)}
+        />
+      </label>
+      <label className="space-y-1 sm:col-span-2">
+        <span className="font-semibold">{t('ai.local.key')}</span>
+        <input
+          type="password"
+          autoComplete="off"
+          dir="ltr"
+          className={fieldClass}
+          value={key}
+          onChange={(event) => setKey(event.target.value)}
+        />
+        {hasKey && <span className="block text-soft">{t('ai.local.keySaved')}</span>}
+      </label>
+      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+        <Button type="submit" disabled={busy}>
+          {t('ai.local.save')}
+        </Button>
+        {settings.use_local && (
+          <Button
+            onClick={() =>
+              void window.api.settings.set({ use_local: false }).then(refresh, refresh)
+            }
+          >
+            {t('ai.local.off')}
+          </Button>
+        )}
+        {kind !== 'custom' && (
+          <LinkButton
+            onClick={() => void window.api.app.openLink(kind === 'ollama' ? 'ollama' : 'lmStudio')}
+          >
+            {t('ai.local.get', { name: t(`ai.local.kinds.${kind}`) })}
+          </LinkButton>
+        )}
+      </div>
+    </form>
+  );
   return (
     <section aria-labelledby={`${id}-title`} className="space-y-3">
       <h3 id={`${id}-title`} className="text-xl font-semibold">
@@ -70,78 +151,16 @@ export function LocalSection({ ai, refresh }: { ai: Ai; refresh: () => Promise<v
           </div>
         );
       })}
-      <form
-        className="grid gap-3 sm:grid-cols-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void connect({ kind, address, ...(key.trim() ? { key } : {}) });
-        }}
-      >
-        <label className="space-y-1">
-          <span className="font-semibold">{t('ai.local.kind')}</span>
-          <select
-            className={fieldClass}
-            value={kind}
-            onChange={(event) => {
-              const next = event.target.value as LocalServerKind;
-              setKind(next);
-              setAddress(DEFAULT_ADDRESSES[next]);
-              setProblem(null);
-            }}
-          >
-            {LOCAL_SERVER_KINDS.map((value) => (
-              <option key={value} value={value}>
-                {t(`ai.local.kinds.${value}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-1">
-          <span className="font-semibold">{t('ai.local.address')}</span>
-          <input
-            dir="ltr"
-            spellCheck={false}
-            className={fieldClass}
-            value={address}
-            onChange={(event) => setAddress(event.target.value)}
-          />
-        </label>
-        <label className="space-y-1 sm:col-span-2">
-          <span className="font-semibold">{t('ai.local.key')}</span>
-          <input
-            type="password"
-            autoComplete="off"
-            dir="ltr"
-            className={fieldClass}
-            value={key}
-            onChange={(event) => setKey(event.target.value)}
-          />
-          {hasKey && <span className="block text-soft">{t('ai.local.keySaved')}</span>}
-        </label>
-        <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-          <Button type="submit" disabled={busy}>
-            {t('ai.local.save')}
-          </Button>
-          {settings.use_local && (
-            <Button
-              onClick={() =>
-                void window.api.settings.set({ use_local: false }).then(refresh, refresh)
-              }
-            >
-              {t('ai.local.off')}
-            </Button>
-          )}
-          {kind !== 'custom' && (
-            <LinkButton
-              onClick={() =>
-                void window.api.app.openLink(kind === 'ollama' ? 'ollama' : 'lmStudio')
-              }
-            >
-              {t('ai.local.get', { name: t(`ai.local.kinds.${kind}`) })}
-            </LinkButton>
-          )}
-        </div>
-      </form>
+      {brief ? (
+        <details>
+          <summary className="w-fit cursor-pointer text-rose underline underline-offset-4">
+            {t('ai.local.other')}
+          </summary>
+          <div className="mt-3">{form}</div>
+        </details>
+      ) : (
+        form
+      )}
       {problem && <Problem>{t(`ai.local.problem.${problem}`)}</Problem>}
       <p role="status">
         {!problem &&

@@ -46,7 +46,7 @@ export function Chat({
   // Someone who starts talking while she speaks makes her pause. She stops once they really said
   // something, and goes on after a cough or her own voice from the speakers.
   const { line, setPaused, hush } = speech;
-  const { hold, hear } = draft;
+  const { pause, resume, hear } = draft;
   const interrupted = useRef<string | null>(null);
   const goOn = useRef<ReturnType<typeof setTimeout>>(undefined);
   const onActivity = useCallback(
@@ -56,14 +56,15 @@ export function Chat({
         goOn.current = setTimeout(() => {
           interrupted.current = null;
           setPaused(false);
+          resume();
         }, HEARING_TIMEOUT_MS);
         return;
       }
-      hold();
+      pause();
       interrupted.current = line?.text ?? null;
       if (line) setPaused(true);
     },
-    [line, setPaused, hold],
+    [line, setPaused, pause, resume],
   );
   const onHeard = useCallback(
     (text: string) => {
@@ -72,16 +73,21 @@ export function Chat({
       interrupted.current = null;
       if (!text || (during !== null && isEcho(text, during))) {
         setPaused(false);
+        resume();
         return;
       }
       hush();
       hear(text);
     },
-    [setPaused, hush, hear],
+    [setPaused, hush, hear, resume],
   );
   const openVoice = useCallback(() => setVoiceOpen(true), []);
   const listening = useListening({ onMissing: openVoice, onActivity, onHeard });
   const { state: ears, stop: stopListening } = listening;
+  // Someone who turns the microphone off is done, also when they were still making a sound.
+  useEffect(() => {
+    if (ears === 'off') resume();
+  }, [ears, resume]);
   // She listens for the two languages of this lesson.
   useEffect(() => stopListening, [pair.known, pair.learning, stopListening]);
   useEffect(() => () => clearTimeout(goOn.current), []);

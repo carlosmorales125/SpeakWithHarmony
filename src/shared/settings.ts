@@ -26,6 +26,10 @@ export const settingsSchema = z.strictObject({
   speak_slowly: z.boolean(),
   /** Teaching methods the learner wants more or less of. */
   method_preferences: preferencesSchema,
+  /** The browser's id of the microphone. Empty for the one the system uses. */
+  microphone: z.string().max(200),
+  /** The first-time guide was finished or skipped. */
+  setup_done: z.boolean(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type SettingKey = keyof Settings;
@@ -41,6 +45,8 @@ export const settingsPatchSchema = z.strictObject({
   speaker: settingsSchema.shape.speaker.exactOptional(),
   speak_slowly: settingsSchema.shape.speak_slowly.exactOptional(),
   method_preferences: settingsSchema.shape.method_preferences.exactOptional(),
+  microphone: settingsSchema.shape.microphone.exactOptional(),
+  setup_done: settingsSchema.shape.setup_done.exactOptional(),
 });
 
 /** What the window may change itself. The server's address goes through `models:setLocalServer`. */
@@ -56,4 +62,6 @@ export const DEFAULT_SETTINGS: Settings = {
   speaker: 0,
   speak_slowly: false,
   method_preferences: {},
+  microphone: '',
+  setup_done: false,
 };

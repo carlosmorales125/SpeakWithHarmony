@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Settings } from '@shared/settings';
 import type { VoiceStatus } from '@shared/voice';
 
-export type VoiceSettings = Pick<Settings, 'voice_on' | 'speaker' | 'speak_slowly'>;
+export type VoiceSettings = Pick<Settings, 'voice_on' | 'speaker' | 'speak_slowly' | 'microphone'>;
 
 /** Whether Harmony's voice and hearing are on this computer, and how she speaks. */
 export function useVoice() {

@@ -65,6 +65,7 @@
     "local": {
       "title": "On this computer",
       "lead": "Private, with no daily limit. You need Ollama or LM Studio with a model in it.",
+      "other": "Set it up yourself",
       "found": "{{name}} is running on this computer.",
       "use": "Use {{name}}",
       "kind": "Program",
@@ -191,7 +192,11 @@
       "no_device": "No microphone was found. Connect one, then try again.",
       "failed": "Harmony can’t listen right now. Try again, or type."
     },
-    "hears": "Harmony hears you…"
+    "hears": "Harmony hears you…",
+    "microphone": {
+      "which": "Microphone",
+      "system": "The one your computer uses"
+    }
   },
   "teaching": {
     "change": "Do something else",
@@ -248,7 +253,7 @@
   "progress": {
     "open": "Progress",
     "title": "Your {{language}}",
-    "lead": "Harmony keeps this on your computer and uses it to plan your lessons.",
+    "lead": "Harmony keeps this on your computer and uses it to plan your lessons. Your AI sees your level and the words you’re practising.",
     "levels": "Levels",
     "skill": {
       "speaking": "Speaking",
@@ -278,5 +283,31 @@
     "sure": "This deletes your words and levels in {{language}}. It can’t be undone. Your lessons stay.",
     "yes": "Delete",
     "no": "Keep"
+  },
+  "setup": {
+    "step": "Step {{step}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "later": "Do this later",
+    "skip": "Skip setup",
+    "finish": "Start my first lesson",
+    "ai": {
+      "title": "Connect an AI",
+      "lead": "Harmony needs an AI to think with. OpenRouter is the easiest way: sign in, and free models answer you every day. Or use an AI that runs on this computer.",
+      "ready": "Ready. Harmony will use {{model}}."
+    },
+    "voice": {
+      "title": "Give Harmony her voice",
+      "lead": "With these downloads you can talk to her. You can go on while they download, or type instead."
+    },
+    "microphone": {
+      "title": "Test your microphone",
+      "lead": "Say a few words in either language and see what Harmony hears. Your voice is never saved.",
+      "start": "Test my microphone",
+      "heard": "Harmony heard: “{{text}}”",
+      "unclear": "Harmony couldn’t make out any words. Try again, a little closer to the microphone.",
+      "downloading": "Harmony’s hearing is still downloading. You can start now and talk to her when it’s ready.",
+      "missing": "To talk to Harmony, download her hearing. You can always type instead."
+    }
   }
 }

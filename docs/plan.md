@@ -1,6 +1,6 @@
 # Harmony desktop app plan
 
-The build plan. Status, 2026-12-30: milestones 1 to 4 are built. Real lessons through OpenRouter and LM Studio still need a try, and so does her voice on real speakers with a real microphone.
+The build plan. Status, 2026-12-30: milestones 1 to 5 are built. Real lessons through OpenRouter and LM Studio still need a try, and so does her voice on real speakers with a real microphone.
 
 Harmony becomes a free, open-source desktop app for Windows, macOS and Linux, in her own repository. She is built on Alex's foundation, with the face and conversation from her first version. People bring their own AI: OpenRouter, Ollama or LM Studio. Most of the foundation already exists in Alex 2.10.0; the main new work is a live tutor conversation, a feminine voice and lips driven by real sound.
 
@@ -77,7 +77,7 @@ The repository is named `SpeakWithHarmony`. It is public, under the same AGPL-3.
 | 5. First-time setup | Choose the language you speak and the one to learn (built in milestone 2), connect an AI, test the microphone | A new person reaches their first conversation without help |
 | 6. Launch | Installers, website, legal texts, interface translations | Version 1.0 can be downloaded from Harmony's site |
 
-The design for milestone 2 is in [conversation.md](conversation.md), and for milestone 3 in [voice.md](voice.md).
+The design for milestone 2 is in [conversation.md](conversation.md), for milestone 3 in [voice.md](voice.md), and for milestone 4 in [teaching.md](teaching.md). Milestone 5 is described in [conversation.md](conversation.md#first-open-two-questions-and-a-guide).
 
 ### What milestone 1 left
 

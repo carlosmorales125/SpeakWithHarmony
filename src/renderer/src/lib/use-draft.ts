@@ -13,6 +13,8 @@ export function useDraft(onSend: (text: string, spoken: boolean) => Promise<bool
   const busy = useRef(false);
   /** Some of it was said, so it may be misheard. */
   const spoken = useRef(false);
+  /** Someone began to talk while it was about to be sent. */
+  const paused = useRef(false);
   const latest = useRef(onSend);
   useEffect(() => {
     latest.current = onSend;
@@ -41,17 +43,34 @@ export function useDraft(onSend: (text: string, spoken: boolean) => Promise<bool
   }, [waiting, send]);
 
   /** Anything the learner does with the text keeps it from being sent by itself. */
-  const hold = useCallback(() => setWaiting(false), []);
+  const hold = useCallback(() => {
+    paused.current = false;
+    setWaiting(false);
+  }, []);
+  /** More may be coming, so sending waits for it. */
+  const pause = useCallback(() => {
+    if (!waiting) return;
+    paused.current = true;
+    setWaiting(false);
+  }, [waiting]);
+  /** Nothing more came: it was a cough, or the microphone was turned off. */
+  const resume = useCallback(() => {
+    if (!paused.current) return;
+    paused.current = false;
+    setWaiting(true);
+  }, []);
   const edit = useCallback((next: string) => {
+    paused.current = false;
     setWaiting(false);
     if (!next.trim()) spoken.current = false;
     setText(next);
   }, []);
   const hear = useCallback((said: string) => {
     spoken.current = true;
+    paused.current = false;
     setText((now) => `${now.trimEnd()} ${said}`.trim().slice(0, MAX_MESSAGE_LENGTH));
     setWaiting(true);
   }, []);
-  return { text, sending, waiting, edit, hold, hear, send };
+  return { text, sending, waiting, edit, hold, pause, resume, hear, send };
 }
 export type Draft = ReturnType<typeof useDraft>;

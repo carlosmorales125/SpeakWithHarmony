@@ -6,17 +6,18 @@ import { Button, Problem } from '@/components/ai/ui';
 import { Chat } from '@/components/chat/chat';
 import { HarmonyFace } from '@/components/harmony-face';
 import { LanguageQuestion } from '@/components/language-question';
+import { Setup } from '@/components/setup/setup';
 import { StorageNotice } from '@/components/storage-notice';
 import { useSpeech } from '@/lib/use-speech';
 import questions from '@/locales/questions.json';
 
-type Languages = Pick<Settings, 'known_language' | 'learning_language'>;
+type Saved = Pick<Settings, 'known_language' | 'learning_language' | 'setup_done'>;
 
 export function App() {
   const { t } = useTranslation();
   const speech = useSpeech();
   const [waiting, setWaiting] = useState<'idle' | 'thinking' | 'listening'>('idle');
-  const [languages, setLanguages] = useState<Languages | null>(null);
+  const [languages, setLanguages] = useState<Saved | null>(null);
   const [suggested, setSuggested] = useState<TaughtLanguage | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -31,7 +32,7 @@ export function App() {
   }, []);
 
   /** Shown only once it is saved, because main opens the lesson from the saved languages. */
-  const save = (next: Partial<Languages>) => {
+  const save = (next: Partial<Saved>) => {
     window.api.settings.set(next).then(
       (settings) => {
         setFailed(false);
@@ -71,7 +72,10 @@ export function App() {
             <Button onClick={() => save({ known_language: null })}>{t('languages.back')}</Button>
           </LanguageQuestion>
         )}
-        {known && learning && (
+        {known && learning && !languages?.setup_done && (
+          <Setup onDone={() => save({ setup_done: true })} />
+        )}
+        {known && learning && languages?.setup_done && (
           <Chat
             pair={{ known, learning }}
             onPair={(pair) =>

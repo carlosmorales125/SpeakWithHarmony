@@ -110,6 +110,7 @@ const test = base.extend<{
 async function pickLanguages(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'English', exact: true }).click();
   await page.getByRole('button', { name: 'Español', exact: true }).click();
+  await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(page.getByText('¡Hola! Me llamo Harmony.')).toBeVisible();
 }
 
@@ -335,7 +336,7 @@ for (const kind of ['openrouter', 'ollama', 'lmstudio'] as const) {
       await first.page.evaluate(
         async ({ kind, address, key }) => {
           const { settings, models, openRouter } = window.api;
-          await settings.set({ known_language: 'en', learning_language: 'es' });
+          await settings.set({ known_language: 'en', learning_language: 'es', setup_done: true });
           if (kind === 'openrouter') await openRouter.saveKey({ key, remember: true });
           else await models.setLocalServer({ kind, address });
           // Too big for most computers, so Harmony never picks it herself.
@@ -376,6 +377,7 @@ test('asks both questions once, in the language the learner speaks', async ({ la
   await page.getByRole('button', { name: 'Back' }).click();
   await page.getByRole('button', { name: 'Español', exact: true }).click();
   await page.getByRole('button', { name: 'العربية' }).click();
+  await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(log(page)).toContainText('اسمي هارموني');
   await expect(log(page)).toContainText('Me alegra mucho que estés aquí.');
   await quit(first.app);
@@ -504,7 +506,18 @@ test('listens, shows what she heard, and sends it', async ({ launch, userData })
     const box = page.getByLabel('Your message');
     await expect(box).toHaveValue(/Me llamo Ana\./);
     expect(await axe(page)).toEqual([]);
-    await page.getByRole('button', { name: 'Stop listening' }).click();
+    // Turned off in the middle of the next sound: what she heard before is still sent.
+    await page.evaluate(async () => {
+      const sound = new Promise<void>((done) => {
+        const stop = window.api.voice.onActivity(({ speaking }) => {
+          if (!speaking) return;
+          stop();
+          done();
+        });
+      });
+      await sound;
+      document.querySelector<HTMLButtonElement>('button[aria-pressed=true]')!.click();
+    });
     await expect(page.getByRole('button', { name: 'Talk', exact: true })).toBeVisible();
     expect(await page.evaluate(() => window.api.voice.frames(new Float32Array(1_600)))).toBe(false);
     await expect(log(page).getByText('¡Encantada, Ana!')).toBeVisible();
@@ -563,4 +576,54 @@ test('plans the lesson, and shows what was learned', async ({ launch, userData }
     await server.close();
   }
   expect(existsSync(join(userData, 'harmony.db'))).toBe(true);
+});
+
+test('guides a new person to their first conversation', async ({ launch, userData }) => {
+  // Her voice is still missing, as for someone who downloads only her hearing.
+  pretendDownloaded(userData, 'hearing');
+  const server = await startModelServer();
+  server.state.answers = [reply('¡Encantada!')];
+  try {
+    const { app, page, problems } = await launch({ HARMONY_OLLAMA_URL: server.url });
+    await page.getByRole('button', { name: 'English', exact: true }).click();
+    await page.getByRole('button', { name: 'Español', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: 'Connect an AI' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Do this later' })).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Use Ollama' }).click();
+    await expect(page.getByText(/^Ready\. Harmony will use/)).toBeVisible();
+    await page.getByRole('button', { name: 'Next' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Give Harmony her voice' })).toBeFocused();
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Do this later' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Test your microphone' })).toBeFocused();
+    await page.getByRole('button', { name: 'Test my microphone' }).click();
+    await expect(page.getByText('Harmony heard: “Me llamo Ana.”')).toBeVisible();
+    // The names of the microphones are known once one is in use.
+    const microphone = page.getByRole('combobox', { name: /^Microphone/ });
+    await microphone.selectOption({ index: 1 });
+    await expect(page.getByRole('button', { name: 'Test my microphone' })).toBeVisible();
+    const chosen = await microphone.inputValue();
+    expect(chosen).not.toBe('');
+    expect(await page.evaluate(() => window.api.settings.get())).toMatchObject({
+      microphone: chosen,
+    });
+    await page.getByRole('button', { name: 'Test my microphone' }).click();
+    await expect(page.getByText('Harmony heard: “Me llamo Ana.”')).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Start my first lesson' }).click();
+
+    await expect(log(page)).toContainText('Me llamo Harmony');
+    await say(page, 'Hola');
+    await expect(log(page).getByText('¡Encantada!')).toBeVisible();
+    expect(problems).toEqual([]);
+    await quit(app);
+  } finally {
+    await server.close();
+  }
+  const again = await launch();
+  await expect(log(again.page)).toContainText('¡Encantada!');
 });

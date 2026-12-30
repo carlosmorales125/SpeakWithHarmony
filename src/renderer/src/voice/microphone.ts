@@ -20,9 +20,12 @@ export function microphoneProblem(error: unknown): MicrophoneProblem {
  * system's own sign that it is in use goes away. Nothing is kept.
  */
 export async function openMicrophone({
+  device,
   onFrames,
   onLost,
 }: {
+  /** Empty for the system's choice, which is also used when this one isn't plugged in. */
+  device: string;
   onFrames: (samples: Float32Array<ArrayBuffer>) => void;
   /** It was unplugged. */
   onLost: () => void;
@@ -34,6 +37,7 @@ export async function openMicrophone({
       echoCancellation: true,
       noiseSuppression: true,
       autoGainControl: true,
+      ...(device ? { deviceId: { ideal: device } } : {}),
     },
   });
   const context = new AudioContext({ sampleRate: HEARING_RATE });
