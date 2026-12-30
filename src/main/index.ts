@@ -22,20 +22,13 @@ import { spawnWorker } from './services/spawn-worker';
 import { WorkerHost } from './services/worker-host';
 import { openStorage } from './storage';
 import { createWindow, lockDownWebContents, refusePermissions } from './window';
+import { workerEnvironment } from './worker-environment';
 
 // Only a development copy may load its page from the dev server.
 const devServerUrl = app.isPackaged ? undefined : process.env.ELECTRON_RENDERER_URL;
 
 /** Tests use stand-ins on this computer, so they never reach the real ones. */
 const testAddress = (name: string) => (app.isPackaged ? undefined : process.env[name]);
-
-/** LangChain can report every request to its makers' servers. Never here. */
-const TRACING_OFF = {
-  LANGSMITH_TRACING_V2: 'false',
-  LANGSMITH_TRACING: 'false',
-  LANGCHAIN_TRACING_V2: 'false',
-  LANGCHAIN_TRACING: 'false',
-};
 
 function tellWindow<E extends IpcEvent>(event: E, payload: IpcPayload<E>): void {
   const checked = ipcEvents[event].parse(payload);
@@ -86,7 +79,7 @@ async function start(): Promise<void> {
   });
   const settings = new SettingsService(storage.database);
   const worker = new WorkerHost({
-    spawn: () => spawnWorker(join(root, 'out/main/worker.js'), { ...process.env, ...TRACING_OFF }),
+    spawn: () => spawnWorker(join(root, 'out/main/worker.js'), workerEnvironment(process.env)),
     onSaid: (said) => conversation.said(said),
     secrets: () => ({
       openRouterKey: secrets.openRouterKey,

@@ -63,21 +63,24 @@ function isWithin(url: string, base: string): boolean {
 
 /**
  * A fetch for one request to one server. Anything for another address is refused, so a library
- * can't contact its own servers. It also drops the headers that describe the learner's computer.
+ * can't contact its own servers. Only the headers named here are sent: the libraries add some that
+ * describe the learner's computer, or that come from its environment variables.
  */
 export function fetchOnlyFrom(
   base: string,
   fetch: Fetch,
   signal: AbortSignal,
+  own: Record<string, string> = {},
 ): typeof globalThis.fetch {
   return async (input, init = {}) => {
     const url = input instanceof Request ? input.url : String(input);
     if (!isWithin(url, base)) throw new Error('Refused to contact another server');
-    const headers = new Headers(init.headers);
-    for (const name of [...headers.keys()]) {
-      if (name.startsWith('x-stainless')) headers.delete(name);
+    const theirs = new Headers(init.headers);
+    const headers = new Headers({ ...own, 'user-agent': 'SpeakWithHarmony' });
+    for (const name of ['accept', 'content-type']) {
+      const value = theirs.get(name);
+      if (value) headers.set(name, value);
     }
-    headers.set('user-agent', 'SpeakWithHarmony');
     // The Ollama client notices a cancelled request only when the next words arrive.
     const signals = init.signal ? [signal, init.signal] : [signal];
     return fetch(url, { ...init, headers, redirect: 'error', signal: AbortSignal.any(signals) });
@@ -90,7 +93,13 @@ function createChat(
   format: Record<string, unknown>,
 ): BaseChatModel {
   const { target, key } = options;
-  const fetch = fetchOnlyFrom(target.baseUrl, options.fetch, signal);
+  const openRouter = target.provider === 'openrouter';
+  const fetch = fetchOnlyFrom(target.baseUrl, options.fetch, signal, {
+    ...(key ? { authorization: `Bearer ${key}` } : {}),
+    ...(openRouter
+      ? { 'http-referer': 'https://speakwithharmony.com', 'x-title': 'SpeakWithHarmony' }
+      : {}),
+  });
 
   if (target.provider === 'ollama') {
     return new ChatOllama({
@@ -103,7 +112,6 @@ function createChat(
       // Alex measured 28 seconds with thinking and 0.3 without, for the same answer.
       think: false,
       numPredict: RUNAWAY_TOKENS,
-      ...(key ? { headers: { authorization: `Bearer ${key}` } } : {}),
       ...(target.contextLength ? { numCtx: target.contextLength } : {}),
       ...(target.structured === 'none'
         ? {}
@@ -111,7 +119,6 @@ function createChat(
     });
   }
 
-  const openRouter = target.provider === 'openrouter';
   const responseFormat = {
     schema: {
       type: 'json_schema',
@@ -122,23 +129,12 @@ function createChat(
   }[target.structured];
   return new OpenAiChat({
     model: target.model,
-    // The client insists on a key, even for servers that don't use one.
-    apiKey: key ?? 'none',
+    // The client insists on a key. The real one is added in `fetchOnlyFrom`.
+    apiKey: 'none',
     maxRetries: 0,
     // Not for OpenRouter: hidden reasoning counts too, and not every company takes the setting.
     ...(openRouter ? {} : { maxTokens: RUNAWAY_TOKENS }),
-    configuration: {
-      baseURL: target.baseUrl,
-      fetch,
-      ...(openRouter
-        ? {
-            defaultHeaders: {
-              'HTTP-Referer': 'https://speakwithharmony.com',
-              'X-Title': 'SpeakWithHarmony',
-            },
-          }
-        : {}),
-    },
+    configuration: { baseURL: target.baseUrl, fetch },
     modelKwargs: {
       ...(responseFormat ? { response_format: responseFormat } : {}),
       // Otherwise OpenRouter may pick a company that ignores the format.
