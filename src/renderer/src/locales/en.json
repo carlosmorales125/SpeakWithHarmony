@@ -144,5 +144,53 @@
       "interrupted": "Harmony was interrupted before she finished.",
       "unknown": "Something went wrong while Harmony was answering."
     }
+  },
+  "voice": {
+    "settings": "Voice settings",
+    "title": "Harmony’s voice",
+    "lead": "Harmony speaks and listens on your computer. It works without the internet, and the sound of your voice is never saved or sent anywhere.",
+    "talk": "Talk",
+    "stopListening": "Stop listening",
+    "starting": "Getting ready to listen…",
+    "listening": "Harmony is listening. Say something.",
+    "hearing": {
+      "title": "Listening",
+      "lead": "Needed to talk to Harmony. She can mishear, above all with an accent, so you always see what she heard."
+    },
+    "heard": "This is what Harmony heard. Click it to change it, or wait and it’s sent.",
+    "level": "How loud you are",
+    "offer": {
+      "text": "Harmony can speak aloud. Her voice is a free download.",
+      "open": "Get her voice",
+      "no": "Text only"
+    },
+    "speaking": {
+      "title": "Speaking",
+      "lead": "One voice for all 31 languages.",
+      "on": "Speak aloud",
+      "slow": "Speak slowly",
+      "which": "Which voice?",
+      "name": "Voice {{number}}",
+      "listen": "Play",
+      "play": "Play {{name}}"
+    },
+    "download": {
+      "start": "Download ({{size}})",
+      "continue": "Continue the download ({{size}})",
+      "stop": "Pause",
+      "remove": "Remove from this computer ({{size}})",
+      "progress": "{{received}} of {{size}}",
+      "problem": {
+        "failed": "The download stopped. Check your internet connection, then continue.",
+        "damaged": "A file arrived damaged and was deleted. Try again.",
+        "no_space": "There isn’t enough free space on this computer."
+      }
+    },
+    "problem": {
+      "denied": "Harmony may not use the microphone. Allow it for SpeakWithHarmony in your computer’s privacy settings, then try again.",
+      "no_device": "No microphone was found. Connect one, then try again.",
+      "failed": "Harmony can’t listen right now. Try again, or type."
+    },
+    "hears": "Harmony hears you…"
   }
 }

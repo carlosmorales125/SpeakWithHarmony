@@ -1,5 +1,6 @@
 import type { Said } from '@shared/conversation';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
+import type { z } from 'zod';
 import {
   workerEvents,
   workerMethods,
@@ -19,6 +20,8 @@ interface Options {
   secrets: () => Secrets;
   /** Harmony finished a line. */
   onSaid?: (said: Said) => void;
+  onActivity?: (activity: z.infer<(typeof workerEvents)['voice:activity']>) => void;
+  onHeard?: (heard: z.infer<(typeof workerEvents)['voice:heard']>) => void;
   /** Wait before each restart in a row. The last value repeats. */
   backoffMs?: number[];
   healthIntervalMs?: number;
@@ -56,6 +59,8 @@ export class WorkerHost {
       healthTimeoutMs: 30_000,
       stableAfterMs: 60_000,
       onSaid: () => {},
+      onActivity: () => {},
+      onHeard: () => {},
       ...options,
     };
   }
@@ -164,6 +169,8 @@ export class WorkerHost {
       if (this.status.state !== 'stopped') this.scheduleRestart();
     });
     peer.on('tutor:said', this.options.onSaid);
+    peer.on('voice:activity', this.options.onActivity);
+    peer.on('voice:heard', this.options.onHeard);
     peer.on('ready', () => void this.welcome(child, peer));
     this.checkHealth(child, peer);
   }

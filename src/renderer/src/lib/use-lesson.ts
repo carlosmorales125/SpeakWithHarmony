@@ -27,7 +27,7 @@ export function useLesson(
       const mood = turn.mood ?? 'warm';
       say(
         turn.lines
-          .map(({ text }, index) => ({ key: lineKey(turn, index), text, mood }))
+          .map(({ text, lang }, index) => ({ key: lineKey(turn, index), text, lang, mood }))
           .slice(from),
       );
     },

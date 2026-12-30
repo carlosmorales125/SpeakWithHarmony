@@ -46,6 +46,11 @@ class FakeProcess implements WorkerProcess {
             usage: null,
           }),
           'tutor:stop': () => {},
+          'voice:speak': () => null,
+          'voice:listen': () => {},
+          'voice:stopListening': () => {},
+          'voice:frames': () => false,
+          'voice:unload': () => {},
           ping: () => ({ pid: 1 }),
           'secrets:set': (secrets) => {
             this.secrets.push(secrets);

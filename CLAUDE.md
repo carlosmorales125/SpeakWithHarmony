@@ -4,7 +4,7 @@ A free desktop language tutor by Quanhex LLC. The app and repo are SpeakWithHarm
 
 Start with `docs/plan.md`: what to build, in which order, and what is already decided. Build one milestone at a time, and stop when its "Done when" is met so Carlos can try it.
 
-Also read: `docs/conversation.md` (milestone 2, being built), `docs/face.md` (her look and how it moves), `docs/teaching.md` (methods and how she adapts), `docs/languages.md` (the 31 languages), `docs/guardrails.md` (language learning only, no sexual topics or drugs, no support for violence or crime, neutral on religion and politics), `docs/cloudflare.md` (website, DNS and email API).
+Also read: `docs/conversation.md` (milestone 2, being built), `docs/voice.md` (milestone 3: speaking and listening), `docs/face.md` (her look and how it moves), `docs/teaching.md` (methods and how she adapts), `docs/languages.md` (the 31 languages), `docs/guardrails.md` (language learning only, no sexual topics or drugs, no support for violence or crime, neutral on religion and politics), `docs/cloudflare.md` (website, DNS and email API).
 
 ## Cloudflare
 
@@ -16,5 +16,5 @@ You have access to Carlos's Cloudflare account through Wrangler, and you set up 
 - Before pushing: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`. The CI workflow runs the same on macOS, Windows and Linux; start it by hand.
 - No text in components: it comes from `src/renderer/src/locales/`. Use logical classes (`ms-2`, not `ml-2`), since Arabic reads right to left.
 - Never loosen the content security policy in `src/main/security.ts` to make something work.
-- Built so far: milestone 1, the window with her moving face, and steps 1 to 5 of milestone 2: a typed lesson with Harmony in any two of the 31 languages, answered by OpenRouter, Ollama, LM Studio or another server, saved encrypted, with guardrails. Real lessons through OpenRouter and LM Studio still need a try. She can't speak yet.
+- Built so far: milestone 1, the window with her moving face, and steps 1 to 5 of milestone 2: a typed lesson with Harmony in any two of the 31 languages, answered by OpenRouter, Ollama, LM Studio or another server, saved encrypted, with guardrails. Milestone 3: she speaks and listens, on the learner's computer. Real lessons through OpenRouter and LM Studio still need a try.
 - After changing `src/main/db/schema.ts`, run `pnpm db:generate`. Never edit a migration that has shipped.

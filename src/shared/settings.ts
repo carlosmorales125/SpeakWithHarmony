@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { TAUGHT_LANGUAGES } from './languages';
 import { DEFAULT_ADDRESSES, localServerSchema } from './local-server';
 import { modelRefSchema } from './models';
+import { SPEAKERS } from './voice';
 
 /** Everything saved in the settings table. Unknown or damaged rows fall back to the defaults. */
 export const settingsSchema = z.strictObject({
@@ -13,6 +14,15 @@ export const settingsSchema = z.strictObject({
   model: modelRefSchema.nullable(),
   use_local: z.boolean(),
   local_server: localServerSchema,
+  /** Whether Harmony speaks aloud, once her voice is here. */
+  voice_on: z.boolean(),
+  /** Which of her five voices. */
+  speaker: z
+    .number()
+    .int()
+    .min(0)
+    .max(SPEAKERS.length - 1),
+  speak_slowly: z.boolean(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type SettingKey = keyof Settings;
@@ -24,6 +34,9 @@ export const settingsPatchSchema = z.strictObject({
   model: settingsSchema.shape.model.exactOptional(),
   use_local: settingsSchema.shape.use_local.exactOptional(),
   local_server: settingsSchema.shape.local_server.exactOptional(),
+  voice_on: settingsSchema.shape.voice_on.exactOptional(),
+  speaker: settingsSchema.shape.speaker.exactOptional(),
+  speak_slowly: settingsSchema.shape.speak_slowly.exactOptional(),
 });
 
 /** What the window may change itself. The server's address goes through `models:setLocalServer`. */
@@ -35,4 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   model: null,
   use_local: false,
   local_server: { kind: 'ollama', address: DEFAULT_ADDRESSES.ollama },
+  voice_on: true,
+  speaker: 0,
+  speak_slowly: false,
 };

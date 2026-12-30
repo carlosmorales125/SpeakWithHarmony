@@ -9,6 +9,15 @@ import {
   saveKeyInputSchema,
 } from './openrouter';
 import { settingsSchema, windowPatchSchema } from './settings';
+import {
+  framesSchema,
+  listenResultSchema,
+  soundSchema,
+  speakInputSchema,
+  VOICE_PARTS,
+  voiceEvents,
+  voiceStatusSchema,
+} from './voice';
 import { workerStatusSchema } from './worker-protocol';
 
 export const appStatusSchema = z.object({
@@ -70,12 +79,26 @@ export const ipcContract = {
   'conversation:send': { input: messageSchema, output: turnSchema },
   'conversation:retry': { input: z.void(), output: turnSchema },
   'conversation:stop': { input: z.void(), output: z.void() },
+  'voice:status': { input: z.void(), output: voiceStatusSchema },
+  /** Returns at once. Progress comes as `voice:status` events. */
+  'voice:download': { input: z.enum(VOICE_PARTS), output: z.void() },
+  'voice:stopDownload': { input: z.enum(VOICE_PARTS), output: z.void() },
+  'voice:remove': { input: z.enum(VOICE_PARTS), output: z.void() },
+  /** Null when she is muted or can't speak. */
+  'voice:speak': { input: speakInputSchema.pick({ text: true, lang: true }), output: soundSchema },
+  'voice:hello': { input: speakInputSchema.shape.speaker, output: soundSchema },
+  'voice:listen': { input: z.void(), output: listenResultSchema },
+  'voice:stopListening': { input: z.void(), output: z.void() },
+  /** The microphone's sound, only while she listens. False when she isn't. */
+  'voice:frames': { input: framesSchema, output: z.boolean() },
 };
 
 /** What main tells the window. */
 export const ipcEvents = {
   /** A turn as it is now. Sent when it starts, for every line, and when she is done. */
   'conversation:turn': turnSchema,
+  'voice:status': voiceStatusSchema,
+  ...voiceEvents,
 };
 export type IpcEvent = keyof typeof ipcEvents;
 export type IpcPayload<E extends IpcEvent> = z.infer<(typeof ipcEvents)[E]>;

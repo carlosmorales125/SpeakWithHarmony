@@ -10,7 +10,12 @@ const TRACING_OFF = {
 };
 
 /** What the worker gets of the computer's environment variables. */
-export function workerEnvironment(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  const kept = Object.entries(env).filter(([name]) => !FOR_LIBRARIES.test(name));
+export function workerEnvironment(
+  env: NodeJS.ProcessEnv,
+  { isPackaged }: { isPackaged: boolean },
+): NodeJS.ProcessEnv {
+  const kept = Object.entries(env).filter(
+    ([name]) => !FOR_LIBRARIES.test(name) && !(isPackaged && /^HARMONY_/i.test(name)),
+  );
   return { ...Object.fromEntries(kept), ...TRACING_OFF };
 }

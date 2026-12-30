@@ -1,6 +1,15 @@
 import { join } from 'node:path';
 import { totalmem } from 'node:os';
-import { app, BrowserWindow, dialog, ipcMain, net, shell } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  ipcMain,
+  net,
+  session,
+  shell,
+  systemPreferences,
+} from 'electron';
 import { EXTERNAL_LINKS, ipcEvents, type IpcEvent, type IpcPayload } from '@shared/ipc-contract';
 import { firstTaught } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
@@ -22,7 +31,10 @@ import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { WorkerHost } from './services/worker-host';
 import { openStorage } from './storage';
-import { createWindow, lockDownWebContents, refusePermissions } from './window';
+import { VoiceDownloads } from './voice/downloads';
+import { allowOnlyMicrophone, microphoneAllowed } from './voice/microphone-access';
+import { Voice } from './voice/voice';
+import { createWindow, lockDownWebContents } from './window';
 import { workerEnvironment } from './worker-environment';
 
 // Only a development copy may load its page from the dev server.
@@ -35,6 +47,9 @@ function tellWindow<E extends IpcEvent>(event: E, payload: IpcPayload<E>): void 
   const checked = ipcEvents[event].parse(payload);
   for (const window of BrowserWindow.getAllWindows()) window.webContents.send(event, checked);
 }
+
+/** She shows the text without sound rather than wait any longer. */
+const SPEAK_TIMEOUT_MS = 20_000;
 
 function focusWindow(): void {
   const window = BrowserWindow.getAllWindows()[0];
@@ -80,8 +95,10 @@ async function start(): Promise<void> {
   });
   const settings = new SettingsService(storage.database);
   const worker = new WorkerHost({
-    spawn: () => spawnWorker(join(root, 'out/main/worker.js'), workerEnvironment(process.env)),
+    spawn: () => spawnWorker(join(root, 'out/main/worker.js'), workerEnvironment(process.env, app)),
     onSaid: (said) => conversation.said(said),
+    onActivity: (activity) => tellWindow('voice:activity', activity),
+    onHeard: (heard) => tellWindow('voice:heard', heard),
     secrets: () => ({
       openRouterKey: secrets.openRouterKey,
       localServerKey: secrets.localServerKey,
@@ -130,6 +147,28 @@ async function start(): Promise<void> {
     onTurn: (turn) => tellWindow('conversation:turn', turn),
   });
 
+  const voiceFolder = testAddress('HARMONY_VOICE_FOLDER') ?? join(userData, 'voice-models');
+  const downloads = new VoiceDownloads({
+    folder: voiceFolder,
+    fetch,
+    onChange: (status) => tellWindow('voice:status', status),
+  });
+  const voice = new Voice({
+    folder: voiceFolder,
+    downloads,
+    settings: () => settings.get(),
+    microphoneAllowed: () =>
+      testAddress('HARMONY_TEST_MICROPHONE')
+        ? Promise.resolve(true)
+        : microphoneAllowed(systemPreferences, process.platform),
+    worker: {
+      speak: (input) => worker.callWhenReady('voice:speak', input, { timeoutMs: SPEAK_TIMEOUT_MS }),
+      listen: (input) => worker.callWhenReady('voice:listen', input),
+      stopListening: () => worker.call('voice:stopListening', undefined),
+      unload: (part) => worker.call('voice:unload', part),
+    },
+  });
+
   // Only the app's own page, in its main frame, may ask for anything.
   const handle = createIpcRegistrar(
     ipcMain,
@@ -169,19 +208,29 @@ async function start(): Promise<void> {
   handle('conversation:retry', () => conversation.retry());
   handle('conversation:stop', () => conversation.stop());
 
+  handle('voice:status', () => downloads.status());
+  handle('voice:download', (part) => downloads.download(part));
+  handle('voice:stopDownload', (part) => downloads.stop(part));
+  handle('voice:remove', (part) => voice.remove(part));
+  handle('voice:speak', (line) => voice.speak(line));
+  handle('voice:hello', (speaker) => voice.hello(speaker));
+  handle('voice:listen', () => voice.listen());
+  handle('voice:stopListening', () => voice.stopListening());
+  handle('voice:frames', (samples) => worker.call('voice:frames', samples));
+
   let stopped = false;
   app.on('will-quit', (event) => {
     if (stopped) return;
     event.preventDefault();
     conversation.stop();
-    void worker.stop().finally(() => {
+    void Promise.allSettled([worker.stop(), downloads.stopAll()]).then(() => {
       stopped = true;
       storage.database?.close();
       app.quit();
     });
   });
 
-  refusePermissions();
+  allowOnlyMicrophone(session.defaultSession, devServerUrl);
   serveApp(join(import.meta.dirname, '../renderer'));
   worker.start();
   openWindow();

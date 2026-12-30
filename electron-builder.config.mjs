@@ -6,8 +6,15 @@ const APP_FILES = [
   '!node_modules/node-addon-api/**',
 ];
 
-/** SQLite brings a binary for every system. Each installer keeps its own. */
-const filesWithout = (systems) => [...APP_FILES, `!**/prebuilds/{${systems}}-*.node`];
+/**
+ * SQLite and the speech engine bring a binary for every system. Each installer keeps its own. The
+ * speech engine has one package for each, such as `sherpa-onnx-win-x64`.
+ */
+const filesWithout = (systems, speechSystems) => [
+  ...APP_FILES,
+  `!**/prebuilds/{${systems}}-*.node`,
+  `!**/node_modules/sherpa-onnx-{${speechSystems}}-*{,/**}`,
+];
 
 // How `pnpm package` builds the installers. They are unsigned for now.
 export default {
@@ -21,6 +28,8 @@ export default {
     { from: 'src/main/db/migrations', to: 'migrations' },
     { from: 'build/resources', to: 'icons' },
   ],
+  // The speech engine loads its own libraries from beside it.
+  asarUnpack: ['**/*.node', '**/node_modules/sherpa-onnx-*/**'],
   electronFuses: {
     runAsNode: false,
     enableNodeOptionsEnvironmentVariable: false,
@@ -30,22 +39,26 @@ export default {
     grantFileProtocolExtraPrivileges: false,
   },
   mac: {
-    files: filesWithout('win32,linux,linuxmusl'),
+    files: filesWithout('win32,linux,linuxmusl', 'win,linux'),
     category: 'public.app-category.education',
     icon: 'build/icon.icns',
     target: [{ target: 'dmg', arch: ['arm64', 'x64'] }],
     // A signature for this computer only: Apple Silicon needs one to start an app at all.
     identity: '-',
     hardenedRuntime: false,
+    extendInfo: {
+      NSMicrophoneUsageDescription:
+        'Harmony listens while you talk to her. The sound stays on this computer and is never saved.',
+    },
   },
   win: {
-    files: filesWithout('darwin,linux,linuxmusl'),
+    files: filesWithout('darwin,linux,linuxmusl', 'darwin,linux'),
     icon: 'build/icon.ico',
     target: [{ target: 'nsis', arch: ['x64'] }],
   },
   nsis: { oneClick: true, perMachine: false, deleteAppDataOnUninstall: false },
   linux: {
-    files: filesWithout('darwin,win32,linuxmusl'),
+    files: filesWithout('darwin,win32,linuxmusl', 'darwin,win'),
     category: 'Education',
     maintainer: 'Quanhex LLC <carlos@quanhex.com>',
     icon: 'build/icons',

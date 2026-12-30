@@ -1,34 +1,90 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AiSettings, modelName, useAi } from '@/components/ai/ai-settings';
 import { Button, Problem } from '@/components/ai/ui';
+import { VoiceSettings } from '@/components/voice/voice-settings';
+import { useDraft } from '@/lib/use-draft';
 import { useLesson } from '@/lib/use-lesson';
+import { useListening } from '@/lib/use-listening';
 import type { Speech } from '@/lib/use-speech';
+import { useVoice } from '@/lib/use-voice';
+import { isEcho } from '@/voice/echo';
 import { Composer } from './composer';
 import { LanguageMenus, type Pair } from './language-menus';
 import { TurnView } from './turn-view';
 
-/** The lesson: both languages, everything said so far, and where the learner types. */
+/** Longer than hearing what someone said takes. Then she goes on speaking. */
+const HEARING_TIMEOUT_MS = 6_000;
+
+/** The lesson: both languages, everything said so far, and where the learner types or talks. */
 export function Chat({
   pair,
   onPair,
   speech,
-  onThinking,
+  onWaiting,
 }: {
   pair: Pair;
   onPair: (pair: Pair) => void;
   speech: Speech;
-  onThinking: (thinking: boolean) => void;
+  onWaiting: (waiting: 'idle' | 'thinking' | 'listening') => void;
 }) {
   const { t } = useTranslation();
   const lesson = useLesson(pair.known, pair.learning, speech);
   const ai = useAi();
+  const voice = useVoice();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const log = useRef<HTMLDivElement>(null);
 
   const { turns } = lesson;
   const answering = turns.at(-1)?.answering ?? false;
-  useEffect(() => onThinking(answering), [answering, onThinking]);
+  const draft = useDraft(lesson.send);
+
+  // Someone who starts talking while she speaks makes her pause. She stops once they really said
+  // something, and goes on after a cough or her own voice from the speakers.
+  const { line, setPaused, hush } = speech;
+  const { hold, hear } = draft;
+  const interrupted = useRef<string | null>(null);
+  const goOn = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const onActivity = useCallback(
+    (speaking: boolean) => {
+      clearTimeout(goOn.current);
+      if (!speaking) {
+        goOn.current = setTimeout(() => {
+          interrupted.current = null;
+          setPaused(false);
+        }, HEARING_TIMEOUT_MS);
+        return;
+      }
+      hold();
+      interrupted.current = line?.text ?? null;
+      if (line) setPaused(true);
+    },
+    [line, setPaused, hold],
+  );
+  const onHeard = useCallback(
+    (text: string) => {
+      clearTimeout(goOn.current);
+      const during = interrupted.current;
+      interrupted.current = null;
+      if (!text || (during !== null && isEcho(text, during))) {
+        setPaused(false);
+        return;
+      }
+      hush();
+      hear(text);
+    },
+    [setPaused, hush, hear],
+  );
+  const openVoice = useCallback(() => setVoiceOpen(true), []);
+  const listening = useListening({ onMissing: openVoice, onActivity, onHeard });
+  const { state: ears, stop: stopListening } = listening;
+  // She listens for the two languages of this lesson.
+  useEffect(() => stopListening, [pair.known, pair.learning, stopListening]);
+  useEffect(() => () => clearTimeout(goOn.current), []);
+
+  const waiting = answering ? 'thinking' : ears === 'on' ? 'listening' : 'idle';
+  useEffect(() => onWaiting(waiting), [waiting, onWaiting]);
   useEffect(() => {
     const box = log.current;
     if (!box) return;
@@ -80,9 +136,19 @@ export function Chat({
           </Button>
         </div>
       )}
+      {voice.status?.speaking.state !== 'ready' && voice.status && voice.settings?.voice_on && (
+        <div className="space-y-3 rounded-2xl border border-soft p-4">
+          <p>{t('voice.offer.text')}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={openVoice}>{t('voice.offer.open')}</Button>
+            <Button onClick={() => voice.change({ voice_on: false })}>{t('voice.offer.no')}</Button>
+          </div>
+        </div>
+      )}
       <Composer
+        draft={draft}
+        listening={listening}
         busy={answering || speech.line !== null}
-        onSend={lesson.send}
         onStop={() => void lesson.stop()}
       />
       <div className="flex items-center justify-between gap-4">
@@ -94,8 +160,12 @@ export function Chat({
             </>
           )}
         </div>
-        <Button onClick={openSettings}>{t('ai.settings')}</Button>
+        <div className="flex gap-2">
+          <Button onClick={openVoice}>{t('voice.settings')}</Button>
+          <Button onClick={openSettings}>{t('ai.settings')}</Button>
+        </div>
       </div>
+      <VoiceSettings voice={voice} open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <AiSettings state={ai} open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </>
   );

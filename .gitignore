@@ -8,3 +8,4 @@ playwright-report/
 *.log
 art/flat.jpg
 models/
+resources/voice/

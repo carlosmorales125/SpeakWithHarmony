@@ -1,5 +1,13 @@
 import { z } from 'zod';
 import { askInputSchema, outcomeSchema, saidSchema } from './conversation';
+import {
+  framesSchema,
+  soundSchema,
+  VOICE_PARTS,
+  voiceEvents,
+  workerListenSchema,
+  workerSpeakSchema,
+} from './voice';
 
 /** A key for a server the user set up. It must reach only the address it was entered for. */
 export const localServerKeySchema = z.object({ address: z.url(), key: z.string().min(1) });
@@ -25,10 +33,18 @@ export const workerMethods = {
   /** Answers one message. Her lines come first, as `tutor:said`. Resolves when she is done. */
   'tutor:ask': { input: askInputSchema, output: outcomeSchema },
   'tutor:stop': { input: z.object({ askId: z.string() }), output: z.void() },
+  'voice:speak': { input: workerSpeakSchema, output: soundSchema },
+  /** Resolves when she is ready to hear. */
+  'voice:listen': { input: workerListenSchema, output: z.void() },
+  'voice:stopListening': { input: z.void(), output: z.void() },
+  /** False when she isn't listening. */
+  'voice:frames': { input: framesSchema, output: z.boolean() },
+  /** Lets go of the model files. */
+  'voice:unload': { input: z.enum(VOICE_PARTS), output: z.void() },
   shutdown: { input: z.void(), output: z.void() },
 };
 
-export const workerEvents = { ready: z.object({}), 'tutor:said': saidSchema };
+export const workerEvents = { ready: z.object({}), 'tutor:said': saidSchema, ...voiceEvents };
 
 export const workerStatusSchema = z.object({
   state: z.enum(['starting', 'running', 'restarting', 'stopped']),

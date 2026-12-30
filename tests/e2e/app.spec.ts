@@ -1,5 +1,13 @@
 import type { ChildProcess } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  truncateSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
@@ -10,6 +18,7 @@ import {
   type ElectronApplication,
   type Page,
 } from '@playwright/test';
+import { PART_MODELS, VOICE_MODELS, type VoicePart } from '../../src/shared/voice';
 import { startModelServer } from '../fixtures/local-server';
 import { GOOD_KEY, startOpenRouterStub } from '../fixtures/openrouter-server';
 
@@ -39,6 +48,10 @@ const NO_SERVERS = {
   HARMONY_OPENROUTER_URL: 'http://127.0.0.1:9',
   HARMONY_OLLAMA_URL: 'http://127.0.0.1:9',
   HARMONY_LMSTUDIO_URL: 'http://127.0.0.1:9',
+  // Stands in for the speech models.
+  HARMONY_TEST_VOICE: '1',
+  // Keeps macOS from asking the developer about the microphone.
+  HARMONY_TEST_MICROPHONE: '1',
 };
 const inherited = () =>
   Object.fromEntries(
@@ -69,6 +82,9 @@ const test = base.extend<{
           `--user-data-dir=${userData}`,
           // Keeps tests away from the developer's real keychain.
           '--use-mock-keychain',
+          // A microphone that beeps once a second, on machines without one too.
+          '--use-fake-device-for-media-stream',
+          '--mute-audio',
           // Linux CI has no graphics card, and root (containers) can't use Chromium's sandbox.
           ...(process.platform === 'linux' ? ['--use-angle=swiftshader'] : []),
           ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
@@ -421,6 +437,79 @@ test('stops, says what is wrong, and tries again when asked', async ({ harmony: 
     await expect(log(page).getByText('Claro')).toBeVisible();
     await expect(log(page).getByText('Teach me')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  } finally {
+    await server.close();
+  }
+});
+
+/** Empty files of the right size, for the stand-in engines. */
+function pretendDownloaded(userData: string, ...parts: VoicePart[]): void {
+  for (const model of parts.flatMap((part) => PART_MODELS[part])) {
+    const folder = join(userData, 'voice-models', model);
+    mkdirSync(folder, { recursive: true });
+    for (const { path, bytes } of VOICE_MODELS[model]) {
+      writeFileSync(join(folder, path), '');
+      truncateSync(join(folder, path), bytes);
+    }
+  }
+}
+
+test('offers her voice, and never downloads it by itself', async ({ harmony: { page } }) => {
+  await pickLanguages(page);
+  await expect(page.getByText('Her voice is a free download.')).toBeVisible();
+  await page.getByRole('button', { name: 'Get her voice' }).click();
+  await expect(page.getByRole('button', { name: 'Download (145 MB)' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download (376 MB)' })).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'Text only' }).click();
+  await expect(page.getByText('Her voice is a free download.')).toHaveCount(0);
+  // Talking needs her hearing first.
+  await page.getByRole('button', { name: 'Talk', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Harmony’s voice' })).toBeVisible();
+});
+
+test('speaks aloud, in the voice the person picks', async ({ launch, userData }) => {
+  pretendDownloaded(userData, 'speaking');
+  const { page, problems } = await launch();
+  await pickLanguages(page);
+  const line = log(page).locator('[data-speaking=true]');
+  await expect(line).toHaveText(/¡Hola!/);
+  // The next line starts only when the sound has ended.
+  await expect(line).not.toHaveText(/¡Hola!/);
+  await page.getByRole('button', { name: 'Voice settings' }).click();
+  await page.getByRole('radio', { name: 'Voice 3' }).check();
+  await page.getByRole('button', { name: 'Play Voice 3' }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.api.settings.get()))
+    .toMatchObject({ speaker: 2, voice_on: true });
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole('button', { name: /^Remove/ }).click();
+  await expect(page.getByRole('button', { name: 'Download (145 MB)' })).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('listens, shows what she heard, and sends it', async ({ launch, userData }) => {
+  pretendDownloaded(userData, 'speaking', 'hearing');
+  const server = await startModelServer();
+  server.state.answers = [reply('¡Encantada, Ana!')];
+  try {
+    const { page, problems } = await launch({ HARMONY_OLLAMA_URL: server.url });
+    await pickLanguages(page);
+    await page.evaluate(
+      (address) => window.api.models.setLocalServer({ kind: 'ollama', address }),
+      server.url,
+    );
+    await page.getByRole('button', { name: 'Talk', exact: true }).click();
+    const box = page.getByLabel('Your message');
+    await expect(box).toHaveValue(/Me llamo Ana\./);
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Stop listening' }).click();
+    await expect(page.getByRole('button', { name: 'Talk', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => window.api.voice.frames(new Float32Array(1_600)))).toBe(false);
+    await expect(log(page).getByText('¡Encantada, Ana!')).toBeVisible();
+    await expect(box).toHaveValue('');
+    expect(problems).toEqual([]);
   } finally {
     await server.close();
   }

@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { app, BrowserWindow, screen, session, type WebContents } from 'electron';
+import { app, BrowserWindow, screen, type WebContents } from 'electron';
 import { WINDOW_BACKGROUND } from '@shared/theme';
 import { CrashReload } from './crash-reload';
 import { APP_URL, isAppUrl } from './security';
@@ -22,14 +22,6 @@ export function lockDownWebContents(devServerUrl: string | undefined): void {
     contents.on('will-redirect', (event) => guard(event, event.url));
     contents.on('will-attach-webview', (event) => event.preventDefault());
   });
-}
-
-/** Nothing is granted yet. The microphone comes with Harmony's voice. */
-export function refusePermissions(): void {
-  session.defaultSession.setPermissionRequestHandler((_contents, _permission, answer) =>
-    answer(false),
-  );
-  session.defaultSession.setPermissionCheckHandler(() => false);
 }
 
 /** Opens the main window. `loaded` rejects when the interface can't be loaded. */

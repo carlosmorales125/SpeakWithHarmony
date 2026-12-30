@@ -60,6 +60,23 @@ const api = {
     onTurn: (listener: (turn: IpcPayload<'conversation:turn'>) => void) =>
       listen('conversation:turn', listener),
   },
+  voice: {
+    status: () => invoke('voice:status'),
+    download: (part: IpcInput<'voice:download'>) => invoke('voice:download', part),
+    stopDownload: (part: IpcInput<'voice:stopDownload'>) => invoke('voice:stopDownload', part),
+    remove: (part: IpcInput<'voice:remove'>) => invoke('voice:remove', part),
+    speak: (line: IpcInput<'voice:speak'>) => invoke('voice:speak', line),
+    hello: (speaker: number) => invoke('voice:hello', speaker),
+    listen: () => invoke('voice:listen'),
+    stopListening: () => invoke('voice:stopListening'),
+    frames: (samples: Float32Array<ArrayBuffer>) => invoke('voice:frames', samples),
+    onStatus: (listener: (status: IpcPayload<'voice:status'>) => void) =>
+      listen('voice:status', listener),
+    onActivity: (listener: (activity: IpcPayload<'voice:activity'>) => void) =>
+      listen('voice:activity', listener),
+    onHeard: (listener: (heard: IpcPayload<'voice:heard'>) => void) =>
+      listen('voice:heard', listener),
+  },
 };
 export type HarmonyApi = typeof api;
 

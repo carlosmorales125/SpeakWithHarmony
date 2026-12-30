@@ -15,7 +15,7 @@ type Languages = Pick<Settings, 'known_language' | 'learning_language'>;
 export function App() {
   const { t } = useTranslation();
   const speech = useSpeech();
-  const [thinking, setThinking] = useState(false);
+  const [waiting, setWaiting] = useState<'idle' | 'thinking' | 'listening'>('idle');
   const [languages, setLanguages] = useState<Languages | null>(null);
   const [suggested, setSuggested] = useState<TaughtLanguage | null>(null);
   const [failed, setFailed] = useState(false);
@@ -45,7 +45,7 @@ export function App() {
   return (
     <main className="grid h-dvh grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-10 p-8">
       <div className="flex justify-center">
-        <HarmonyFace line={speech.line} thinking={thinking} onSaid={speech.next} />
+        <HarmonyFace speech={speech} waiting={waiting} />
       </div>
       <div className="flex h-full min-h-0 flex-col gap-4">
         <h1 className="font-display text-4xl">{t('home.title')}</h1>
@@ -78,7 +78,7 @@ export function App() {
               save({ known_language: pair.known, learning_language: pair.learning })
             }
             speech={speech}
-            onThinking={setThinking}
+            onWaiting={setWaiting}
           />
         )}
       </div>
