@@ -83,7 +83,10 @@ The design for milestone 2 is in [conversation.md](conversation.md), for milesto
 
 - **Built:** update checks on GitHub Releases, the agreement and privacy policy (drafts in `legal/`, accepted before anything goes online), the license list, "Delete everything", installers that sign themselves once the secrets exist, and a release workflow that a `v*` tag starts. It makes a draft: publishing is done by hand.
 - **No tray icon.** Alex has one because its job queue works in the background. Harmony does nothing while her window is closed.
-- **Still to do:** the interface in 31 languages, the website, and the email API.
+- **Interface in 31 languages.** It follows the language the learner speaks, and the computer's language before that. `tests/unit/locales.test.ts` checks that every translation is complete and made from the current English. After changing an English text, update all 30 others and run `node scripts/hash-locales.mjs`. AI wrote the translations: a native speaker of each language must read them, above all the agreement's checkbox, the email consent, and the Windows and macOS button names on the download page.
+- **Website** (`site/`): home, download, support, agreement and privacy, in 31 languages. `pnpm site:dev` shows it and `pnpm site:check` tests it. It is not online yet. No blog, changelog or accessibility page so far.
+- **Email API:** live, see [cloudflare.md](cloudflare.md).
+- **Still to do:** put the site online, publish version 1.0, and the checks by people listed under Risks.
 - **Voice license settled in the texts:** Supertonic's OpenRAIL-M asks for its use rules to be part of our agreement and for a copy of the license. Both are in. A test compares the rules word for word.
 
 ### What milestone 1 left
@@ -91,7 +94,7 @@ The design for milestone 2 is in [conversation.md](conversation.md), for milesto
 - The window, her moving face and a silent greeting (`src/`), unit tests, tests of the real window, and a CI workflow started by hand.
 - The first version's page is in `prototype/` and the code that paints her is in `art/`. See [face.md](face.md).
 - Tests passed on Windows and Linux. The first macOS run was still waiting for a machine on 2026-12-29.
-- Not copied from Alex yet: the tray and updates. The worker process and database came with milestone 2. `legal` doesn't exist yet, and `site` holds only icons.
+- Not copied from Alex yet: the tray and updates. The worker process and database came with milestone 2. `legal` and `site` came with milestone 6.
 
 ## Marketing site
 

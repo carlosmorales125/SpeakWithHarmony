@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony, maľovaná žena s hnedými vlasmi, vencom z ruží, slivkovým závojom a zlatou svätožiarou",
+    "failed": "Na tomto počítači sa nedá zobraziť tvár Harmony."
+  },
+  "storage": {
+    "locked": "Harmony teraz nemôže odomknúť tvoje uložené lekcie. Nič sa nevymazalo, ale tento rozhovor sa neuloží. Odomkni systémovú kľúčenku a otvor Harmony znova.",
+    "error": "Harmony nemôže otvoriť tvoje uložené lekcie. Nič sa nevymazalo, ale tento rozhovor sa neuloží."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Niečo sa pokazilo. Zavri Harmony a otvor ju znova."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony je pripojená",
+      "message": "Túto stránku môžeš zavrieť a vrátiť sa k Harmony."
+    },
+    "denied": {
+      "title": "Harmony sa nepripojila",
+      "message": "Nič sa nezmenilo. Túto stránku môžeš zavrieť a vrátiť sa k Harmony."
+    }
+  },
+  "ai": {
+    "open": "Pripojiť AI",
+    "title": "AI pre Harmony",
+    "close": "Zavrieť",
+    "lead": "Harmony premýšľa pomocou AI, ktorú si vyberieš. Použi bezplatnú online alebo takú, ktorá beží na tvojom počítači.",
+    "loadError": "Niečo sa pokazilo. Zavri toto okno a skús to znova.",
+    "using": "Používaný model: {{model}}",
+    "none": "Zatiaľ nie je pripojená žiadna AI.",
+    "localOnly": "Na tvojom serveri nie je pripravený žiadny model. Harmony sa nepripojí na internet, kým nevyberieš online model.",
+    "runs": {
+      "this_computer": "Čo napíšeš, zostane na tomto počítači.",
+      "elsewhere": "Čo napíšeš, sa posiela cez internet firme, ktorá tento model prevádzkuje.",
+      "unknown": "Čo napíšeš, ide na server, ktorý máš nastavený. Harmony nevie zistiť, či to ten server posiela ďalej."
+    },
+    "openRouter": {
+      "title": "Online cez OpenRouter",
+      "lead": "Prihlás sa do bezplatného účtu. Bezplatné modely dovoľujú asi 50 odpovedí denne.",
+      "connect": "Prihlásiť sa do OpenRouter",
+      "waiting": "Dokonči prihlásenie v prehliadači.",
+      "cancel": "Zrušiť",
+      "connected": "Pripojené. Koniec kľúča: {{ending}}.",
+      "left": "Bezplatné odpovede na dnes: zostáva {{remaining}} z {{limit}}.",
+      "notSaved": "Po zatvorení Harmony sa kľúč zabudne.",
+      "remove": "Odpojiť",
+      "rememberWeak": "Aj tak uložiť kľúč. Tento počítač ho nevie dobre chrániť.",
+      "noProtection": "Tento počítač nevie uložený kľúč chrániť, takže nabudúce sa bude treba prihlásiť znova.",
+      "paste": "Použiť kľúč",
+      "key": "Kľúč OpenRouter",
+      "save": "Uložiť kľúč",
+      "getKey": "Získať kľúč",
+      "privacy": "Nastavenia súkromia OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter tento kľúč neprijíma.",
+        "offline": "K OpenRouter sa nedá pripojiť. Skontroluj pripojenie na internet.",
+        "service": "OpenRouter má teraz problém. Skús to neskôr.",
+        "denied": "OpenRouter nedostal povolenie. Nič sa nezmenilo.",
+        "timeout": "Prihlásenie trvalo príliš dlho. Skús to znova.",
+        "cancelled": "Prihlásenie bolo zrušené.",
+        "browser": "Prehliadač sa nepodarilo otvoriť. Použi kľúč."
+      }
+    },
+    "local": {
+      "title": "Na tomto počítači",
+      "lead": "Súkromne a bez denného limitu. Potrebuješ program Ollama alebo LM Studio so stiahnutým modelom.",
+      "other": "Nastaviť ručne",
+      "found": "Program {{name}} beží na tomto počítači.",
+      "use": "Použiť program {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Iný server"
+      },
+      "address": "Adresa",
+      "key": "Kľúč, ak je potrebný",
+      "keySaved": "Kľúč je uložený. Ak ho chceš ponechať, nechaj pole prázdne.",
+      "save": "Pripojiť",
+      "off": "Prestať používať",
+      "get": "Stiahnuť {{name}}",
+      "state": {
+        "running": "Pripojené.",
+        "empty": "Program beží, ale zatiaľ nemá žiadny model. Stiahni v ňom model a pripoj sa znova.",
+        "not_running": "Na tejto adrese nič neodpovedá. Otvor program a skús to znova.",
+        "needs_key": "Tento server vyžaduje kľúč.",
+        "not_recognized": "Na tejto adrese niečo odpovedá, ale nie je to vybraný program."
+      },
+      "problem": {
+        "invalid": "Túto adresu Harmony nemôže použiť.",
+        "needs_https": "Adresa servera na internete sa musí začínať na https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Hľadať modely",
+      "automatic": "Nechať výber na Harmony",
+      "shown": "Zobrazené modely: {{shown}} z {{total}}. Ďalšie nájdeš hľadaním.",
+      "offline": "Zoznam OpenRouter sa teraz nedá načítať.",
+      "free": "Zadarmo",
+      "local": "Na tvojom serveri, zadarmo",
+      "cost": "Asi {{cost}} za 100 odpovedí",
+      "problem": {
+        "small_context": "Nezmestí sa doň celý rozhovor.",
+        "too_big": "Môže byť príliš veľký pre pamäť tohto počítača.",
+        "sends_out": "Posiela na internet, čo napíšeš."
+      }
+    },
+    "settings": "Nastavenia AI"
+  },
+  "languages": {
+    "back": "Späť",
+    "speak": "Môj jazyk",
+    "learning": "Učím sa jazyk"
+  },
+  "chat": {
+    "label": "Rozhovor",
+    "new": "Nová lekcia",
+    "message": "Tvoja správa",
+    "placeholder": "Napíš Harmony",
+    "send": "Odoslať",
+    "stop": "Zastaviť",
+    "thinking": "Harmony premýšľa…",
+    "retry": "Skúsiť znova",
+    "error": "Nepodarilo sa to. Skús to znova.",
+    "connect": "Aby ti Harmony mohla odpovedať, potrebuje AI. Pripoj bezplatnú alebo takú, ktorá beží na tvojom počítači.",
+    "noLocal": "Na tvojom serveri nie je pripravený žiadny model. Otvor ten program alebo vyber inú AI.",
+    "problem": {
+      "no_model": "Harmony nemá AI, pomocou ktorej by odpovedala. Tvoja správa je uložená.",
+      "bad_key": "OpenRouter alebo tvoj server kľúč neprijíma. Pripoj sa znova v nastaveniach AI.",
+      "no_credits": "Na účte OpenRouter nemáš kredit na tento model. V nastaveniach AI vyber model zadarmo.",
+      "model_missing": "Tento model už nie je dostupný. Vyber iný v nastaveniach AI.",
+      "data_policy": "Tvoje nastavenia súkromia OpenRouter tento model nedovoľujú. Zmeň ich alebo vyber iný model.",
+      "timeout": "AI neodpovedala včas.",
+      "rate_limited": "Priveľa správ naraz. Počkaj minútu a skús to znova.",
+      "daily_limit": "Dnešné bezplatné odpovede sa minuli. Skús to zajtra alebo vyber model na svojom počítači.",
+      "prompt_too_long": "Táto správa je pre model príliš dlhá. Pošli ju po menších častiach.",
+      "service": "Služba AI má teraz problém. Skús to neskôr.",
+      "refused": "AI na túto správu odmietla odpovedať. Ak si v nebezpečenstve, kontaktuj miestne záchranné zložky.",
+      "offline": "K AI sa nedá pripojiť. Skontroluj pripojenie na internet.",
+      "local_offline": "AI na tvojom serveri neodpovedá. Otvor ten program a skús to znova.",
+      "bad_answer": "Odpoveď AI sa nedala použiť.",
+      "stopped": "Tu bola odpoveď na tvoj pokyn zastavená.",
+      "interrupted": "Harmony bola prerušená skôr, než dohovorila.",
+      "unknown": "Keď Harmony odpovedala, niečo sa pokazilo."
+    }
+  },
+  "voice": {
+    "settings": "Nastavenia hlasu",
+    "title": "Hlas Harmony",
+    "lead": "Harmony hovorí a počúva na tvojom počítači. Funguje to bez internetu a zvuk tvojho hlasu sa nikdy neukladá ani nikam neposiela.",
+    "talk": "Hovoriť",
+    "stopListening": "Prestať počúvať",
+    "starting": "Príprava na počúvanie…",
+    "listening": "Harmony počúva. Povedz niečo.",
+    "hearing": {
+      "title": "Počúvanie",
+      "lead": "Potrebuješ ho na rozhovor s Harmony. Môže sa prepočuť, najmä pri cudzom prízvuku, preto vždy vidíš, čo počula."
+    },
+    "heard": "Toto Harmony počula. Kliknutím to upravíš, alebo počkaj a odošle sa to.",
+    "level": "Hlasitosť tvojho hlasu",
+    "offer": {
+      "text": "Harmony vie hovoriť nahlas. Jej hlas si môžeš zadarmo stiahnuť.",
+      "open": "Stiahnuť jej hlas",
+      "no": "Iba text"
+    },
+    "speaking": {
+      "title": "Hovorenie",
+      "lead": "Jeden hlas pre všetkých 31 jazykov.",
+      "on": "Hovoriť nahlas",
+      "slow": "Hovoriť pomaly",
+      "which": "Ktorý hlas?",
+      "name": "Hlas {{number}}",
+      "listen": "Prehrať",
+      "play": "Prehrať: {{name}}"
+    },
+    "download": {
+      "start": "Stiahnuť ({{size}})",
+      "continue": "Pokračovať v sťahovaní ({{size}})",
+      "stop": "Pozastaviť",
+      "remove": "Odstrániť z tohto počítača ({{size}})",
+      "progress": "{{received}} z {{size}}",
+      "problem": {
+        "failed": "Sťahovanie sa zastavilo. Skontroluj pripojenie na internet a pokračuj.",
+        "damaged": "Stiahnutý súbor bol poškodený a vymazal sa. Skús to znova.",
+        "no_space": "Na tomto počítači nie je dosť voľného miesta."
+      }
+    },
+    "problem": {
+      "denied": "Harmony nesmie používať mikrofón. Povoľ ho pre SpeakWithHarmony v nastaveniach súkromia počítača a skús to znova.",
+      "no_device": "Nenašiel sa žiadny mikrofón. Pripoj ho a skús to znova.",
+      "failed": "Harmony teraz nemôže počúvať. Skús to znova alebo píš."
+    },
+    "hears": "Harmony ťa počuje…",
+    "microphone": {
+      "which": "Mikrofón",
+      "system": "Ten, ktorý používa počítač"
+    }
+  },
+  "teaching": {
+    "change": "Robiť niečo iné",
+    "goal": {
+      "speaking": "Hovorenie",
+      "reading": "Čítanie",
+      "writing": "Písanie",
+      "words_and_grammar": "Slovíčka a gramatika"
+    },
+    "reason": {
+      "start": "aby sme sa spoznali",
+      "balance": "aby hovorenie, čítanie a písanie zostali v rovnováhe",
+      "due": "lebo je čas zopakovať si skoršie slovíčka",
+      "liked": "lebo ťa to baví",
+      "works": "lebo si po tom viac pamätáš",
+      "variety": "aby sme skúsili niečo iné",
+      "asked": "lebo chceš niečo iné"
+    },
+    "method": {
+      "conversation": {
+        "name": "Rozhovor",
+        "about": "Rozprávaj sa o niečom, na čom ti záleží."
+      },
+      "tasks": {
+        "name": "Situácia zo života",
+        "about": "Zahraj si scénku, napríklad objednávanie večere."
+      },
+      "shadowing": {
+        "name": "Spoločné hovorenie",
+        "about": "Hovor vety naraz s Harmony. Treba mikrofón."
+      },
+      "retelling": {
+        "name": "Prerozprávanie",
+        "about": "Porozprávaj ten istý príbeh trikrát, zakaždým rýchlejšie. Treba mikrofón."
+      },
+      "stories": {
+        "name": "Ľahký príbeh",
+        "about": "Prečítaj si a vypočuj krátky príbeh a odpovedz na otázky."
+      },
+      "writing": {
+        "name": "Písanie",
+        "about": "Napíš niečo krátke a potom to vylepši."
+      },
+      "recall": {
+        "name": "Vybavovanie",
+        "about": "Vybav si slovíčka tesne predtým, než ich zabudneš."
+      },
+      "explanation": {
+        "name": "Trocha gramatiky",
+        "about": "Jedno pravidlo, dva príklady a potom si na rade ty."
+      }
+    }
+  },
+  "progress": {
+    "open": "Pokrok",
+    "title": "Tvoj pokrok: {{language}}",
+    "lead": "Harmony to uchováva na tvojom počítači a podľa toho plánuje lekcie. Tvoja AI vidí tvoju úroveň a slovíčka, ktoré si precvičuješ.",
+    "levels": "Úrovne",
+    "skill": {
+      "speaking": "Hovorenie",
+      "listening": "Počúvanie",
+      "reading": "Čítanie",
+      "writing": "Písanie"
+    },
+    "unknown": "Zatiaľ neznáma",
+    "estimate": "Toto sú odhady Harmony, od A1 (začiatočník) po C2 (majstrovstvo). Môže sa mýliť. Úroveň môže potvrdiť iba oficiálna skúška.",
+    "time": "Čas strávený na lekciách: asi {{hours}} h.",
+    "path": "Jazyk: {{language}}. Anglicky hovoriaci ľudia potrebujú v intenzívnom kurze asi {{hours}} h, aby v ňom mohli pracovať.",
+    "pathAny": "Plynulosť si vyžaduje stovky hodín.",
+    "words": "Slovíčka a frázy",
+    "noWords": "Zatiaľ nič. Po lekcii si Harmony poznačí, čo bolo nové, a na druhý deň sa k tomu vráti.",
+    "counts": "Naučené: {{total}}. Na precvičenie teraz: {{due}}. Asi vydržia týždne: {{lasting}}.",
+    "due": "Na precvičenie teraz",
+    "forget": "Odstrániť",
+    "forgetWord": "Odstrániť: {{word}}",
+    "methods": "Aktivity",
+    "methodsLead": "Vyber si, čoho chceš viac a čoho menej. Z každého trochu zostane, lebo hovorenie, čítanie aj písanie treba cvičiť.",
+    "prefer": {
+      "more": "Viac",
+      "usual": "Normálne",
+      "less": "Menej"
+    },
+    "forgetAll": "Vymazať môj pokrok",
+    "sure": "Vymažú sa tvoje slovíčka a úrovne ({{language}}). Nedá sa to vrátiť späť. Lekcie zostanú.",
+    "yes": "Vymazať",
+    "no": "Ponechať"
+  },
+  "setup": {
+    "step": "Krok {{step}} z {{total}}",
+    "back": "Späť",
+    "next": "Ďalej",
+    "later": "Urobiť neskôr",
+    "skip": "Preskočiť nastavenie",
+    "finish": "Začať prvú lekciu",
+    "ai": {
+      "title": "Pripojiť AI",
+      "lead": "Harmony potrebuje na premýšľanie AI. Najjednoduchší je OpenRouter: prihlás sa a bezplatné modely ti budú každý deň odpovedať. Alebo použi AI, ktorá beží na tomto počítači.",
+      "ready": "Hotovo. Harmony použije model {{model}}."
+    },
+    "voice": {
+      "title": "Daj Harmony hlas",
+      "lead": "Keď sa toto stiahne, môžeš sa s ňou rozprávať. Počas sťahovania môžeš pokračovať alebo namiesto toho písať."
+    },
+    "microphone": {
+      "title": "Vyskúšaj mikrofón",
+      "lead": "Povedz pár slov v jednom z oboch jazykov a uvidíš, čo Harmony počuje. Tvoj hlas sa nikdy neukladá.",
+      "start": "Vyskúšať mikrofón",
+      "heard": "Harmony počula: „{{text}}“",
+      "unclear": "Harmony nerozumela ani slovo. Skús to znova, trochu bližšie k mikrofónu.",
+      "downloading": "Počúvanie sa ešte sťahuje. Môžeš už začať a hovoriť s Harmony, keď bude pripravené.",
+      "missing": "Ak chceš s Harmony hovoriť, stiahni si počúvanie. Vždy môžeš namiesto toho písať."
+    }
+  },
+  "legal": {
+    "gateTitle": "Skôr než začneš",
+    "gateLead": "Harmony je zadarmo a tvoje lekcie zostávajú na tvojom počítači. Prečítaj si, ako funguje a s čím súhlasíš.",
+    "changedTitle": "Niečo sa zmenilo",
+    "changedLead": "Tieto texty majú novú verziu. Čo sa zmenilo:",
+    "terms": "Používateľská zmluva",
+    "privacy": "Zásady ochrany súkromia",
+    "read": "Prečítať: {{name}}",
+    "back": "Späť",
+    "accept": "Mám aspoň 16 rokov a prijímam Používateľskú zmluvu a Zásady ochrany súkromia.",
+    "continue": "Pokračovať",
+    "binding": "Záväzné je anglické znenie.",
+    "version": "Verzia zo dňa {{date}}",
+    "draft": "Návrh: tento text zatiaľ neskontroloval právnik."
+  },
+  "about": {
+    "open": "O aplikácii",
+    "title": "O Harmony",
+    "version": "Verzia {{version}}",
+    "lead": "Harmony je AI lektorka od Quanhex LLC. Je zadarmo a má otvorený zdrojový kód.",
+    "source": "Zdrojový kód",
+    "licenses": "Licencie open source",
+    "licensesLead": "Všetko, z čoho je Harmony vytvorená, a príslušné licencie.",
+    "licensesFailed": "Zoznam sa nedá zobraziť. Je iba v nainštalovanej aplikácii.",
+    "delete": "Vymazať všetko",
+    "deleteLead": "Vymaže z tohto počítača tvoje lekcie, slovíčka, nastavenia, kľúče a stiahnuté hlasové modely. Harmony sa potom zavrie a znova spustí.",
+    "deleteSure": "Vymazať všetko? Nedá sa to vrátiť späť.",
+    "deleteYes": "Vymazať všetko hneď",
+    "deleteNo": "Ponechať"
+  },
+  "updates": {
+    "title": "Aktualizácie",
+    "automatic": "Hľadať nové verzie raz denne",
+    "check": "Skontrolovať teraz",
+    "restart": "Reštartovať teraz",
+    "page": "Otvoriť stránku na stiahnutie",
+    "later": "Neskôr",
+    "state": {
+      "not_installed": "Táto kópia beží zo zdrojového kódu, takže aktualizácie nehľadá.",
+      "idle": "",
+      "checking": "Hľadá sa nová verzia…",
+      "latest": "Máš najnovšiu verziu.",
+      "available": "Vyšla verzia {{version}}.",
+      "downloading": "Sťahuje sa verzia {{version}}…",
+      "ready": "Verzia {{version}} je pripravená. Spustí sa, keď Harmony znova otvoríš.",
+      "failed": "Nepodarilo sa to. Skontroluj pripojenie na internet a skús to znova."
+    }
+  },
+  "system": {
+    "microphone": "Harmony počúva, keď s ňou hovoríš. Zvuk zostáva na tomto počítači a nikdy sa neukladá.",
+    "couldNotOpen": "Harmony sa nepodarilo otvoriť. Nainštaluj ju, prosím, znova.",
+    "notDeleted": "Niektoré súbory sa nepodarilo vymazať. Vymaž ich ručne:"
+  },
+  "email": {
+    "title": "Tvoj e-mail",
+    "lead": "Môžeš nám dať svoj e-mail, aby sme vedeli, kto Harmony používa. Nie je to nutné.",
+    "label": "Tvoj e-mail",
+    "consent": "Zdieľať môj e-mail so spoločnosťou Quanhex LLC, aby vedela, kto používa Harmony. Občas mi môže poslať e-mail o dôležitých novinkách. Kedykoľvek to môžem odvolať.",
+    "share": "Zdieľať môj e-mail",
+    "shared": "Z tohto počítača bol zdieľaný tvoj e-mail.",
+    "remove": "Odvolať môj e-mail",
+    "removed": "Tvoj e-mail bol vymazaný z nášho zoznamu.",
+    "problem": {
+      "invalid": "Skontroluj e-mailovú adresu.",
+      "consent": "Najprv zaškrtni políčko, aby sme vedeli, že súhlasíš.",
+      "offline": "K e-mailovej službe sa nedá pripojiť. Skontroluj pripojenie na internet.",
+      "rate_limited": "Priveľa pokusov. Počkaj minútu a skús to znova.",
+      "failed": "Nepodarilo sa to. Skús to neskôr.",
+      "no_token": "Tento počítač ho už nemôže vymazať. Napíš na carlos@quanhex.com a my ho vymažeme."
+    }
+  }
+}

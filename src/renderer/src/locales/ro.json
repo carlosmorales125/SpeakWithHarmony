@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony, o femeie pictată, cu păr castaniu, o coroană de trandafiri, un văl de culoarea prunei și o aureolă aurie",
+    "failed": "Chipul lui Harmony nu poate fi desenat pe acest computer."
+  },
+  "storage": {
+    "locked": "Harmony nu poate debloca acum lecțiile tale salvate. Nu s-a șters nimic, dar această conversație nu va fi salvată. Deblochează portcheiul de parole al computerului, apoi deschide din nou Harmony.",
+    "error": "Harmony nu poate deschide lecțiile tale salvate. Nu s-a șters nimic, dar această conversație nu va fi salvată."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Ceva nu a mers bine. Închide Harmony și deschide-o din nou."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony este conectată",
+      "message": "Poți închide această pagină și te poți întoarce la Harmony."
+    },
+    "denied": {
+      "title": "Harmony nu a fost conectată",
+      "message": "Nu s-a schimbat nimic. Poți închide această pagină și te poți întoarce la Harmony."
+    }
+  },
+  "ai": {
+    "open": "Conectează un AI",
+    "title": "AI-ul lui Harmony",
+    "close": "Închide",
+    "lead": "Harmony gândește cu un AI ales de tine. Folosește unul gratuit online sau unul care rulează pe computerul tău.",
+    "loadError": "Ceva nu a mers bine. Închide fereastra și încearcă din nou.",
+    "using": "Model folosit: {{model}}",
+    "none": "Încă nu este conectat niciun AI.",
+    "localOnly": "Niciun model de pe serverul tău nu este pregătit. Harmony nu va folosi internetul decât dacă alegi un model online.",
+    "runs": {
+      "this_computer": "Ce scrii rămâne pe acest computer.",
+      "elsewhere": "Ce scrii se trimite prin internet companiei care rulează acest model.",
+      "unknown": "Ce scrii ajunge la serverul configurat de tine. Harmony nu poate ști dacă pleacă mai departe de acolo."
+    },
+    "openRouter": {
+      "title": "Online, cu OpenRouter",
+      "lead": "Conectează-te cu un cont gratuit. Modelele gratuite permit cam 50 de răspunsuri pe zi.",
+      "connect": "Conectează-te la OpenRouter",
+      "waiting": "Finalizează conectarea în browser.",
+      "cancel": "Anulează",
+      "connected": "Conectat, cu cheia care se termină în {{ending}}.",
+      "left": "Răspunsuri gratuite rămase azi: {{remaining}} din {{limit}}.",
+      "notSaved": "Cheia este uitată când se închide Harmony.",
+      "remove": "Deconectează",
+      "rememberWeak": "Salvează cheia oricum. Acest computer nu o poate proteja bine.",
+      "noProtection": "Acest computer nu poate proteja o cheie salvată, așa că data viitoare te vei conecta din nou.",
+      "paste": "Folosește o cheie",
+      "key": "Cheie OpenRouter",
+      "save": "Salvează cheia",
+      "getKey": "Obține o cheie",
+      "privacy": "Setările de confidențialitate OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter nu acceptă această cheie.",
+        "offline": "OpenRouter nu poate fi contactat. Verifică conexiunea la internet.",
+        "service": "OpenRouter are o problemă acum. Încearcă mai târziu.",
+        "denied": "OpenRouter nu a primit permisiunea. Nu s-a schimbat nimic.",
+        "timeout": "Conectarea a durat prea mult. Încearcă din nou.",
+        "cancelled": "Conectarea a fost anulată.",
+        "browser": "Browserul nu a putut fi deschis. Folosește o cheie."
+      }
+    },
+    "local": {
+      "title": "Pe acest computer",
+      "lead": "Privat, fără limită zilnică. Ai nevoie de Ollama sau LM Studio, cu un model descărcat.",
+      "other": "Configurează manual",
+      "found": "{{name}} rulează pe acest computer.",
+      "use": "Folosește {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Alt server"
+      },
+      "address": "Adresă",
+      "key": "Cheie, dacă e nevoie",
+      "keySaved": "Există o cheie salvată. Lasă câmpul gol ca să o păstrezi.",
+      "save": "Conectează",
+      "off": "Nu-l mai folosi",
+      "get": "Obține {{name}}",
+      "state": {
+        "running": "Conectat.",
+        "empty": "Rulează, dar nu are încă niciun model. Descarcă unul acolo, apoi conectează din nou.",
+        "not_running": "Nu răspunde nimic la această adresă. Deschide programul și încearcă din nou.",
+        "needs_key": "Acest server are nevoie de o cheie.",
+        "not_recognized": "Ceva răspunde la această adresă, dar nu este programul ales de tine."
+      },
+      "problem": {
+        "invalid": "Harmony nu poate folosi această adresă.",
+        "needs_https": "Un server de pe internet are nevoie de o adresă care începe cu https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Caută modele",
+      "automatic": "Las-o pe Harmony să aleagă",
+      "shown": "Modele afișate: {{shown}} din {{total}}. Caută ca să vezi altele.",
+      "offline": "Lista OpenRouter nu poate fi încărcată acum.",
+      "free": "Gratuit",
+      "local": "Pe serverul tău, fără costuri",
+      "cost": "Circa {{cost}} pentru 100 de răspunsuri",
+      "problem": {
+        "small_context": "Nu poate cuprinde o conversație întreagă.",
+        "too_big": "Ar putea fi prea mare pentru memoria acestui computer.",
+        "sends_out": "Trimite pe internet ce scrii."
+      }
+    },
+    "settings": "Setări AI"
+  },
+  "languages": {
+    "back": "Înapoi",
+    "speak": "Vorbesc",
+    "learning": "Învăț"
+  },
+  "chat": {
+    "label": "Conversație",
+    "new": "Lecție nouă",
+    "message": "Mesajul tău",
+    "placeholder": "Scrie-i lui Harmony",
+    "send": "Trimite",
+    "stop": "Oprește",
+    "thinking": "Harmony se gândește…",
+    "retry": "Încearcă din nou",
+    "error": "Nu a mers. Încearcă din nou.",
+    "connect": "Harmony are nevoie de un AI ca să-ți răspundă. Conectează unul gratuit sau unul care rulează pe computerul tău.",
+    "noLocal": "Niciun model de pe serverul tău nu este pregătit. Deschide acel program sau alege alt AI.",
+    "problem": {
+      "no_model": "Harmony nu are un AI cu care să răspundă. Mesajul tău este salvat.",
+      "bad_key": "OpenRouter sau serverul tău nu acceptă cheia. Conectează din nou din setările AI.",
+      "no_credits": "Contul tău OpenRouter nu are credite pentru acest model. Alege unul gratuit din setările AI.",
+      "model_missing": "Acest model nu mai este disponibil. Alege altul din setările AI.",
+      "data_policy": "Setările tale de confidențialitate OpenRouter nu permit acest model. Schimbă-le sau alege alt model.",
+      "timeout": "Răspunsul AI-ului a durat prea mult.",
+      "rate_limited": "Prea multe mesaje deodată. Așteaptă un minut, apoi încearcă din nou.",
+      "daily_limit": "Răspunsurile gratuite de azi s-au terminat. Încearcă din nou mâine sau alege un model de pe computerul tău.",
+      "prompt_too_long": "Acest mesaj este prea lung pentru model. Trimite-l în părți mai mici.",
+      "service": "Serviciul AI are o problemă acum. Încearcă mai târziu.",
+      "refused": "AI-ul nu a vrut să răspundă la acest mesaj. Dacă ești în pericol, contactează serviciile de urgență locale.",
+      "offline": "AI-ul nu poate fi contactat. Verifică conexiunea la internet.",
+      "local_offline": "AI-ul de pe serverul tău nu răspunde. Deschide acel program, apoi încearcă din nou.",
+      "bad_answer": "Răspunsul AI-ului nu a putut fi folosit.",
+      "stopped": "Ai oprit-o pe Harmony aici.",
+      "interrupted": "Harmony a fost întreruptă înainte să termine.",
+      "unknown": "Ceva nu a mers bine în timp ce Harmony răspundea."
+    }
+  },
+  "voice": {
+    "settings": "Setări voce",
+    "title": "Vocea lui Harmony",
+    "lead": "Harmony vorbește și ascultă pe computerul tău. Funcționează fără internet, iar sunetul vocii tale nu este niciodată salvat sau trimis undeva.",
+    "talk": "Vorbește",
+    "stopListening": "Oprește ascultarea",
+    "starting": "Se pregătește ascultarea…",
+    "listening": "Harmony ascultă. Spune ceva.",
+    "hearing": {
+      "title": "Ascultare",
+      "lead": "Necesară ca să vorbești cu Harmony. Poate auzi greșit, mai ales când există un accent, așa că vezi mereu ce a auzit."
+    },
+    "heard": "Asta a auzit Harmony. Dă clic ca să modifici sau așteaptă și se trimite.",
+    "level": "Volumul vocii tale",
+    "offer": {
+      "text": "Harmony poate vorbi cu voce tare. Vocea ei este o descărcare gratuită.",
+      "open": "Obține vocea ei",
+      "no": "Doar text"
+    },
+    "speaking": {
+      "title": "Vorbire",
+      "lead": "O singură voce pentru toate cele 31 de limbi.",
+      "on": "Vorbește cu voce tare",
+      "slow": "Vorbește rar",
+      "which": "Ce voce?",
+      "name": "Vocea {{number}}",
+      "listen": "Ascultă",
+      "play": "Ascultă: {{name}}"
+    },
+    "download": {
+      "start": "Descarcă ({{size}})",
+      "continue": "Continuă descărcarea ({{size}})",
+      "stop": "Pauză",
+      "remove": "Elimină de pe acest computer ({{size}})",
+      "progress": "{{received}} din {{size}}",
+      "problem": {
+        "failed": "Descărcarea s-a oprit. Verifică conexiunea la internet, apoi continuă.",
+        "damaged": "Un fișier a ajuns deteriorat și a fost șters. Încearcă din nou.",
+        "no_space": "Nu este destul spațiu liber pe acest computer."
+      }
+    },
+    "problem": {
+      "denied": "Harmony nu are voie să folosească microfonul. Permite accesul pentru SpeakWithHarmony în setările de confidențialitate ale computerului, apoi încearcă din nou.",
+      "no_device": "Nu s-a găsit niciun microfon. Conectează unul, apoi încearcă din nou.",
+      "failed": "Harmony nu poate asculta acum. Încearcă din nou sau scrie."
+    },
+    "hears": "Harmony te aude…",
+    "microphone": {
+      "which": "Microfon",
+      "system": "Cel folosit de computer"
+    }
+  },
+  "teaching": {
+    "change": "Fă altceva",
+    "goal": {
+      "speaking": "Vorbire",
+      "reading": "Citire",
+      "writing": "Scriere",
+      "words_and_grammar": "Cuvinte și gramatică"
+    },
+    "reason": {
+      "start": "ca să te cunoască",
+      "balance": "pentru echilibru între vorbire, citire și scriere",
+      "due": "pentru că e timpul să repeți cuvinte mai vechi",
+      "liked": "pentru că îți place",
+      "works": "pentru că apoi ai ținut minte mai mult",
+      "variety": "ca să încerci ceva diferit",
+      "asked": "pentru că ai vrut altceva"
+    },
+    "method": {
+      "conversation": {
+        "name": "Conversație",
+        "about": "Vorbește despre ceva important pentru tine."
+      },
+      "tasks": {
+        "name": "Situație reală",
+        "about": "Joacă o scenă, de exemplu comandarea cinei."
+      },
+      "shadowing": {
+        "name": "Vorbit împreună",
+        "about": "Spune fraze odată cu Harmony. Ai nevoie de microfon."
+      },
+      "retelling": {
+        "name": "Repovestire",
+        "about": "Spune aceeași poveste de trei ori, tot mai repede. Ai nevoie de microfon."
+      },
+      "stories": {
+        "name": "Poveste ușoară",
+        "about": "Citește și ascultă o poveste scurtă, apoi răspunde la întrebări despre ea."
+      },
+      "writing": {
+        "name": "Scriere",
+        "about": "Scrie ceva scurt, apoi îmbunătățește textul."
+      },
+      "recall": {
+        "name": "Reamintire",
+        "about": "Repetă cuvinte chiar înainte să le uiți."
+      },
+      "explanation": {
+        "name": "Puțină gramatică",
+        "about": "O regulă, două exemple, apoi o folosești tu."
+      }
+    }
+  },
+  "progress": {
+    "open": "Progres",
+    "title": "Progresul tău: {{language}}",
+    "lead": "Harmony păstrează aceste date pe computerul tău și le folosește ca să-ți planifice lecțiile. AI-ul tău vede nivelul tău și cuvintele pe care le exersezi.",
+    "levels": "Niveluri",
+    "skill": {
+      "speaking": "Vorbire",
+      "listening": "Ascultare",
+      "reading": "Citire",
+      "writing": "Scriere"
+    },
+    "unknown": "Încă nu",
+    "estimate": "Acestea sunt estimările lui Harmony, de la A1 (începător) la C2 (stăpânire deplină). Poate greși. Doar un examen oficial poate certifica un nivel.",
+    "time": "Timp petrecut în lecții: circa {{hours}} h.",
+    "path": "La cursuri cu normă întreagă, vorbitorii de engleză au nevoie de circa {{hours}} h ca să lucreze în {{language}}.",
+    "pathAny": "Ca să vorbești fluent, ai nevoie de sute de ore.",
+    "words": "Cuvinte și expresii",
+    "noWords": "Încă nimic. După o lecție, Harmony notează ce ai învățat și revine la asta a doua zi.",
+    "counts": "Învățate: {{total}}. De exersat acum: {{due}}. Rămân probabil săptămâni întregi: {{lasting}}.",
+    "due": "De exersat acum",
+    "forget": "Elimină",
+    "forgetWord": "Elimină {{word}}",
+    "methods": "Activități",
+    "methodsLead": "Alege ce vrei mai mult sau mai puțin. Rămâne câte puțin din toate, pentru că vorbirea, citirea și scrierea au nevoie de exercițiu.",
+    "prefer": {
+      "more": "Mai mult",
+      "usual": "Normal",
+      "less": "Mai puțin"
+    },
+    "forgetAll": "Uită progresul meu",
+    "sure": "Se șterg cuvintele și nivelurile tale pentru limba aleasă: {{language}}. Nu se poate anula. Lecțiile rămân.",
+    "yes": "Șterge",
+    "no": "Păstrează"
+  },
+  "setup": {
+    "step": "Pasul {{step}} din {{total}}",
+    "back": "Înapoi",
+    "next": "Înainte",
+    "later": "Mai târziu",
+    "skip": "Sari peste configurare",
+    "finish": "Începe prima mea lecție",
+    "ai": {
+      "title": "Conectează un AI",
+      "lead": "Harmony are nevoie de un AI ca să gândească. OpenRouter este cea mai simplă cale: te conectezi, iar modelele gratuite îți răspund în fiecare zi. Sau folosește un AI care rulează pe acest computer.",
+      "ready": "Gata. Harmony va folosi {{model}}."
+    },
+    "voice": {
+      "title": "Dă-i lui Harmony vocea ei",
+      "lead": "Cu aceste descărcări poți vorbi cu ea. Poți continua în timp ce se descarcă sau poți scrie."
+    },
+    "microphone": {
+      "title": "Testează microfonul",
+      "lead": "Spune câteva cuvinte în oricare dintre cele două limbi și vezi ce aude Harmony. Vocea ta nu este salvată niciodată.",
+      "start": "Testează microfonul meu",
+      "heard": "Harmony a auzit: „{{text}}”",
+      "unclear": "Harmony nu a putut distinge niciun cuvânt. Încearcă din nou, puțin mai aproape de microfon.",
+      "downloading": "Auzul lui Harmony încă se descarcă. Poți începe acum și poți vorbi cu ea când este gata.",
+      "missing": "Ca să vorbești cu Harmony, descarcă auzul ei. Poți oricând să scrii."
+    }
+  },
+  "legal": {
+    "gateTitle": "Înainte să începi",
+    "gateLead": "Harmony este gratuită, iar lecțiile tale rămân pe computerul tău. Citește cum funcționează și cu ce ești de acord.",
+    "changedTitle": "Ceva s-a schimbat",
+    "changedLead": "Există o versiune nouă a acestor texte. Ce s-a schimbat:",
+    "terms": "Acordul de utilizare",
+    "privacy": "Politica de confidențialitate",
+    "read": "Citește: {{name}}",
+    "back": "Înapoi",
+    "accept": "Am cel puțin 16 ani și accept Acordul de utilizare și Politica de confidențialitate.",
+    "continue": "Continuă",
+    "binding": "Textul în engleză este cel valabil.",
+    "version": "Versiunea din {{date}}",
+    "draft": "Ciornă: un avocat nu a verificat încă acest text."
+  },
+  "about": {
+    "open": "Despre",
+    "title": "Despre Harmony",
+    "version": "Versiunea {{version}}",
+    "lead": "Harmony este o profesoară AI creată de Quanhex LLC. Este gratuită și open source.",
+    "source": "Cod sursă",
+    "licenses": "Licențe open source",
+    "licensesLead": "Tot ce intră în alcătuirea lui Harmony, cu licențele respective.",
+    "licensesFailed": "Lista nu poate fi afișată. Există doar în aplicația instalată.",
+    "delete": "Șterge tot",
+    "deleteLead": "Șterge de pe acest computer lecțiile, cuvintele, setările, cheile și modelele vocale descărcate. Apoi Harmony se închide și o ia de la capăt.",
+    "deleteSure": "Ștergi tot? Nu se poate anula.",
+    "deleteYes": "Șterge tot acum",
+    "deleteNo": "Păstrează"
+  },
+  "updates": {
+    "title": "Actualizări",
+    "automatic": "Caută versiuni noi o dată pe zi",
+    "check": "Caută acum",
+    "restart": "Repornește acum",
+    "page": "Deschide pagina de descărcare",
+    "later": "Mai târziu",
+    "state": {
+      "not_installed": "Această copie rulează din codul sursă, așa că nu caută actualizări.",
+      "idle": "",
+      "checking": "Se caută o versiune nouă…",
+      "latest": "Ai cea mai nouă versiune.",
+      "available": "A apărut versiunea {{version}}.",
+      "downloading": "Se descarcă versiunea {{version}}…",
+      "ready": "Versiunea {{version}} este gata. Pornește când deschizi din nou Harmony.",
+      "failed": "Nu a mers. Verifică conexiunea la internet și încearcă din nou."
+    }
+  },
+  "system": {
+    "microphone": "Harmony ascultă cât timp vorbești cu ea. Sunetul rămâne pe acest computer și nu este salvat niciodată.",
+    "couldNotOpen": "Harmony nu a putut fi deschisă. Instaleaz-o din nou.",
+    "notDeleted": "Unele fișiere nu au putut fi șterse. Șterge-le tu:"
+  },
+  "email": {
+    "title": "Adresa ta de e-mail",
+    "lead": "Ne poți da adresa ta de e-mail, ca să știm cine folosește Harmony. Nu este obligatoriu.",
+    "label": "Adresa ta de e-mail",
+    "consent": "Trimite adresa mea de e-mail către Quanhex LLC, ca să știe cine folosește Harmony. Îmi pot scrie ocazional despre actualizări importante. Mă pot dezabona oricând.",
+    "share": "Trimite adresa de e-mail",
+    "shared": "Ai trimis adresa ta de e-mail de pe acest computer.",
+    "remove": "Retrage adresa de e-mail",
+    "removed": "Adresa ta de e-mail a fost ștearsă din lista noastră.",
+    "problem": {
+      "invalid": "Verifică adresa de e-mail.",
+      "consent": "Bifează mai întâi caseta, ca să știm că ești de acord.",
+      "offline": "Serviciul de e-mail nu poate fi contactat. Verifică conexiunea la internet.",
+      "rate_limited": "Prea multe încercări. Așteaptă un minut, apoi încearcă din nou.",
+      "failed": "Nu a mers. Încearcă mai târziu.",
+      "no_token": "Acest computer nu o mai poate șterge. Scrie la carlos@quanhex.com și o ștergem noi."
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony, namalowana kobieta o brązowych włosach, w wianku z róż i śliwkowym welonie, ze złotą aureolą",
+    "failed": "Na tym komputerze nie można wyświetlić twarzy Harmony."
+  },
+  "storage": {
+    "locked": "Harmony nie może teraz odblokować zapisanych lekcji. Nic nie zostało usunięte, ale ta rozmowa się nie zapisze. Odblokuj systemowy pęk kluczy i otwórz Harmony ponownie.",
+    "error": "Harmony nie może otworzyć zapisanych lekcji. Nic nie zostało usunięte, ale ta rozmowa się nie zapisze."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Coś poszło nie tak. Zamknij Harmony i otwórz ją ponownie."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony jest połączona",
+      "message": "Możesz zamknąć tę stronę i wrócić do Harmony."
+    },
+    "denied": {
+      "title": "Harmony nie została połączona",
+      "message": "Nic się nie zmieniło. Możesz zamknąć tę stronę i wrócić do Harmony."
+    }
+  },
+  "ai": {
+    "open": "Połącz z AI",
+    "title": "AI Harmony",
+    "close": "Zamknij",
+    "lead": "Harmony myśli dzięki AI, którą wybierzesz. Użyj darmowej AI online albo takiej, która działa na twoim komputerze.",
+    "loadError": "Coś poszło nie tak. Zamknij to okno i spróbuj ponownie.",
+    "using": "Używany model: {{model}}",
+    "none": "Nie połączono jeszcze żadnej AI.",
+    "localOnly": "Żaden model na twoim serwerze nie jest gotowy. Harmony nie połączy się z internetem, dopóki nie wybierzesz modelu online.",
+    "runs": {
+      "this_computer": "To, co piszesz, zostaje na tym komputerze.",
+      "elsewhere": "To, co piszesz, trafia przez internet do firmy, która udostępnia ten model.",
+      "unknown": "To, co piszesz, trafia na skonfigurowany przez ciebie serwer. Harmony nie wie, czy jest wysyłane dalej."
+    },
+    "openRouter": {
+      "title": "Online, przez OpenRouter",
+      "lead": "Zaloguj się na darmowe konto. Darmowe modele pozwalają na około 50 odpowiedzi dziennie.",
+      "connect": "Zaloguj się do OpenRouter",
+      "waiting": "Dokończ logowanie w przeglądarce.",
+      "cancel": "Anuluj",
+      "connected": "Połączono. Końcówka klucza: {{ending}}.",
+      "left": "Darmowe odpowiedzi na dziś: zostało {{remaining}} z {{limit}}.",
+      "notSaved": "Klucz zostanie zapomniany po zamknięciu Harmony.",
+      "remove": "Rozłącz",
+      "rememberWeak": "Zapisz klucz mimo to. Ten komputer nie może go dobrze chronić.",
+      "noProtection": "Ten komputer nie może chronić zapisanego klucza, więc następnym razem trzeba będzie zalogować się ponownie.",
+      "paste": "Użyj klucza",
+      "key": "Klucz OpenRouter",
+      "save": "Zapisz klucz",
+      "getKey": "Zdobądź klucz",
+      "privacy": "Ustawienia prywatności OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter nie przyjmuje tego klucza.",
+        "offline": "Nie można połączyć się z OpenRouter. Sprawdź połączenie z internetem.",
+        "service": "OpenRouter ma teraz problem. Spróbuj ponownie później.",
+        "denied": "OpenRouter nie otrzymał zgody. Nic się nie zmieniło.",
+        "timeout": "Logowanie trwało zbyt długo. Spróbuj ponownie.",
+        "cancelled": "Logowanie zostało anulowane.",
+        "browser": "Nie udało się otworzyć przeglądarki. Użyj klucza."
+      }
+    },
+    "local": {
+      "title": "Na tym komputerze",
+      "lead": "Prywatnie i bez dziennego limitu. Potrzebujesz programu Ollama lub LM Studio z pobranym modelem.",
+      "other": "Skonfiguruj samodzielnie",
+      "found": "Program {{name}} działa na tym komputerze.",
+      "use": "Użyj programu {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Inny serwer"
+      },
+      "address": "Adres",
+      "key": "Klucz, jeśli jest potrzebny",
+      "keySaved": "Klucz jest zapisany. Zostaw to pole puste, aby go zachować.",
+      "save": "Połącz",
+      "off": "Przestań używać",
+      "get": "Pobierz {{name}}",
+      "state": {
+        "running": "Połączono.",
+        "empty": "Program działa, ale nie ma jeszcze modelu. Pobierz w nim model i połącz ponownie.",
+        "not_running": "Pod tym adresem nic nie odpowiada. Otwórz program i spróbuj ponownie.",
+        "needs_key": "Ten serwer wymaga klucza.",
+        "not_recognized": "Pod tym adresem coś odpowiada, ale nie jest to wybrany program."
+      },
+      "problem": {
+        "invalid": "Harmony nie może użyć tego adresu.",
+        "needs_https": "Adres serwera w internecie musi zaczynać się od https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Szukaj modeli",
+      "automatic": "Niech Harmony wybierze",
+      "shown": "Widoczne modele: {{shown}} z {{total}}. Wyszukaj, aby zobaczyć inne.",
+      "offline": "Nie można teraz wczytać listy OpenRouter.",
+      "free": "Za darmo",
+      "local": "Na twoim serwerze, bez opłat",
+      "cost": "Około {{cost}} za 100 odpowiedzi",
+      "problem": {
+        "small_context": "Nie pomieści całej rozmowy.",
+        "too_big": "Może być za duży na pamięć tego komputera.",
+        "sends_out": "Wysyła to, co piszesz, do internetu."
+      }
+    },
+    "settings": "Ustawienia AI"
+  },
+  "languages": {
+    "back": "Wstecz",
+    "speak": "Mój język",
+    "learning": "Uczę się języka"
+  },
+  "chat": {
+    "label": "Rozmowa",
+    "new": "Nowa lekcja",
+    "message": "Twoja wiadomość",
+    "placeholder": "Napisz do Harmony",
+    "send": "Wyślij",
+    "stop": "Zatrzymaj",
+    "thinking": "Harmony myśli…",
+    "retry": "Spróbuj ponownie",
+    "error": "Nie udało się. Spróbuj ponownie.",
+    "connect": "Harmony potrzebuje AI, aby ci odpowiadać. Połącz darmową albo taką, która działa na twoim komputerze.",
+    "noLocal": "Żaden model na twoim serwerze nie jest gotowy. Otwórz ten program albo wybierz inną AI.",
+    "problem": {
+      "no_model": "Harmony nie ma AI, aby odpowiedzieć. Twoja wiadomość jest zapisana.",
+      "bad_key": "OpenRouter lub twój serwer nie przyjmuje klucza. Połącz ponownie w ustawieniach AI.",
+      "no_credits": "Na twoim koncie OpenRouter brakuje środków na ten model. Wybierz darmowy w ustawieniach AI.",
+      "model_missing": "Ten model nie jest już dostępny. Wybierz inny w ustawieniach AI.",
+      "data_policy": "Twoje ustawienia prywatności OpenRouter nie pozwalają na ten model. Zmień je albo wybierz inny model.",
+      "timeout": "AI zbyt długo nie odpowiadała.",
+      "rate_limited": "Za dużo wiadomości naraz. Odczekaj minutę i spróbuj ponownie.",
+      "daily_limit": "Dzisiejsze darmowe odpowiedzi się skończyły. Spróbuj jutro albo wybierz model na swoim komputerze.",
+      "prompt_too_long": "Ta wiadomość jest za długa dla modelu. Wyślij ją w mniejszych częściach.",
+      "service": "Usługa AI ma teraz problem. Spróbuj ponownie później.",
+      "refused": "AI nie chciała odpowiedzieć na tę wiadomość. Jeśli grozi ci niebezpieczeństwo, skontaktuj się z miejscowymi służbami ratunkowymi.",
+      "offline": "Nie można połączyć się z AI. Sprawdź połączenie z internetem.",
+      "local_offline": "AI na twoim serwerze nie odpowiada. Otwórz ten program i spróbuj ponownie.",
+      "bad_answer": "Nie udało się użyć odpowiedzi AI.",
+      "stopped": "Tu odpowiedź została przez ciebie zatrzymana.",
+      "interrupted": "Harmony przerwano, zanim skończyła.",
+      "unknown": "Coś poszło nie tak, gdy Harmony odpowiadała."
+    }
+  },
+  "voice": {
+    "settings": "Ustawienia głosu",
+    "title": "Głos Harmony",
+    "lead": "Harmony mówi i słucha na twoim komputerze. Działa to bez internetu, a dźwięk twojego głosu nigdy nie jest zapisywany ani nigdzie wysyłany.",
+    "talk": "Mów",
+    "stopListening": "Przestań słuchać",
+    "starting": "Przygotowuję się do słuchania…",
+    "listening": "Harmony słucha. Powiedz coś.",
+    "hearing": {
+      "title": "Słuchanie",
+      "lead": "Potrzebne, by rozmawiać z Harmony. Może się przesłyszeć, zwłaszcza przy obcym akcencie, dlatego zawsze widzisz, co usłyszała."
+    },
+    "heard": "To usłyszała Harmony. Kliknij, aby poprawić, albo zaczekaj, a tekst zostanie wysłany.",
+    "level": "Głośność twojego głosu",
+    "offer": {
+      "text": "Harmony może mówić na głos. Jej głos pobierzesz za darmo.",
+      "open": "Pobierz jej głos",
+      "no": "Tylko tekst"
+    },
+    "speaking": {
+      "title": "Mówienie",
+      "lead": "Jeden głos dla wszystkich 31 języków.",
+      "on": "Mów na głos",
+      "slow": "Mów powoli",
+      "which": "Który głos?",
+      "name": "Głos {{number}}",
+      "listen": "Odtwórz",
+      "play": "Odtwórz: {{name}}"
+    },
+    "download": {
+      "start": "Pobierz ({{size}})",
+      "continue": "Wznów pobieranie ({{size}})",
+      "stop": "Wstrzymaj",
+      "remove": "Usuń z tego komputera ({{size}})",
+      "progress": "{{received}} z {{size}}",
+      "problem": {
+        "failed": "Pobieranie zostało przerwane. Sprawdź połączenie z internetem i wznów je.",
+        "damaged": "Pobrany plik był uszkodzony i został usunięty. Spróbuj ponownie.",
+        "no_space": "Na tym komputerze brakuje wolnego miejsca."
+      }
+    },
+    "problem": {
+      "denied": "Harmony nie ma dostępu do mikrofonu. Zezwól na niego aplikacji SpeakWithHarmony w ustawieniach prywatności komputera i spróbuj ponownie.",
+      "no_device": "Nie znaleziono mikrofonu. Podłącz go i spróbuj ponownie.",
+      "failed": "Harmony nie może teraz słuchać. Spróbuj ponownie albo pisz."
+    },
+    "hears": "Harmony cię słyszy…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "Ten, którego używa komputer"
+    }
+  },
+  "teaching": {
+    "change": "Zróbmy coś innego",
+    "goal": {
+      "speaking": "Mówienie",
+      "reading": "Czytanie",
+      "writing": "Pisanie",
+      "words_and_grammar": "Słowa i gramatyka"
+    },
+    "reason": {
+      "start": "aby cię poznać",
+      "balance": "aby zachować równowagę między mówieniem, czytaniem i pisaniem",
+      "due": "bo czas powtórzyć wcześniejsze słowa",
+      "liked": "bo to lubisz",
+      "works": "bo po tym więcej pamiętasz",
+      "variety": "aby spróbować czegoś innego",
+      "asked": "bo chcesz czegoś innego"
+    },
+    "method": {
+      "conversation": {
+        "name": "Rozmowa",
+        "about": "Porozmawiaj o czymś, co jest dla ciebie ważne."
+      },
+      "tasks": {
+        "name": "Sytuacja z życia",
+        "about": "Odegraj scenkę, na przykład zamawianie kolacji."
+      },
+      "shadowing": {
+        "name": "Mówienie razem",
+        "about": "Wypowiadaj zdania razem z Harmony. Potrzebny jest mikrofon."
+      },
+      "retelling": {
+        "name": "Opowiadanie",
+        "about": "Opowiedz tę samą historię trzy razy, za każdym razem szybciej. Potrzebny jest mikrofon."
+      },
+      "stories": {
+        "name": "Łatwa historia",
+        "about": "Przeczytaj krótką historię, posłuchaj jej i odpowiedz na pytania."
+      },
+      "writing": {
+        "name": "Pisanie",
+        "about": "Napisz coś krótkiego, a potem to popraw."
+      },
+      "recall": {
+        "name": "Przypominanie",
+        "about": "Przypomnij sobie słowa, zanim je zapomnisz."
+      },
+      "explanation": {
+        "name": "Trochę gramatyki",
+        "about": "Jedna reguła, dwa przykłady, a potem twoja kolej."
+      }
+    }
+  },
+  "progress": {
+    "open": "Postępy",
+    "title": "Twoje postępy: {{language}}",
+    "lead": "Harmony przechowuje to na twoim komputerze i na tej podstawie planuje lekcje. Twoja AI widzi twój poziom i słowa, które ćwiczysz.",
+    "levels": "Poziomy",
+    "skill": {
+      "speaking": "Mówienie",
+      "listening": "Słuchanie",
+      "reading": "Czytanie",
+      "writing": "Pisanie"
+    },
+    "unknown": "Jeszcze nieznany",
+    "estimate": "To szacunki Harmony, od A1 (początkujący) do C2 (biegłość). Harmony może się mylić. Poziom może potwierdzić tylko oficjalny egzamin.",
+    "time": "Czas spędzony na lekcjach: około {{hours}} godz.",
+    "path": "Język: {{language}}. Osoby anglojęzyczne na intensywnym kursie potrzebują około {{hours}} godz., by móc w nim pracować.",
+    "pathAny": "Płynność wymaga setek godzin nauki.",
+    "words": "Słowa i zwroty",
+    "noWords": "Jeszcze nic tu nie ma. Po lekcji Harmony zapisuje, co było nowe, i wraca do tego następnego dnia.",
+    "counts": "Poznane: {{total}}. Do powtórki teraz: {{due}}. Raczej zapamiętane na tygodnie: {{lasting}}.",
+    "due": "Do powtórki teraz",
+    "forget": "Usuń",
+    "forgetWord": "Usuń: {{word}}",
+    "methods": "Ćwiczenia",
+    "methodsLead": "Wybierz, czego chcesz więcej, a czego mniej. Zawsze zostanie wszystkiego po trochu, bo mówienie, czytanie i pisanie wymagają praktyki.",
+    "prefer": {
+      "more": "Więcej",
+      "usual": "Normalnie",
+      "less": "Mniej"
+    },
+    "forgetAll": "Usuń moje postępy",
+    "sure": "Twoje słowa i poziomy zostaną usunięte ({{language}}). Nie można tego cofnąć. Lekcje zostaną.",
+    "yes": "Usuń",
+    "no": "Zachowaj"
+  },
+  "setup": {
+    "step": "Krok {{step}} z {{total}}",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "later": "Zrobię to później",
+    "skip": "Pomiń konfigurację",
+    "finish": "Zacznij pierwszą lekcję",
+    "ai": {
+      "title": "Połącz z AI",
+      "lead": "Harmony potrzebuje AI, aby myśleć. Najłatwiej przez OpenRouter: zaloguj się, a darmowe modele będą ci codziennie odpowiadać. Możesz też użyć AI, która działa na tym komputerze.",
+      "ready": "Gotowe. Harmony użyje modelu {{model}}."
+    },
+    "voice": {
+      "title": "Daj Harmony głos",
+      "lead": "Gdy to pobierzesz, możesz z nią rozmawiać na głos. W trakcie pobierania możesz przejść dalej albo po prostu pisać."
+    },
+    "microphone": {
+      "title": "Sprawdź mikrofon",
+      "lead": "Powiedz kilka słów w dowolnym z dwóch języków i zobacz, co słyszy Harmony. Twój głos nigdy nie jest zapisywany.",
+      "start": "Sprawdź mój mikrofon",
+      "heard": "Harmony usłyszała: „{{text}}”",
+      "unclear": "Harmony nie rozpoznała żadnych słów. Spróbuj ponownie, trochę bliżej mikrofonu.",
+      "downloading": "Słuchanie jeszcze się pobiera. Możesz już zacząć, a porozmawiać z Harmony, gdy będzie gotowe.",
+      "missing": "Aby rozmawiać z Harmony na głos, pobierz słuchanie. Zawsze możesz też pisać."
+    }
+  },
+  "legal": {
+    "gateTitle": "Zanim zaczniesz",
+    "gateLead": "Harmony jest darmowa, a twoje lekcje zostają na twoim komputerze. Przeczytaj, jak działa i na co się zgadzasz.",
+    "changedTitle": "Coś się zmieniło",
+    "changedLead": "Jest nowa wersja tych tekstów. Co się zmieniło:",
+    "terms": "Umowa użytkownika",
+    "privacy": "Polityka prywatności",
+    "read": "Przeczytaj: {{name}}",
+    "back": "Wstecz",
+    "accept": "Mam co najmniej 16 lat i akceptuję Umowę użytkownika oraz Politykę prywatności.",
+    "continue": "Kontynuuj",
+    "binding": "Wiążący jest tekst angielski.",
+    "version": "Wersja z dnia {{date}}",
+    "draft": "Wersja robocza: tego tekstu nie sprawdził jeszcze prawnik."
+  },
+  "about": {
+    "open": "O aplikacji",
+    "title": "O Harmony",
+    "version": "Wersja {{version}}",
+    "lead": "Harmony to nauczycielka AI stworzona przez Quanhex LLC. Jest darmowa i ma otwarty kod źródłowy.",
+    "source": "Kod źródłowy",
+    "licenses": "Licencje open source",
+    "licensesLead": "Wszystko, z czego powstała Harmony, wraz z licencjami.",
+    "licensesFailed": "Nie można pokazać listy. Jest tylko w zainstalowanej aplikacji.",
+    "delete": "Usuń wszystko",
+    "deleteLead": "Usuwa z tego komputera twoje lekcje, słowa, ustawienia, klucze i pobrane modele mowy. Potem Harmony zamknie się i uruchomi ponownie.",
+    "deleteSure": "Usunąć wszystko? Nie można tego cofnąć.",
+    "deleteYes": "Usuń wszystko teraz",
+    "deleteNo": "Zachowaj"
+  },
+  "updates": {
+    "title": "Aktualizacje",
+    "automatic": "Szukaj nowych wersji raz dziennie",
+    "check": "Sprawdź teraz",
+    "restart": "Uruchom ponownie",
+    "page": "Otwórz stronę pobierania",
+    "later": "Później",
+    "state": {
+      "not_installed": "Ta kopia działa z kodu źródłowego, więc nie szuka aktualizacji.",
+      "idle": "",
+      "checking": "Szukam nowej wersji…",
+      "latest": "Masz najnowszą wersję.",
+      "available": "Jest nowa wersja: {{version}}.",
+      "downloading": "Pobieranie wersji {{version}}…",
+      "ready": "Wersja {{version}} jest gotowa. Uruchomi się, gdy ponownie otworzysz Harmony.",
+      "failed": "Nie udało się. Sprawdź połączenie z internetem i spróbuj ponownie."
+    }
+  },
+  "system": {
+    "microphone": "Harmony słucha, gdy do niej mówisz. Dźwięk zostaje na tym komputerze i nigdy nie jest zapisywany.",
+    "couldNotOpen": "Nie udało się otworzyć Harmony. Zainstaluj ją ponownie.",
+    "notDeleted": "Niektórych plików nie udało się usunąć. Usuń je samodzielnie:"
+  },
+  "email": {
+    "title": "Twój e-mail",
+    "lead": "Możesz udostępnić nam swój e-mail, abyśmy wiedzieli, kto używa Harmony. Nie musisz tego robić.",
+    "label": "Twój e-mail",
+    "consent": "Udostępnij mój e-mail firmie Quanhex LLC, aby wiedziała, kto używa Harmony. Firma może czasem wysyłać mi e-maile o ważnych aktualizacjach. Mogę zrezygnować w każdej chwili.",
+    "share": "Udostępnij mój e-mail",
+    "shared": "Twój e-mail został udostępniony z tego komputera.",
+    "remove": "Wycofaj mój e-mail",
+    "removed": "Twój e-mail został usunięty z naszej listy.",
+    "problem": {
+      "invalid": "Sprawdź adres e-mail.",
+      "consent": "Najpierw zaznacz pole, abyśmy wiedzieli, że się zgadzasz.",
+      "offline": "Nie można połączyć się z usługą e-mail. Sprawdź połączenie z internetem.",
+      "rate_limited": "Za dużo prób. Odczekaj minutę i spróbuj ponownie.",
+      "failed": "Nie udało się. Spróbuj ponownie później.",
+      "no_token": "Ten komputer nie może już go usunąć. Napisz na adres carlos@quanhex.com, a my to zrobimy."
+    }
+  }
+}

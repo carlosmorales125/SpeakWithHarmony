@@ -357,5 +357,28 @@
       "ready": "Version {{version}} is ready. It starts when you open Harmony again.",
       "failed": "That didn’t work. Check your internet connection and try again."
     }
+  },
+  "system": {
+    "microphone": "Harmony listens while you talk to her. The sound stays on this computer and is never saved.",
+    "couldNotOpen": "Harmony could not open. Please install her again.",
+    "notDeleted": "Some files could not be deleted. Delete them yourself:"
+  },
+  "email": {
+    "title": "Your email",
+    "lead": "You can share your email so we know who uses Harmony. You don’t need to.",
+    "label": "Your email",
+    "consent": "Share my email with Quanhex LLC, so they know who’s using Harmony. They may occasionally email me about important updates. I can opt out anytime.",
+    "share": "Share my email",
+    "shared": "You shared your email from this computer.",
+    "remove": "Take my email back",
+    "removed": "Your email was deleted from our list.",
+    "problem": {
+      "invalid": "Check the email address.",
+      "consent": "Tick the box first, so we know you agree.",
+      "offline": "The email service can’t be reached. Check your internet connection.",
+      "rate_limited": "Too many tries. Wait a minute, then try again.",
+      "failed": "That didn’t work. Try again later.",
+      "no_token": "This computer can’t delete it any more. Write to carlos@quanhex.com and we will."
+    }
   }
 }

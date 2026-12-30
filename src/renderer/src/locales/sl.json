@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony, naslikana ženska z rjavimi lasmi, vencem iz vrtnic, slivovo tančico in zlatim sijem",
+    "failed": "Na tem računalniku ni mogoče prikazati obraza Harmony."
+  },
+  "storage": {
+    "locked": "Harmony trenutno ne more odkleniti tvojih shranjenih lekcij. Nič ni izbrisano, vendar ta pogovor ne bo shranjen. Odkleni sistemsko shrambo ključev in znova odpri Harmony.",
+    "error": "Harmony ne more odpreti tvojih shranjenih lekcij. Nič ni izbrisano, vendar ta pogovor ne bo shranjen."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Nekaj je šlo narobe. Zapri Harmony in jo znova odpri."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony je povezana",
+      "message": "To stran lahko zapreš in se vrneš k Harmony."
+    },
+    "denied": {
+      "title": "Harmony ni bila povezana",
+      "message": "Nič se ni spremenilo. To stran lahko zapreš in se vrneš k Harmony."
+    }
+  },
+  "ai": {
+    "open": "Poveži UI",
+    "title": "UI za Harmony",
+    "close": "Zapri",
+    "lead": "Harmony razmišlja z umetno inteligenco (UI), ki jo izbereš. Uporabi brezplačno spletno ali tako, ki deluje na tvojem računalniku.",
+    "loadError": "Nekaj je šlo narobe. Zapri to okno in poskusi znova.",
+    "using": "Model v uporabi: {{model}}",
+    "none": "Nobena UI še ni povezana.",
+    "localOnly": "Na tvojem strežniku ni pripravljenega modela. Harmony se ne bo povezala s spletom, dokler ne izbereš spletnega modela.",
+    "runs": {
+      "this_computer": "Kar napišeš, ostane na tem računalniku.",
+      "elsewhere": "Kar napišeš, se prek interneta pošlje podjetju, ki upravlja ta model.",
+      "unknown": "Kar napišeš, gre na strežnik, ki je nastavljen. Harmony ne ve, ali ga strežnik pošilja naprej."
+    },
+    "openRouter": {
+      "title": "Prek spleta, z OpenRouter",
+      "lead": "Prijavi se z brezplačnim računom. Brezplačni modeli omogočajo približno 50 odgovorov na dan.",
+      "connect": "Prijavi se v OpenRouter",
+      "waiting": "Dokončaj prijavo v brskalniku.",
+      "cancel": "Prekliči",
+      "connected": "Povezano. Konec ključa: {{ending}}.",
+      "left": "Brezplačni odgovori za danes: na voljo še {{remaining}} od {{limit}}.",
+      "notSaved": "Ko se Harmony zapre, se ključ pozabi.",
+      "remove": "Prekini povezavo",
+      "rememberWeak": "Vseeno shrani ključ. Ta računalnik ga ne more dobro zaščititi.",
+      "noProtection": "Ta računalnik ne more zaščititi shranjenega ključa, zato se bo naslednjič treba znova prijaviti.",
+      "paste": "Uporabi ključ",
+      "key": "Ključ OpenRouter",
+      "save": "Shrani ključ",
+      "getKey": "Pridobi ključ",
+      "privacy": "Nastavitve zasebnosti OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter ne sprejme tega ključa.",
+        "offline": "OpenRouter ni dosegljiv. Preveri internetno povezavo.",
+        "service": "OpenRouter ima trenutno težave. Poskusi znova pozneje.",
+        "denied": "OpenRouter ni dobil dovoljenja. Nič se ni spremenilo.",
+        "timeout": "Prijava je trajala predolgo. Poskusi znova.",
+        "cancelled": "Prijava je bila preklicana.",
+        "browser": "Brskalnika ni bilo mogoče odpreti. Uporabi ključ."
+      }
+    },
+    "local": {
+      "title": "Na tem računalniku",
+      "lead": "Zasebno in brez dnevne omejitve. Potrebuješ program Ollama ali LM Studio s prenesenim modelom.",
+      "other": "Nastavi ročno",
+      "found": "Program {{name}} deluje na tem računalniku.",
+      "use": "Uporabi program {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Drug strežnik"
+      },
+      "address": "Naslov",
+      "key": "Ključ, če je potreben",
+      "keySaved": "Ključ je shranjen. Če ga želiš obdržati, pusti polje prazno.",
+      "save": "Poveži",
+      "off": "Prenehaj uporabljati",
+      "get": "Prenesi {{name}}",
+      "state": {
+        "running": "Povezano.",
+        "empty": "Program deluje, vendar še nima modela. V njem prenesi model in se znova poveži.",
+        "not_running": "Na tem naslovu se nič ne odziva. Odpri program in poskusi znova.",
+        "needs_key": "Ta strežnik potrebuje ključ.",
+        "not_recognized": "Na tem naslovu se nekaj odziva, vendar to ni izbrani program."
+      },
+      "problem": {
+        "invalid": "Harmony ne more uporabiti tega naslova.",
+        "needs_https": "Naslov strežnika na internetu se mora začeti s https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Išči modele",
+      "automatic": "Naj izbere Harmony",
+      "shown": "Prikazani modeli: {{shown}} od {{total}}. Druge najdeš z iskanjem.",
+      "offline": "Seznama OpenRouter trenutno ni mogoče naložiti.",
+      "free": "Brezplačno",
+      "local": "Na tvojem strežniku, brez stroškov",
+      "cost": "Približno {{cost}} za 100 odgovorov",
+      "problem": {
+        "small_context": "Vanj ne gre celoten pogovor.",
+        "too_big": "Morda je prevelik za pomnilnik tega računalnika.",
+        "sends_out": "Kar napišeš, pošilja v internet."
+      }
+    },
+    "settings": "Nastavitve UI"
+  },
+  "languages": {
+    "back": "Nazaj",
+    "speak": "Moj jezik",
+    "learning": "Učim se jezika"
+  },
+  "chat": {
+    "label": "Pogovor",
+    "new": "Nova lekcija",
+    "message": "Tvoje sporočilo",
+    "placeholder": "Piši Harmony",
+    "send": "Pošlji",
+    "stop": "Ustavi",
+    "thinking": "Harmony razmišlja…",
+    "retry": "Poskusi znova",
+    "error": "Ni uspelo. Poskusi znova.",
+    "connect": "Harmony za odgovarjanje potrebuje UI. Poveži brezplačno ali tako, ki deluje na tvojem računalniku.",
+    "noLocal": "Na tvojem strežniku ni pripravljenega modela. Odpri ta program ali izberi drugo UI.",
+    "problem": {
+      "no_model": "Harmony nima UI, s katero bi odgovorila. Tvoje sporočilo je shranjeno.",
+      "bad_key": "OpenRouter ali tvoj strežnik ne sprejme ključa. Znova se poveži v nastavitvah UI.",
+      "no_credits": "Na tvojem računu OpenRouter ni dobroimetja za ta model. V nastavitvah UI izberi brezplačnega.",
+      "model_missing": "Ta model ni več na voljo. Izberi drugega v nastavitvah UI.",
+      "data_policy": "Tvoje nastavitve zasebnosti OpenRouter ne dovoljujejo tega modela. Spremeni jih ali izberi drug model.",
+      "timeout": "UI predolgo ni odgovorila.",
+      "rate_limited": "Preveč sporočil naenkrat. Počakaj minuto in poskusi znova.",
+      "daily_limit": "Današnji brezplačni odgovori so porabljeni. Poskusi znova jutri ali izberi model na svojem računalniku.",
+      "prompt_too_long": "To sporočilo je za model predolgo. Pošlji ga po manjših delih.",
+      "service": "Storitev UI ima trenutno težave. Poskusi znova pozneje.",
+      "refused": "UI ni želela odgovoriti na to sporočilo. Če si v nevarnosti, se obrni na lokalno nujno pomoč.",
+      "offline": "UI ni dosegljiva. Preveri internetno povezavo.",
+      "local_offline": "UI na tvojem strežniku se ne odziva. Odpri ta program in poskusi znova.",
+      "bad_answer": "Odgovora UI ni bilo mogoče uporabiti.",
+      "stopped": "Tukaj je bil odgovor na tvojo željo ustavljen.",
+      "interrupted": "Harmony je bila prekinjena, preden je končala.",
+      "unknown": "Med odgovarjanjem Harmony je šlo nekaj narobe."
+    }
+  },
+  "voice": {
+    "settings": "Nastavitve glasu",
+    "title": "Glas Harmony",
+    "lead": "Harmony govori in posluša na tvojem računalniku. Deluje brez interneta, zvok tvojega glasu pa se nikoli ne shrani in nikamor ne pošlje.",
+    "talk": "Govori",
+    "stopListening": "Nehaj poslušati",
+    "starting": "Priprava na poslušanje…",
+    "listening": "Harmony posluša. Povej kaj.",
+    "hearing": {
+      "title": "Poslušanje",
+      "lead": "Potrebno je za govorjenje s Harmony. Lahko kaj narobe sliši, zlasti pri tujem naglasu, zato vedno vidiš, kaj je slišala."
+    },
+    "heard": "To je slišala Harmony. Klikni za popravek ali počakaj in besedilo se bo poslalo.",
+    "level": "Glasnost tvojega glasu",
+    "offer": {
+      "text": "Harmony lahko govori na glas. Njen glas lahko brezplačno preneseš.",
+      "open": "Prenesi njen glas",
+      "no": "Samo besedilo"
+    },
+    "speaking": {
+      "title": "Govorjenje",
+      "lead": "En glas za vseh 31 jezikov.",
+      "on": "Govori na glas",
+      "slow": "Govori počasi",
+      "which": "Kateri glas?",
+      "name": "Glas {{number}}",
+      "listen": "Predvajaj",
+      "play": "Predvajaj: {{name}}"
+    },
+    "download": {
+      "start": "Prenesi ({{size}})",
+      "continue": "Nadaljuj prenos ({{size}})",
+      "stop": "Začasno ustavi",
+      "remove": "Odstrani s tega računalnika ({{size}})",
+      "progress": "{{received}} od {{size}}",
+      "problem": {
+        "failed": "Prenos se je ustavil. Preveri internetno povezavo in nadaljuj.",
+        "damaged": "Prenesena datoteka je bila poškodovana in je izbrisana. Poskusi znova.",
+        "no_space": "Na tem računalniku ni dovolj prostora."
+      }
+    },
+    "problem": {
+      "denied": "Harmony ne sme uporabljati mikrofona. Dovoli ga za SpeakWithHarmony v nastavitvah zasebnosti računalnika in poskusi znova.",
+      "no_device": "Mikrofona ni bilo mogoče najti. Priključi ga in poskusi znova.",
+      "failed": "Harmony trenutno ne more poslušati. Poskusi znova ali piši."
+    },
+    "hears": "Harmony te sliši…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "Tisti, ki ga uporablja računalnik"
+    }
+  },
+  "teaching": {
+    "change": "Raje kaj drugega",
+    "goal": {
+      "speaking": "Govorjenje",
+      "reading": "Branje",
+      "writing": "Pisanje",
+      "words_and_grammar": "Besede in slovnica"
+    },
+    "reason": {
+      "start": "da se spoznava",
+      "balance": "da govorjenje, branje in pisanje ostanejo v ravnovesju",
+      "due": "ker je čas za ponovitev prejšnjih besed",
+      "liked": "ker ti je všeč",
+      "works": "ker si po tem več zapomniš",
+      "variety": "da poskusiva kaj drugega",
+      "asked": "ker želiš kaj drugega"
+    },
+    "method": {
+      "conversation": {
+        "name": "Pogovor",
+        "about": "Pogovarjaj se o nečem, kar ti je pomembno."
+      },
+      "tasks": {
+        "name": "Situacija iz življenja",
+        "about": "Odigraj prizor, na primer naročanje večerje."
+      },
+      "shadowing": {
+        "name": "Skupno govorjenje",
+        "about": "Izgovarjaj stavke hkrati s Harmony. Potreben je mikrofon."
+      },
+      "retelling": {
+        "name": "Pripovedovanje",
+        "about": "Isto zgodbo povej trikrat, vsakič hitreje. Potreben je mikrofon."
+      },
+      "stories": {
+        "name": "Lahka zgodba",
+        "about": "Preberi in poslušaj kratko zgodbo ter odgovori na vprašanja."
+      },
+      "writing": {
+        "name": "Pisanje",
+        "about": "Napiši nekaj kratkega in to nato izboljšaj."
+      },
+      "recall": {
+        "name": "Priklic besed",
+        "about": "Prikliči besede, tik preden jih pozabiš."
+      },
+      "explanation": {
+        "name": "Malo slovnice",
+        "about": "Eno pravilo, dva primera, nato si na vrsti ti."
+      }
+    }
+  },
+  "progress": {
+    "open": "Napredek",
+    "title": "Tvoj napredek: {{language}}",
+    "lead": "Harmony to hrani na tvojem računalniku in s tem načrtuje lekcije. Tvoja UI vidi tvojo raven in besede, ki jih vadiš.",
+    "levels": "Ravni",
+    "skill": {
+      "speaking": "Govorjenje",
+      "listening": "Poslušanje",
+      "reading": "Branje",
+      "writing": "Pisanje"
+    },
+    "unknown": "Še ni znano",
+    "estimate": "To so ocene Harmony, od A1 (začetna raven) do C2 (mojstrska raven). Lahko se zmoti. Raven lahko potrdi samo uradni izpit.",
+    "time": "Čas v lekcijah: približno {{hours}} h.",
+    "path": "Jezik: {{language}}. Angleško govoreči na intenzivnem tečaju potrebujejo približno {{hours}} h, da lahko v njem delajo.",
+    "pathAny": "Za tekoče govorjenje je potrebnih več sto ur.",
+    "words": "Besede in fraze",
+    "noWords": "Zaenkrat še nič. Po lekciji si Harmony zapiše, kaj je bilo novega, in se naslednji dan vrne k temu.",
+    "counts": "Naučeno: {{total}}. Za vajo zdaj: {{due}}. Verjetno ostane več tednov: {{lasting}}.",
+    "due": "Za vajo zdaj",
+    "forget": "Odstrani",
+    "forgetWord": "Odstrani: {{word}}",
+    "methods": "Dejavnosti",
+    "methodsLead": "Izberi, česa želiš več in česa manj. Od vsega ostane vsaj malo, ker govorjenje, branje in pisanje potrebujejo vajo.",
+    "prefer": {
+      "more": "Več",
+      "usual": "Običajno",
+      "less": "Manj"
+    },
+    "forgetAll": "Izbriši moj napredek",
+    "sure": "Tvoje besede in ravni bodo izbrisane ({{language}}). Tega ni mogoče razveljaviti. Lekcije ostanejo.",
+    "yes": "Izbriši",
+    "no": "Obdrži"
+  },
+  "setup": {
+    "step": "Korak {{step}} od {{total}}",
+    "back": "Nazaj",
+    "next": "Naprej",
+    "later": "To bom pozneje",
+    "skip": "Preskoči nastavitev",
+    "finish": "Začni prvo lekcijo",
+    "ai": {
+      "title": "Poveži UI",
+      "lead": "Harmony za razmišljanje potrebuje umetno inteligenco (UI). Najlažje je z OpenRouter: prijavi se in brezplačni modeli ti bodo odgovarjali vsak dan. Lahko pa uporabiš UI, ki deluje na tem računalniku.",
+      "ready": "Pripravljeno. Harmony bo uporabljala model {{model}}."
+    },
+    "voice": {
+      "title": "Daj Harmony glas",
+      "lead": "Ko se to prenese, lahko govoriš z njo. Med prenosom lahko nadaljuješ ali pa namesto tega pišeš."
+    },
+    "microphone": {
+      "title": "Preizkusi mikrofon",
+      "lead": "Povej nekaj besed v enem od obeh jezikov in poglej, kaj sliši Harmony. Tvoj glas se nikoli ne shrani.",
+      "start": "Preizkusi moj mikrofon",
+      "heard": "Harmony je slišala: „{{text}}“",
+      "unclear": "Harmony ni razumela nobene besede. Poskusi znova, malo bliže mikrofonu.",
+      "downloading": "Poslušanje se še prenaša. Začneš lahko že zdaj in govoriš s Harmony, ko bo pripravljeno.",
+      "missing": "Za govorjenje s Harmony prenesi poslušanje. Namesto tega lahko vedno pišeš."
+    }
+  },
+  "legal": {
+    "gateTitle": "Preden začneš",
+    "gateLead": "Harmony je brezplačna, tvoje lekcije pa ostanejo na tvojem računalniku. Preberi, kako deluje in s čim se strinjaš.",
+    "changedTitle": "Nekaj se je spremenilo",
+    "changedLead": "Na voljo je nova različica teh besedil. Kaj se je spremenilo:",
+    "terms": "Uporabniška pogodba",
+    "privacy": "Pravilnik o zasebnosti",
+    "read": "Preberi: {{name}}",
+    "back": "Nazaj",
+    "accept": "Imam najmanj 16 let in sprejemam Uporabniško pogodbo in Pravilnik o zasebnosti.",
+    "continue": "Nadaljuj",
+    "binding": "Zavezujoče je angleško besedilo.",
+    "version": "Različica z dne {{date}}",
+    "draft": "Osnutek: tega besedila še ni pregledal pravnik."
+  },
+  "about": {
+    "open": "O aplikaciji",
+    "title": "O Harmony",
+    "version": "Različica {{version}}",
+    "lead": "Harmony je učiteljica z UI podjetja Quanhex LLC. Je brezplačna in ima odprto kodo.",
+    "source": "Izvorna koda",
+    "licenses": "Licence odprte kode",
+    "licensesLead": "Vse, iz česar je narejena Harmony, in pripadajoče licence.",
+    "licensesFailed": "Seznama ni mogoče prikazati. Je samo v nameščeni aplikaciji.",
+    "delete": "Izbriši vse",
+    "deleteLead": "S tega računalnika izbriše tvoje lekcije, besede, nastavitve, ključe in prenesene govorne modele. Harmony se nato zapre in znova zažene.",
+    "deleteSure": "Želiš izbrisati vse? Tega ni mogoče razveljaviti.",
+    "deleteYes": "Izbriši vse zdaj",
+    "deleteNo": "Obdrži"
+  },
+  "updates": {
+    "title": "Posodobitve",
+    "automatic": "Enkrat na dan poišči nove različice",
+    "check": "Preveri zdaj",
+    "restart": "Znova zaženi zdaj",
+    "page": "Odpri stran za prenos",
+    "later": "Pozneje",
+    "state": {
+      "not_installed": "Ta kopija teče iz izvorne kode, zato ne išče posodobitev.",
+      "idle": "",
+      "checking": "Iskanje nove različice…",
+      "latest": "Imaš najnovejšo različico.",
+      "available": "Izšla je različica {{version}}.",
+      "downloading": "Prenašanje različice {{version}}…",
+      "ready": "Različica {{version}} je pripravljena. Zagnala se bo, ko znova odpreš Harmony.",
+      "failed": "Ni uspelo. Preveri internetno povezavo in poskusi znova."
+    }
+  },
+  "system": {
+    "microphone": "Harmony posluša, ko govoriš z njo. Zvok ostane na tem računalniku in se nikoli ne shrani.",
+    "couldNotOpen": "Harmony ni bilo mogoče odpreti. Znova jo namesti.",
+    "notDeleted": "Nekaterih datotek ni bilo mogoče izbrisati. Izbriši jih ročno:"
+  },
+  "email": {
+    "title": "Tvoj e-naslov",
+    "lead": "Lahko nam zaupaš svoj e-naslov, da vemo, kdo uporablja Harmony. Ni obvezno.",
+    "label": "Tvoj e-naslov",
+    "consent": "Deli moj e-naslov s podjetjem Quanhex LLC, da bo vedelo, kdo uporablja Harmony. Občasno mi lahko pošlje e-pošto o pomembnih novostih. Kadar koli se lahko odjavim.",
+    "share": "Deli moj e-naslov",
+    "shared": "Tvoj e-naslov je bil poslan s tega računalnika.",
+    "remove": "Umakni moj e-naslov",
+    "removed": "Tvoj e-naslov je izbrisan z našega seznama.",
+    "problem": {
+      "invalid": "Preveri e-naslov.",
+      "consent": "Najprej označi polje, da vemo, da se strinjaš.",
+      "offline": "E-poštna storitev ni dosegljiva. Preveri internetno povezavo.",
+      "rate_limited": "Preveč poskusov. Počakaj minuto in poskusi znova.",
+      "failed": "Ni uspelo. Poskusi znova pozneje.",
+      "no_token": "Ta računalnik ga ne more več izbrisati. Piši na carlos@quanhex.com in izbrisali ga bomo."
+    }
+  }
+}

@@ -54,18 +54,18 @@ export function updaterKind(options: {
 }
 
 /**
- * Whether Harmony can install an update itself. macOS only accepts an update signed like the copy
- * that runs, so that needs a Developer ID. A Linux .deb belongs to the package manager, which
- * needs the administrator; an AppImage is one file Harmony can replace.
+ * Whether Harmony can install an update itself. On macOS and Windows only a signed copy does: the
+ * system or the updater then checks that the update comes from the same publisher. A Linux .deb belongs to the package manager, which
+ * needs the administrator. An AppImage is one file Harmony can replace. It has no signature to
+ * check, so like a download by hand it is as trustworthy as the GitHub release it comes from.
  */
 export function canInstallUpdates(options: {
   platform: NodeJS.Platform;
-  macSigned: boolean;
+  signed: boolean;
   appImage: string | undefined;
 }): boolean {
-  if (options.platform === 'darwin') return options.macSigned;
   if (options.platform === 'linux') return Boolean(options.appImage);
-  return options.platform === 'win32';
+  return options.signed && (options.platform === 'darwin' || options.platform === 'win32');
 }
 
 /**

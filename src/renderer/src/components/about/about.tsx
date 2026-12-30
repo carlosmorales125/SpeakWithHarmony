@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { Button, LinkButton, Problem } from '@/components/ai/ui';
+import { EmailSection } from './email';
 import { LegalText } from './legal-text';
 import { UpdateSettings } from './updates';
 
@@ -91,6 +92,7 @@ export function About({ open, onClose }: { open: boolean; onClose: () => void })
             </LinkButton>
           </header>
           <UpdateSettings />
+          <EmailSection />
           <section className="space-y-3">
             {(['terms', 'privacy'] as const).map((name) => (
               <details key={name}>

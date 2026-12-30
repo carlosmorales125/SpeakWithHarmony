@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, een gratis taaldocente met wie je kunt praten",
+    "description": "Harmony is een gratis AI-taaldocente voor Windows, macOS en Linux. Praat of typ met haar in 31 talen. Je lessen blijven op je computer."
+  },
+  "nav": {
+    "skip": "Naar de inhoud",
+    "main": "Hoofdmenu",
+    "download": "Downloaden",
+    "support": "Harmony steunen",
+    "language": "Taal"
+  },
+  "home": {
+    "title": "Een gratis taaldocente met wie je kunt praten, van gezicht tot gezicht.",
+    "lead": "Harmony is een AI-taaldocente die op je computer woont. Praat of typ met haar en ze antwoordt in de taal die je leert, met een vertaling in die van jou.",
+    "download": "Harmony downloaden",
+    "systems": "Voor Windows, macOS en Linux. Gratis, en zonder account bij Harmony.",
+    "face": "Harmony, een geschilderde vrouw met bruin haar, een rozenkrans op haar hoofd, een pruimkleurige sluier en een gouden aureool",
+    "helpTitle": "Hoe Harmony je helpt",
+    "talk": {
+      "title": "Echte gesprekken",
+      "text": "Ze praat, haar lippen bewegen en ze luistert. Je ziet altijd wat ze heeft gehoord voordat het wordt verstuurd, en je kunt ook typen."
+    },
+    "correct": {
+      "title": "Vriendelijke verbeteringen",
+      "text": "Als iets niet klopt, zegt ze het op de goede manier en laat ze je verdergaan."
+    },
+    "remember": {
+      "title": "Woorden die terugkomen",
+      "text": "Na een les noteert ze de woorden die je bent tegengekomen, en ze laat ze terugkomen als je ze bijna vergeet."
+    },
+    "vary": {
+      "title": "Iets voor elke vaardigheid",
+      "text": "Gesprekken, situaties uit het echte leven, verhalen, schrijven en een beetje grammatica. Vertel haar waarvan je meer wilt."
+    },
+    "stepsTitle": "Van hallo tot je eerste les",
+    "steps": {
+      "pick": "Kies de taal die je spreekt en de taal die je wilt leren.",
+      "connect": "Verbind een AI: een gratis OpenRouter-account, of een model dat op je computer draait.",
+      "voice": "Download haar stem en gehoor, of typ gewoon.",
+      "talk": "Zeg hallo. De volgende keer gaat ze verder waar jullie waren gebleven."
+    },
+    "freeTitle": "Gratis, en de AI kan dat ook zijn",
+    "freeText": "Geen kosten, geen abonnement en geen advertenties. Met de gratis modellen van OpenRouter krijg je ongeveer 50 antwoorden per dag, en een model op je eigen computer heeft geen limiet. Kies je een betaald model, dan betaal je OpenRouter, niet ons.",
+    "privateTitle": "Je lessen blijven van jou",
+    "privateText": "Lessen, woorden en instellingen worden op je computer opgeslagen. Je stem wordt nooit opgeslagen of ergens naartoe gestuurd. Wat je zegt, gaat als tekst naar de AI die je kiest. Met een model op je eigen computer blijft het altijd daar.",
+    "privateLink": "Privacybeleid lezen",
+    "languagesTitle": "31 talen",
+    "languagesText": "Je kunt ze allemaal leren, en ze kan in elk ervan uitleg geven.",
+    "honestTitle": "Wat ze niet kan",
+    "honestText": "Harmony is een AI, en AI maakt fouten. Kleine modellen maken er meer. Ze kan je verkeerd verstaan, vooral bij een accent. Haar schatting van je niveau is geen certificaat, en een taal vloeiend leren spreken kost honderden uren.",
+    "questionsTitle": "Vragen",
+    "questions": {
+      "human": {
+        "q": "Is Harmony een echt mens?",
+        "a": "Nee. Een AI-model schrijft haar woorden, een computer maakt haar stem en haar gezicht is een kunstwerk."
+      },
+      "offline": {
+        "q": "Werkt ze zonder internet?",
+        "a": "Ja, als je een model op je eigen computer gebruikt. Haar stem en gehoor werken altijd op je computer zodra ze zijn gedownload."
+      },
+      "computer": {
+        "q": "Wat voor computer heb ik nodig?",
+        "a": "Windows 10 of nieuwer, macOS 13 of nieuwer, of een recente 64-bits Linux. Om de AI op je eigen computer te draaien is meer nodig: 16 GB geheugen of meer is een goed begin."
+      },
+      "topics": {
+        "q": "Waarover kan ik praten?",
+        "a": "Het dagelijks leven, reizen, werk, hobby’s en nog veel meer. Ze blijft bij het leren van talen, praat niet over seks of drugs en helpt niet bij geweld of misdaad. In religie en politiek kiest ze geen kant."
+      },
+      "age": {
+        "q": "Hoe oud moet ik zijn?",
+        "a": "Minstens 16 jaar."
+      },
+      "code": {
+        "q": "Kan ik de code bekijken?",
+        "a": "Ja. Harmony is open source, onder de AGPL-3.0-licentie."
+      }
+    }
+  },
+  "download": {
+    "title": "Harmony downloaden",
+    "lead": "Gratis voor Windows, macOS en Linux.",
+    "none": "De eerste versie is er nog niet. Je vindt hem straks hier.",
+    "version": "Versie {{version}}, {{date}}",
+    "yours": "Voor jouw computer",
+    "windows": "Windows",
+    "macArm": "Mac met Apple-chip (M1 of nieuwer)",
+    "macIntel": "Mac met Intel-processor",
+    "deb": "Linux: Debian, Ubuntu en vergelijkbaar",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Weet je niet welke Mac je hebt? Open het Apple-menu en kies ‘Over deze Mac’.",
+    "warningTitle": "Als je computer je waarschuwt",
+    "warningText": "Harmony is nog niet ondertekend met een betaald certificaat, dus Windows en macOS herkennen haar niet. Download haar alleen vanaf deze pagina.",
+    "warningWindows": "Windows: klik op ‘Meer informatie’ en dan op ‘Toch uitvoeren’.",
+    "warningMac": "Mac: probeer Harmony één keer te openen. Open daarna Systeeminstellingen, ‘Privacy en beveiliging’, en klik op ‘Open toch’.",
+    "checkTitle": "Controleer je download",
+    "checkText": "Op de pagina van de versie staat voor elk bestand een controlegetal (SHA-256). Dat moet overeenkomen met het bestand dat je hebt gedownload.",
+    "releases": "Alle versies op GitHub"
+  },
+  "support": {
+    "title": "Harmony steunen",
+    "lead": "Harmony is gratis, en elke functie blijft gratis. Als je iets aan haar hebt, kun je een fooi geven.",
+    "custom": "Kies een bedrag",
+    "note": "Je betaalt op de pagina van Stripe. Fooien zijn vrijwillig, geven geen extra functies, zijn geen giften voor de belasting en kunnen niet worden terugbetaald, tenzij de wet dat voorschrijft.",
+    "emailTitle": "Zeg hallo per e-mail",
+    "emailLead": "Je kunt je e-mailadres delen, zodat we weten wie Harmony gebruikt. Het hoeft niet.",
+    "email": "Je e-mailadres",
+    "consent": "Ik deel mijn e-mailadres met Quanhex LLC, zodat het bedrijf weet wie Harmony gebruikt. Het mag me af en toe mailen over belangrijke updates. Ik kan me op elk moment afmelden.",
+    "share": "Mijn e-mailadres delen",
+    "robot": "Cloudflare Turnstile controleert of je een mens bent.",
+    "status": {
+      "sending": "Versturen…",
+      "shared": "Dank je wel! Je e-mailadres is gedeeld.",
+      "invalid": "Controleer het e-mailadres.",
+      "consent": "Zet eerst het vinkje, zodat we weten dat je akkoord gaat.",
+      "robot": "De controle of je een mens bent, is niet afgerond. Probeer het opnieuw.",
+      "failed": "Dat is niet gelukt. Probeer het later opnieuw.",
+      "closed": "Delen kan nog niet."
+    },
+    "undo": "Wil je dat we je e-mailadres verwijderen? Schrijf dan naar {{email}}."
+  },
+  "legal": {
+    "terms": "Gebruikersovereenkomst",
+    "privacy": "Privacybeleid",
+    "binding": "De Engelse tekst is bindend.",
+    "version": "Versie van {{date}}",
+    "draft": "Concept: deze tekst is nog niet door een jurist beoordeeld."
+  },
+  "footer": {
+    "label": "Meer over Harmony",
+    "code": "Broncode",
+    "contact": "Contact",
+    "by": "Harmony wordt gemaakt door Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Deze pagina bestaat niet",
+    "home": "Naar de startpagina"
+  }
+}

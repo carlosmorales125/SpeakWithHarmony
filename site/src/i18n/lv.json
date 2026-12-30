@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, bezmaksas valodu skolotāja, ar kuru vari runāt",
+    "description": "Harmony ir bezmaksas MI valodu skolotāja, kas darbojas Windows, macOS un Linux datoros. Runā vai raksti viņai 31 valodā. Tavas nodarbības paliek tavā datorā."
+  },
+  "nav": {
+    "skip": "Pāriet uz saturu",
+    "main": "Galvenā izvēlne",
+    "download": "Lejupielādēt",
+    "support": "Atbalstīt Harmony",
+    "language": "Valoda"
+  },
+  "home": {
+    "title": "Bezmaksas valodu skolotāja, ar kuru vari runāt aci pret aci.",
+    "lead": "Harmony ir MI skolotāja, kas dzīvo tavā datorā. Runā ar viņu vai raksti, un viņa atbildēs valodā, ko mācies, ar tulkojumu tavā valodā.",
+    "download": "Lejupielādēt Harmony",
+    "systems": "Windows, macOS un Linux datoriem. Bez maksas un bez Harmony konta.",
+    "face": "Harmony: gleznota sieviete ar brūniem matiem, rožu vainagu, plūmju krāsas plīvuru un zelta oreolu",
+    "helpTitle": "Kā Harmony palīdz",
+    "talk": {
+      "title": "Īsta saruna",
+      "text": "Viņa runā, kustinot lūpas, un klausās. Pirms nosūtīšanas tu vienmēr redzi, ko viņa sadzirdēja, un vari arī rakstīt."
+    },
+    "correct": {
+      "title": "Saudzīgi labojumi",
+      "text": "Ja kaut kas nav pareizi, viņa to pasaka pareizi un ļauj tev turpināt."
+    },
+    "remember": {
+      "title": "Vārdi, kas atgriežas",
+      "text": "Pēc nodarbības viņa pieraksta sastaptos vārdus un atkārto tos, kad jau gandrīz tos aizmirsti."
+    },
+    "vary": {
+      "title": "Kaut kas katrai prasmei",
+      "text": "Sarunas, dzīves situācijas, stāsti, rakstīšana un mazliet gramatikas. Pasaki viņai, ko vēlies vairāk."
+    },
+    "stepsTitle": "No sveiciena līdz pirmajai nodarbībai",
+    "steps": {
+      "pick": "Izvēlies valodu, kurā runā, un valodu, ko vēlies mācīties.",
+      "connect": "Pievieno MI: bezmaksas OpenRouter kontu vai modeli, kas darbojas tavā datorā.",
+      "voice": "Lejupielādē viņas balsi un dzirdi vai vienkārši raksti.",
+      "talk": "Sasveicinies. Nākamreiz viņa turpinās no vietas, kur beidzāt."
+    },
+    "freeTitle": "Bez maksas, un arī MI var būt bez maksas",
+    "freeText": "Ne cenas, ne abonementa, ne reklāmu. OpenRouter bezmaksas modeļi dienā sniedz aptuveni 50 atbildes, bet modelim tavā datorā ierobežojuma nav. Ja izvēlies maksas modeli, tu maksā OpenRouter, nevis mums.",
+    "privateTitle": "Tavas nodarbības paliek tavas",
+    "privateText": "Nodarbības, vārdi un iestatījumi tiek saglabāti tavā datorā. Tavas balss skaņa nekad netiek saglabāta vai kaut kur nosūtīta. Tas, ko saki, teksta veidā nonāk pie tevis izvēlētā MI. Ja modelis darbojas tavā datorā, teksts to nekad nepamet.",
+    "privateLink": "Lasīt privātuma politiku",
+    "languagesTitle": "31 valoda",
+    "languagesText": "Tu vari mācīties jebkuru no tām, un viņa var skaidrot jebkurā no tām.",
+    "honestTitle": "Ko viņa nevar",
+    "honestText": "Harmony ir MI, un MI kļūdās. Mazi modeļi kļūdās biežāk. Viņa var pārklausīties, īpaši akcenta dēļ. Viņas vērtējums par tavu līmeni nav apliecība, un, lai runātu brīvi, vajag simtiem stundu.",
+    "questionsTitle": "Jautājumi",
+    "questions": {
+      "human": {
+        "q": "Vai Harmony ir īsts cilvēks?",
+        "a": "Nē. Viņas vārdus raksta MI modelis, balsi veido dators, un viņas seja ir mākslas darbs."
+      },
+      "offline": {
+        "q": "Vai viņa darbojas bez interneta?",
+        "a": "Jā, ja izmanto modeli savā datorā. Viņas balss un dzirde pēc lejupielādes vienmēr darbojas tavā datorā."
+      },
+      "computer": {
+        "q": "Kāds dators man vajadzīgs?",
+        "a": "Windows 10 vai jaunāka, macOS 13 vai jaunāka vai nesena 64 bitu Linux sistēma. Lai MI darbotos tavā datorā, vajag vairāk: 16 GB atmiņas vai vairāk ir labs sākums."
+      },
+      "topics": {
+        "q": "Par ko es varu runāt?",
+        "a": "Par ikdienu, ceļojumiem, darbu, vaļaspriekiem un daudz ko citu. Viņa turas pie valodu mācīšanās, nerunā par seksu vai narkotikām un nepalīdz ar vardarbību vai noziegumiem. Reliģijā un politikā viņa nenostājas nevienā pusē."
+      },
+      "age": {
+        "q": "Cik gadu man jābūt?",
+        "a": "Vismaz 16."
+      },
+      "code": {
+        "q": "Vai varu apskatīt kodu?",
+        "a": "Jā. Harmony ir atvērtā pirmkoda programma ar AGPL-3.0 licenci."
+      }
+    }
+  },
+  "download": {
+    "title": "Lejupielādēt Harmony",
+    "lead": "Bez maksas Windows, macOS un Linux datoriem.",
+    "none": "Pirmā versija vēl nav iznākusi. Tā parādīsies šeit.",
+    "version": "Versija {{version}}, {{date}}",
+    "yours": "Tavam datoram",
+    "windows": "Windows",
+    "macArm": "Mac ar Apple mikroshēmu (M1 vai jaunāku)",
+    "macIntel": "Mac ar Intel procesoru",
+    "deb": "Linux: Debian, Ubuntu un līdzīgas",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Nezini, kāds Mac tev ir? Atver Apple izvēlni un tad “About This Mac”.",
+    "warningTitle": "Ja dators tevi brīdina",
+    "warningText": "Harmony vēl nav digitāli parakstīta ar maksas sertifikātu, tāpēc Windows un macOS viņu neatpazīst. Lejupielādē viņu tikai no šīs lapas.",
+    "warningWindows": "Windows: noklikšķini uz “Papildinformācija” un tad uz “Tik un tā palaist”.",
+    "warningMac": "Mac: vienreiz mēģini atvērt Harmony. Pēc tam atver “System Settings”, “Privacy & Security” un noklikšķini uz “Open Anyway”.",
+    "checkTitle": "Pārbaudi lejupielādēto failu",
+    "checkText": "Laidiena lapā katram failam ir norādīta kontrolsumma (SHA-256). Tai jāsakrīt ar tava lejupielādētā faila kontrolsummu.",
+    "releases": "Visas versijas GitHub vietnē"
+  },
+  "support": {
+    "title": "Atbalstīt Harmony",
+    "lead": "Harmony ir bez maksas, un visas funkcijas paliks bez maksas. Ja viņa tev palīdz, vari atstāt dzeramnaudu.",
+    "custom": "Izvēlēties summu",
+    "note": "Tu maksā Stripe lapā. Dzeramnauda ir brīvprātīga, par to nevar iegūt funkcijas, nodokļu izpratnē tā nav ziedojums, un to neatmaksā, ja vien to neprasa likums.",
+    "emailTitle": "Sasveicinies e-pastā",
+    "emailLead": "Vari kopīgot savu e-pasta adresi, lai mēs zinātu, kas lieto Harmony. Tas nav obligāti.",
+    "email": "Tavs e-pasts",
+    "consent": "Kopīgot manu e-pasta adresi ar Quanhex LLC, lai uzņēmums zinātu, kas lieto Harmony. Tas var man reizēm rakstīt e-pastu par svarīgiem jaunumiem. Es varu no tā atteikties jebkurā laikā.",
+    "share": "Kopīgot manu e-pastu",
+    "robot": "Cloudflare Turnstile pārbauda, vai esi cilvēks.",
+    "status": {
+      "sending": "Sūta…",
+      "shared": "Paldies! Tava e-pasta adrese ir kopīgota.",
+      "invalid": "Pārbaudi e-pasta adresi.",
+      "consent": "Vispirms atzīmē izvēles rūtiņu, lai mēs zinātu, ka piekrīti.",
+      "robot": "Pārbaude, vai esi cilvēks, netika pabeigta. Mēģini vēlreiz.",
+      "failed": "Neizdevās. Mēģini vēlāk.",
+      "closed": "Kopīgošana vēl nav pieejama."
+    },
+    "undo": "Ja vēlies, lai tavu e-pasta adresi izdzēš, raksti uz {{email}}."
+  },
+  "legal": {
+    "terms": "Lietotāja līgums",
+    "privacy": "Privātuma politika",
+    "binding": "Noteicošais ir teksts angļu valodā.",
+    "version": "Versijas datums: {{date}}",
+    "draft": "Melnraksts: jurists šo tekstu vēl nav pārskatījis."
+  },
+  "footer": {
+    "label": "Vairāk par Harmony",
+    "code": "Pirmkods",
+    "contact": "Saziņa",
+    "by": "Harmony veido Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Šādas lapas nav",
+    "home": "Doties uz sākumlapu"
+  }
+}

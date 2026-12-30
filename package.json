@@ -20,14 +20,18 @@
     "package": "pnpm build && electron-builder --config electron-builder.config.mjs --publish never",
     "lint": "eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
+    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && tsc -p site/tsconfig.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "eval": "vitest run --config vitest.evals.config.ts",
     "icons": "python3 art/icons.py",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "site:dev": "node scripts/site.mjs dev",
+    "site:build": "node scripts/site.mjs build",
+    "site:check": "node scripts/site-check.mjs"
   },
   "devDependencies": {
+    "@astrojs/sitemap": "3.7.8",
     "@axe-core/playwright": "^4.14.1",
     "@electron/asar": "^4.3.4",
     "@eslint/js": "^9.39.5",
@@ -43,6 +47,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "astro": "7.5.5",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "electron": "^45.7.0",

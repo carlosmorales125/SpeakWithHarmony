@@ -19,6 +19,7 @@ import {
   voiceEvents,
   voiceStatusSchema,
 } from './voice';
+import { emailRemoveResultSchema, emailShareResultSchema, emailShareSchema } from './email';
 import { RELEASES_PAGE, updateStatusSchema } from './updates';
 import { workerStatusSchema } from './worker-protocol';
 
@@ -57,6 +58,8 @@ export const ipcContract = {
   'app:openLegalLink': { input: z.string().max(500), output: z.void() },
   /** Deletes lessons, words, settings, keys and speech models, and starts again. */
   'app:deleteEverything': { input: z.void(), output: z.void() },
+  'email:share': { input: emailShareSchema, output: emailShareResultSchema },
+  'email:remove': { input: z.void(), output: emailRemoveResultSchema },
   'updates:status': { input: z.void(), output: updateStatusSchema },
   'updates:check': { input: z.void(), output: z.void() },
   /** Restarts into the downloaded version. */

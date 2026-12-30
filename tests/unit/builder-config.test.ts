@@ -18,15 +18,18 @@ describe('the installer config', () => {
     const { mac, win, extraMetadata } = builderConfig({});
     expect(mac).toMatchObject({ identity: '-', hardenedRuntime: false, notarize: false });
     expect(win).not.toHaveProperty('azureSignOptions');
-    expect(extraMetadata).toEqual({ harmonyMacSigned: false });
+    expect(extraMetadata).toEqual({ harmonySigned: { darwin: false, win32: false } });
   });
 
   it('signs and notarizes when everything for it is there', () => {
     const { mac, extraMetadata } = builderConfig({ CSC_LINK: 'base64', ...APPLE });
     expect(mac).toMatchObject({ hardenedRuntime: true, notarize: true });
     expect(mac.identity).toBeUndefined();
-    expect(extraMetadata).toEqual({ harmonyMacSigned: true });
+    expect(extraMetadata).toEqual({ harmonySigned: { darwin: true, win32: false } });
     expect(builderConfig({ CSC_LINK: 'base64' }).mac.notarize).toBe(false);
+    expect(builderConfig(AZURE).extraMetadata).toEqual({
+      harmonySigned: { darwin: false, win32: true },
+    });
     expect(builderConfig(AZURE).win).toHaveProperty('azureSignOptions');
     expect(builderConfig({ ...AZURE, AZURE_CLIENT_SECRET: '' }).win).not.toHaveProperty(
       'azureSignOptions',

@@ -10,7 +10,7 @@ This policy explains what happens to your information when you use the SpeakWith
 
 ## 1. The short version
 
-- **No account, no telemetry, no analytics.** Harmony doesn't tell us how you use her.
+- **No account, no telemetry, no analytics.** Harmony doesn't tell us how you use her. You can share your email address with us if you like.
 - **Your lessons stay on your computer.** We never receive them.
 - **What you say goes to the AI you choose.** If that AI is on the internet, your words leave your computer. Harmony shows which one it is.
 - **Your voice is never saved and never leaves your computer.** Only the text of what you said goes to your AI.
@@ -62,6 +62,14 @@ Harmony's voice and hearing are downloaded only when you ask for them, from Hugg
 
 An installed copy of Harmony checks GitHub (`github.com`) for new versions when it starts and once a day. GitHub sees your IP address and the version you have. Every copy of Harmony sends the same ID, so GitHub can't use it to recognize yours. You can turn the checks off under About.
 
+### Your email
+
+You can share your email address with us, under About in Harmony or on our website. You don't need to, and Harmony works the same without it. If you do, we store the address, when you shared it, which version of the consent text you saw, whether it came from the app or the website, and your interface language. We use it to know who uses Harmony, and may occasionally email you about important updates. We don't sell or share it.
+
+It is stored by Cloudflare, which hosts our sign-up service. Cloudflare uses your IP address to limit repeated tries; we don't store it. On the website, Cloudflare Turnstile also checks that you are a person, under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). Turnstile loads only when you start using that form.
+
+To take your address back, use About → "Take my email back" on the computer you shared it from, or write to us. "Delete everything" doesn't delete it from our list, so take it back first.
+
 ### Tips
 
 If you send a tip, you pay on Stripe's page, under [Stripe's privacy policy](https://stripe.com/privacy). Harmony and our website never see your payment details. We receive only what Stripe shares with merchants, such as your name, email and the amount.
@@ -91,7 +99,7 @@ Harmony and the website aren't meant for anyone under 16, and we don't knowingly
 
 ## 7. Your rights
 
-Your lessons stay on your computer and under your control, and we never receive them. If you write to us, we have your email address and what you wrote, and use them only to answer you. You can ask us for access to them, or to correct or delete them. In the European Economic Area and the UK you can also complain to your data protection authority. We don't sell or share personal information.
+Your lessons stay on your computer and under your control, and we never receive them. If you share your email address or write to us, we have that address and what you wrote. You can ask us for access to them, or to correct or delete them. In the European Economic Area and the UK you can also complain to your data protection authority. We don't sell or share personal information.
 
 ## 8. Changes to this policy
 

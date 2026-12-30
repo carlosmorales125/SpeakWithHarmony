@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, ilmainen kieltenopettaja, jolle voit puhua",
+    "description": "Harmony on ilmainen tekoälyyn perustuva kieltenopettaja Windowsille, macOS:lle ja Linuxille. Puhu tai kirjoita hänelle 31 kielellä. Oppituntisi pysyvät tietokoneellasi."
+  },
+  "nav": {
+    "skip": "Siirry sisältöön",
+    "main": "Päävalikko",
+    "download": "Lataa",
+    "support": "Tue Harmonya",
+    "language": "Kieli"
+  },
+  "home": {
+    "title": "Ilmainen kieltenopettaja, jonka kanssa voit puhua kasvotusten.",
+    "lead": "Harmony on tekoälyyn perustuva kieltenopettaja, joka asuu tietokoneellasi. Puhu tai kirjoita hänelle, niin hän vastaa opettelemallasi kielellä ja antaa käännöksen omalla kielelläsi.",
+    "download": "Lataa Harmony",
+    "systems": "Windowsille, macOS:lle ja Linuxille. Ilmainen, eikä Harmony vaadi omaa tiliä.",
+    "face": "Harmony, maalattu nainen, jolla on ruskeat hiukset, ruususeppele, luumunvärinen huntu ja kultainen sädekehä",
+    "helpTitle": "Näin Harmony auttaa",
+    "talk": {
+      "title": "Oikeaa keskustelua",
+      "text": "Hän puhuu, hänen huulensa liikkuvat ja hän kuuntelee. Näet aina ennen lähettämistä, mitä hän kuuli, ja voit myös kirjoittaa."
+    },
+    "correct": {
+      "title": "Lempeitä korjauksia",
+      "text": "Kun jokin ei ole oikein, hän sanoo sen oikealla tavalla ja antaa sinun jatkaa."
+    },
+    "remember": {
+      "title": "Sanat palaavat mieleen",
+      "text": "Oppitunnin jälkeen hän merkitsee muistiin vastaan tulleet sanat ja palaa niihin, kun olet unohtamassa ne."
+    },
+    "vary": {
+      "title": "Jotain jokaiseen taitoon",
+      "text": "Keskustelua, arjen tilanteita, tarinoita, kirjoittamista ja vähän kielioppia. Kerro hänelle, mitä haluat enemmän."
+    },
+    "stepsTitle": "Tervehdyksestä ensimmäiseen oppituntiin",
+    "steps": {
+      "pick": "Valitse kieli, jota puhut, ja kieli, jota haluat oppia.",
+      "connect": "Yhdistä tekoäly: ilmainen OpenRouter-tili tai omalla tietokoneellasi toimiva malli.",
+      "voice": "Lataa hänen äänensä ja kuulonsa tai vain kirjoita.",
+      "talk": "Sano hei. Ensi kerralla hän jatkaa siitä, mihin jäitte."
+    },
+    "freeTitle": "Ilmainen, ja tekoälykin voi olla",
+    "freeText": "Ei maksua, ei tilausta eikä mainoksia. OpenRouterin ilmaisilla malleilla saa noin 50 vastausta päivässä, ja omalla tietokoneellasi toimivalla mallilla ei ole rajaa. Jos valitset maksullisen mallin, maksat OpenRouterille, et meille.",
+    "privateTitle": "Oppituntisi pysyvät sinun",
+    "privateText": "Oppitunnit, sanat ja asetukset tallennetaan tietokoneellesi. Ääntäsi ei koskaan tallenneta tai lähetetä minnekään. Se, mitä sanot, menee tekstinä valitsemallesi tekoälylle. Jos malli toimii omalla tietokoneellasi, teksti ei koskaan poistu siltä.",
+    "privateLink": "Lue tietosuojakäytäntö",
+    "languagesTitle": "31 kieltä",
+    "languagesText": "Voit oppia mitä tahansa niistä, ja hän osaa selittää millä tahansa niistä.",
+    "honestTitle": "Mitä hän ei osaa",
+    "honestText": "Harmony on tekoäly, ja tekoäly tekee virheitä. Pienet mallit tekevät niitä enemmän. Hän voi kuulla väärin, varsinkin jos puheessa on korostusta. Hänen arvionsa tasostasi ei ole todistus, ja sujuvan kielitaidon saavuttaminen vie satoja tunteja.",
+    "questionsTitle": "Kysymyksiä",
+    "questions": {
+      "human": {
+        "q": "Onko Harmony oikea ihminen?",
+        "a": "Ei. Tekoälymalli kirjoittaa hänen sanansa, tietokone tuottaa hänen äänensä ja hänen kasvonsa ovat taideteos."
+      },
+      "offline": {
+        "q": "Toimiiko hän ilman internetiä?",
+        "a": "Kyllä, jos käytät omalla tietokoneellasi toimivaa mallia. Hänen äänensä ja kuulonsa toimivat aina omalla tietokoneellasi, kun ne on ladattu."
+      },
+      "computer": {
+        "q": "Millaisen tietokoneen tarvitsen?",
+        "a": "Windows 10 tai uudempi, macOS 13 tai uudempi tai melko uusi 64-bittinen Linux. Tekoälyn käyttäminen omalla tietokoneella vaatii enemmän: vähintään 16 Gt muistia on hyvä alku."
+      },
+      "topics": {
+        "q": "Mistä voin puhua?",
+        "a": "Arjesta, matkoista, työstä, harrastuksista ja paljosta muusta. Hän pysyy kielten oppimisessa, ei keskustele seksistä tai huumeista eikä auta väkivallassa tai rikoksissa. Hän ei asetu kenenkään puolelle uskonnossa tai politiikassa."
+      },
+      "age": {
+        "q": "Kuinka vanha minun pitää olla?",
+        "a": "Vähintään 16-vuotias."
+      },
+      "code": {
+        "q": "Voinko nähdä koodin?",
+        "a": "Kyllä. Harmonyn lähdekoodi on avoin, ja sen lisenssi on AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Lataa Harmony",
+    "lead": "Ilmainen Windowsille, macOS:lle ja Linuxille.",
+    "none": "Ensimmäistä versiota ei ole vielä julkaistu. Se tulee tänne.",
+    "version": "Versio {{version}}, {{date}}",
+    "yours": "Sinun tietokoneellesi",
+    "windows": "Windows",
+    "macArm": "Mac, jossa on Apple-siru (M1 tai uudempi)",
+    "macIntel": "Mac, jossa on Intel-prosessori",
+    "deb": "Linux: Debian, Ubuntu ja vastaavat",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Etkö tiedä, mikä Mac sinulla on? Avaa Omenavalikko ja valitse ”Tietoja tästä Macista”.",
+    "warningTitle": "Jos tietokoneesi varoittaa",
+    "warningText": "Harmonya ei ole vielä allekirjoitettu maksullisella varmenteella, joten Windows ja macOS eivät tunnista sitä. Lataa Harmony vain tältä sivulta.",
+    "warningWindows": "Windows: napsauta ”Lisätietoja” ja sitten ”Suorita joka tapauksessa”.",
+    "warningMac": "Mac: yritä avata Harmony kerran. Avaa sitten Järjestelmäasetukset, ”Tietosuoja ja suojaus”, ja napsauta ”Avaa silti”.",
+    "checkTitle": "Tarkista lataus",
+    "checkText": "Version sivulla on jokaiselle tiedostolle tarkistussumma (SHA-256). Sen on vastattava lataamaasi tiedostoa.",
+    "releases": "Kaikki versiot GitHubissa"
+  },
+  "support": {
+    "title": "Tue Harmonya",
+    "lead": "Harmony on ilmainen, ja jokainen ominaisuus pysyy ilmaisena. Jos hänestä on sinulle apua, voit antaa tippiä.",
+    "custom": "Valitse summa",
+    "note": "Maksat Stripen sivulla. Tippi on vapaaehtoinen, sillä ei saa lisäominaisuuksia, se ei ole verotuksessa lahjoitus eikä sitä voi palauttaa, ellei laki sitä vaadi.",
+    "emailTitle": "Sano hei sähköpostilla",
+    "emailLead": "Voit jakaa sähköpostiosoitteesi, jotta tiedämme, ketkä käyttävät Harmonya. Se on vapaaehtoista.",
+    "email": "Sähköpostiosoitteesi",
+    "consent": "Jaan sähköpostiosoitteeni yritykselle Quanhex LLC, jotta se tietää, ketkä käyttävät Harmonya. Se voi silloin tällöin lähettää minulle sähköpostia tärkeistä päivityksistä. Voin perua tämän milloin tahansa.",
+    "share": "Jaa sähköpostiosoitteeni",
+    "robot": "Cloudflare Turnstile tarkistaa, että olet ihminen.",
+    "status": {
+      "sending": "Lähetetään…",
+      "shared": "Kiitos! Sähköpostiosoitteesi on jaettu.",
+      "invalid": "Tarkista sähköpostiosoite.",
+      "consent": "Merkitse ensin valintaruutu, jotta tiedämme sinun suostuvan.",
+      "robot": "Tarkistus siitä, että olet ihminen, jäi kesken. Yritä uudelleen.",
+      "failed": "Se ei onnistunut. Yritä myöhemmin uudelleen.",
+      "closed": "Jakaminen ei ole vielä mahdollista."
+    },
+    "undo": "Jos haluat, että sähköpostiosoitteesi poistetaan, kirjoita osoitteeseen {{email}}."
+  },
+  "legal": {
+    "terms": "Käyttösopimus",
+    "privacy": "Tietosuojakäytäntö",
+    "binding": "Englanninkielinen teksti on sitova.",
+    "version": "Versio: {{date}}",
+    "draft": "Luonnos: juristi ei ole vielä tarkistanut tätä tekstiä."
+  },
+  "footer": {
+    "label": "Lisää Harmonysta",
+    "code": "Lähdekoodi",
+    "contact": "Yhteystiedot",
+    "by": "Harmonyn on tehnyt Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Tätä sivua ei ole",
+    "home": "Siirry etusivulle"
+  }
+}

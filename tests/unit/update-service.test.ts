@@ -189,26 +189,18 @@ describe('updaterKind', () => {
 });
 
 describe('canInstallUpdates', () => {
-  it('installs on Windows, and on Linux only from an AppImage', () => {
-    expect(canInstallUpdates({ platform: 'win32', macSigned: false, appImage: undefined })).toBe(
-      true,
-    );
-    expect(
-      canInstallUpdates({ platform: 'linux', macSigned: false, appImage: '/a/Harmony.AppImage' }),
-    ).toBe(true);
-    // A .deb belongs to the system's package manager, which needs the administrator password.
-    expect(canInstallUpdates({ platform: 'linux', macSigned: false, appImage: undefined })).toBe(
-      false,
-    );
+  it('installs on macOS and Windows only in a signed copy', () => {
+    for (const platform of ['darwin', 'win32'] as const) {
+      expect(canInstallUpdates({ platform, signed: true, appImage: undefined })).toBe(true);
+      expect(canInstallUpdates({ platform, signed: false, appImage: undefined })).toBe(false);
+    }
   });
 
-  it('installs on macOS only in a build signed with a Developer ID', () => {
-    expect(canInstallUpdates({ platform: 'darwin', macSigned: true, appImage: undefined })).toBe(
-      true,
-    );
-    expect(canInstallUpdates({ platform: 'darwin', macSigned: false, appImage: undefined })).toBe(
-      false,
-    );
+  it('installs on Linux only from an AppImage', () => {
+    const linux = { platform: 'linux', signed: false } as const;
+    expect(canInstallUpdates({ ...linux, appImage: '/a/Harmony.AppImage' })).toBe(true);
+    // A .deb belongs to the system's package manager, which needs the administrator password.
+    expect(canInstallUpdates({ ...linux, appImage: undefined })).toBe(false);
   });
 });
 

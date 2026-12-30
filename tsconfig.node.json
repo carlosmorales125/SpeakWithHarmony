@@ -8,6 +8,7 @@
     "src/renderer/src/window.d.ts",
     "src/shared",
     "tests",
+    "worker",
     "*.config.ts"
   ]
 }

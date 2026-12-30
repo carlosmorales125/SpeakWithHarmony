@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, tutor bahasa gratis yang bisa kamu ajak bicara",
+    "description": "Harmony adalah tutor bahasa AI gratis untuk Windows, macOS, dan Linux. Bicara atau ketik dengannya dalam 31 bahasa. Pelajaranmu tetap di komputermu."
+  },
+  "nav": {
+    "skip": "Langsung ke isi",
+    "main": "Menu utama",
+    "download": "Unduh",
+    "support": "Dukung Harmony",
+    "language": "Bahasa"
+  },
+  "home": {
+    "title": "Tutor bahasa gratis yang bisa kamu ajak bicara, tatap muka.",
+    "lead": "Harmony adalah tutor AI yang tinggal di komputermu. Bicara atau ketik, dan dia menjawab dalam bahasa yang kamu pelajari, dengan terjemahan dalam bahasamu.",
+    "download": "Unduh Harmony",
+    "systems": "Untuk Windows, macOS, dan Linux. Gratis, tanpa akun Harmony.",
+    "face": "Harmony, lukisan perempuan berambut cokelat dengan mahkota mawar, kerudung ungu tua, dan lingkaran cahaya emas",
+    "helpTitle": "Cara Harmony membantu",
+    "talk": {
+      "title": "Percakapan sungguhan",
+      "text": "Dia berbicara, bibirnya bergerak, dan dia mendengarkan. Kamu selalu melihat apa yang dia dengar sebelum dikirim, dan kamu juga bisa mengetik."
+    },
+    "correct": {
+      "title": "Koreksi yang lembut",
+      "text": "Kalau ada yang kurang tepat, dia mengucapkannya dengan benar dan membiarkanmu melanjutkan."
+    },
+    "remember": {
+      "title": "Kata-kata yang kembali",
+      "text": "Setelah pelajaran, dia mencatat kata-kata yang kamu temui dan mengulangnya saat kamu hampir lupa."
+    },
+    "vary": {
+      "title": "Kegiatan untuk setiap kemampuan",
+      "text": "Percakapan, situasi nyata, cerita, menulis, dan sedikit tata bahasa. Beri tahu dia apa yang ingin kamu perbanyak."
+    },
+    "stepsTitle": "Dari halo sampai pelajaran pertamamu",
+    "steps": {
+      "pick": "Pilih bahasa yang kamu gunakan dan bahasa yang ingin kamu pelajari.",
+      "connect": "Hubungkan AI: akun OpenRouter gratis, atau model yang berjalan di komputermu.",
+      "voice": "Unduh suara dan pendengarannya, atau cukup mengetik.",
+      "talk": "Ucapkan halo. Lain kali, dia melanjutkan dari tempat terakhir."
+    },
+    "freeTitle": "Gratis, dan AI-nya juga bisa gratis",
+    "freeText": "Tanpa harga, tanpa langganan, dan tanpa iklan. Model gratis OpenRouter memberi sekitar 50 balasan sehari, dan model di komputermu sendiri tidak ada batasnya. Kalau kamu memilih model berbayar, kamu membayar OpenRouter, bukan kami.",
+    "privateTitle": "Pelajaranmu tetap milikmu",
+    "privateText": "Pelajaran, kata, dan pengaturan disimpan di komputermu. Suaramu tidak pernah disimpan atau dikirim ke mana pun. Yang kamu katakan dikirim, sebagai teks, ke AI pilihanmu. Dengan model di komputermu sendiri, semuanya tidak pernah keluar dari sana.",
+    "privateLink": "Baca kebijakan privasi",
+    "languagesTitle": "31 bahasa",
+    "languagesText": "Kamu bisa mempelajari yang mana saja, dan dia bisa menjelaskan dalam bahasa mana saja di antaranya.",
+    "honestTitle": "Yang tidak bisa dia lakukan",
+    "honestText": "Harmony adalah AI, dan AI membuat kesalahan. Model kecil lebih sering salah. Dia bisa salah dengar, terutama kalau ada aksen. Perkiraan tingkatmu bukan sertifikat, dan untuk menjadi fasih, perlu ratusan jam.",
+    "questionsTitle": "Pertanyaan",
+    "questions": {
+      "human": {
+        "q": "Apakah Harmony orang sungguhan?",
+        "a": "Bukan. Model AI menulis kata-katanya, komputer membuat suaranya, dan wajahnya adalah karya seni."
+      },
+      "offline": {
+        "q": "Apakah dia berfungsi tanpa internet?",
+        "a": "Ya, kalau kamu memakai model di komputermu sendiri. Suara dan pendengarannya selalu bekerja di komputermu setelah diunduh."
+      },
+      "computer": {
+        "q": "Komputer apa yang kubutuhkan?",
+        "a": "Windows 10 atau lebih baru, macOS 13 atau lebih baru, atau Linux 64-bit yang cukup baru. Menjalankan AI di komputermu sendiri butuh lebih banyak: memori 16 GB atau lebih adalah awal yang baik."
+      },
+      "topics": {
+        "q": "Apa saja yang bisa kubicarakan?",
+        "a": "Kehidupan sehari-hari, perjalanan, pekerjaan, hobi, dan banyak lagi. Dia tetap pada pembelajaran bahasa, dan tidak membahas seks atau narkoba, atau membantu kekerasan atau kejahatan. Dia tidak memihak dalam agama atau politik."
+      },
+      "age": {
+        "q": "Berapa usia minimalnya?",
+        "a": "Minimal 16 tahun."
+      },
+      "code": {
+        "q": "Bisakah aku melihat kodenya?",
+        "a": "Ya. Harmony bersumber terbuka, dengan lisensi AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Unduh Harmony",
+    "lead": "Gratis untuk Windows, macOS, dan Linux.",
+    "none": "Versi pertama belum dirilis. Nanti akan muncul di sini.",
+    "version": "Versi {{version}}, {{date}}",
+    "yours": "Untuk komputermu",
+    "windows": "Windows",
+    "macArm": "Mac dengan chip Apple (M1 atau lebih baru)",
+    "macIntel": "Mac dengan prosesor Intel",
+    "deb": "Linux: Debian, Ubuntu, dan sejenisnya",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Tidak yakin Mac mana yang kamu punya? Buka menu Apple, lalu “Mengenai Mac Ini”.",
+    "warningTitle": "Kalau komputermu memberi peringatan",
+    "warningText": "Harmony belum ditandatangani secara digital dengan sertifikat berbayar, jadi Windows dan macOS belum mengenalinya. Unduh Harmony hanya dari halaman ini.",
+    "warningWindows": "Windows: klik “Info selengkapnya”, lalu “Tetap jalankan”.",
+    "warningMac": "Mac: coba buka Harmony sekali. Lalu buka Pengaturan Sistem, Privasi & Keamanan, dan klik “Tetap Buka”.",
+    "checkTitle": "Periksa unduhanmu",
+    "checkText": "Halaman rilis mencantumkan checksum (SHA-256) untuk setiap file. Checksum itu harus cocok dengan file yang kamu unduh.",
+    "releases": "Semua versi di GitHub"
+  },
+  "support": {
+    "title": "Dukung Harmony",
+    "lead": "Harmony gratis, dan semua fiturnya tetap gratis. Kalau dia membantumu, kamu bisa memberi uang tip.",
+    "custom": "Pilih jumlah",
+    "note": "Kamu membayar di halaman Stripe. Uang tip bersifat sukarela, tidak membeli fitur, bukan donasi untuk keperluan pajak, dan tidak bisa dikembalikan kecuali diwajibkan oleh hukum.",
+    "emailTitle": "Sapa kami lewat email",
+    "emailLead": "Kamu bisa membagikan emailmu agar kami tahu siapa yang memakai Harmony. Ini tidak wajib.",
+    "email": "Emailmu",
+    "consent": "Bagikan emailku kepada Quanhex LLC, agar mereka tahu siapa yang memakai Harmony. Mereka mungkin sesekali mengirimiku email tentang kabar penting. Aku bisa berhenti kapan saja.",
+    "share": "Bagikan emailku",
+    "robot": "Cloudflare Turnstile memeriksa bahwa kamu manusia.",
+    "status": {
+      "sending": "Mengirim…",
+      "shared": "Terima kasih! Emailmu sudah dibagikan.",
+      "invalid": "Periksa alamat emailnya.",
+      "consent": "Centang kotaknya dulu, agar kami tahu kamu setuju.",
+      "robot": "Pemeriksaan bahwa kamu manusia belum selesai. Coba lagi.",
+      "failed": "Tidak berhasil. Coba lagi nanti.",
+      "closed": "Berbagi email belum dibuka."
+    },
+    "undo": "Untuk menghapus emailmu, tulis ke {{email}}."
+  },
+  "legal": {
+    "terms": "Perjanjian Pengguna",
+    "privacy": "Kebijakan Privasi",
+    "binding": "Yang berlaku adalah teks bahasa Inggris.",
+    "version": "Versi {{date}}",
+    "draft": "Draf: teks ini belum ditinjau pengacara."
+  },
+  "footer": {
+    "label": "Lebih lanjut tentang Harmony",
+    "code": "Kode sumber",
+    "contact": "Kontak",
+    "by": "Harmony dibuat oleh Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Halaman ini tidak ada",
+    "home": "Ke halaman utama"
+  }
+}

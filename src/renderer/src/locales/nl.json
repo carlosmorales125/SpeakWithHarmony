@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony, een geschilderde vrouw met bruin haar, een rozenkrans op haar hoofd, een pruimkleurige sluier en een gouden aureool",
+    "failed": "Harmony’s gezicht kan op deze computer niet worden getekend."
+  },
+  "storage": {
+    "locked": "Harmony kan je opgeslagen lessen nu niet ontgrendelen. Er is niets verwijderd, maar dit gesprek wordt niet opgeslagen. Ontgrendel je sleutelhanger en open Harmony daarna opnieuw.",
+    "error": "Harmony kan je opgeslagen lessen niet openen. Er is niets verwijderd, maar dit gesprek wordt niet opgeslagen."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Er ging iets mis. Sluit Harmony en open haar opnieuw."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony is verbonden",
+      "message": "Je kunt deze pagina sluiten en teruggaan naar Harmony."
+    },
+    "denied": {
+      "title": "Harmony is niet verbonden",
+      "message": "Er is niets veranderd. Je kunt deze pagina sluiten en teruggaan naar Harmony."
+    }
+  },
+  "ai": {
+    "open": "AI verbinden",
+    "title": "Harmony’s AI",
+    "close": "Sluiten",
+    "lead": "Harmony denkt met een AI die jij kiest. Gebruik een gratis AI op internet, of een die op je computer draait.",
+    "loadError": "Er ging iets mis. Sluit dit venster en probeer het opnieuw.",
+    "using": "In gebruik: {{model}}",
+    "none": "Er is nog geen AI verbonden.",
+    "localOnly": "Er staat geen model klaar op je eigen server. Harmony gaat alleen online als je een onlinemodel kiest.",
+    "runs": {
+      "this_computer": "Wat je typt, blijft op deze computer.",
+      "elsewhere": "Wat je typt, gaat via internet naar het bedrijf dat dit model aanbiedt.",
+      "unknown": "Wat je typt, gaat naar de server die je hebt ingesteld. Harmony weet niet of het daar blijft."
+    },
+    "openRouter": {
+      "title": "Online, met OpenRouter",
+      "lead": "Log in met een gratis account. Met gratis modellen krijg je ongeveer 50 antwoorden per dag.",
+      "connect": "Inloggen bij OpenRouter",
+      "waiting": "Rond het inloggen af in je browser.",
+      "cancel": "Annuleren",
+      "connected": "Verbonden. De sleutel eindigt op {{ending}}.",
+      "left": "Vandaag nog {{remaining}} van de {{limit}} gratis antwoorden over.",
+      "notSaved": "De sleutel wordt vergeten als Harmony sluit.",
+      "remove": "Verbinding verbreken",
+      "rememberWeak": "Sleutel toch opslaan. Deze computer kan hem niet goed beschermen.",
+      "noProtection": "Deze computer kan een opgeslagen sleutel niet beschermen. Je logt dus de volgende keer opnieuw in.",
+      "paste": "Liever een sleutel gebruiken",
+      "key": "OpenRouter-sleutel",
+      "save": "Sleutel opslaan",
+      "getKey": "Sleutel aanvragen",
+      "privacy": "Privacy-instellingen van OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter accepteert deze sleutel niet.",
+        "offline": "OpenRouter is niet bereikbaar. Controleer je internetverbinding.",
+        "service": "OpenRouter heeft nu een probleem. Probeer het later opnieuw.",
+        "denied": "OpenRouter heeft geen toestemming gekregen. Er is niets veranderd.",
+        "timeout": "Het inloggen duurde te lang. Probeer het opnieuw.",
+        "cancelled": "Het inloggen is geannuleerd.",
+        "browser": "Je browser kon niet worden geopend. Gebruik in plaats daarvan een sleutel."
+      }
+    },
+    "local": {
+      "title": "Op deze computer",
+      "lead": "Privé en zonder daglimiet. Je hebt Ollama of LM Studio nodig, met een model erin.",
+      "other": "Zelf instellen",
+      "found": "{{name}} draait op deze computer.",
+      "use": "{{name}} gebruiken",
+      "kind": "Programma",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Andere server"
+      },
+      "address": "Adres",
+      "key": "Sleutel, als die nodig is",
+      "keySaved": "Er is een sleutel opgeslagen. Laat dit leeg om hem te houden.",
+      "save": "Verbinden",
+      "off": "Niet meer gebruiken",
+      "get": "{{name}} downloaden",
+      "state": {
+        "running": "Verbonden.",
+        "empty": "Het programma draait, maar heeft nog geen model. Download er daar een en maak dan opnieuw verbinding.",
+        "not_running": "Er antwoordt niets op dit adres. Open het programma en probeer het opnieuw.",
+        "needs_key": "Deze server heeft een sleutel nodig.",
+        "not_recognized": "Er antwoordt iets op dit adres, maar het is niet het programma dat je hebt gekozen."
+      },
+      "problem": {
+        "invalid": "Dit adres kan Harmony niet gebruiken.",
+        "needs_https": "Het adres van een server op internet moet met https beginnen."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Modellen zoeken",
+      "automatic": "Laat Harmony kiezen",
+      "shown": "{{shown}} van {{total}} getoond. Zoek om andere te zien.",
+      "offline": "De lijst van OpenRouter kan nu niet worden geladen.",
+      "free": "Gratis",
+      "local": "Op je eigen server, zonder kosten",
+      "cost": "Ongeveer {{cost}} voor 100 antwoorden",
+      "problem": {
+        "small_context": "Het kan geen heel gesprek onthouden.",
+        "too_big": "Het is misschien te groot voor het geheugen van deze computer.",
+        "sends_out": "Het stuurt wat je typt naar internet."
+      }
+    },
+    "settings": "AI-instellingen"
+  },
+  "languages": {
+    "back": "Terug",
+    "speak": "Ik spreek",
+    "learning": "Ik leer"
+  },
+  "chat": {
+    "label": "Gesprek",
+    "new": "Nieuwe les",
+    "message": "Je bericht",
+    "placeholder": "Typ iets aan Harmony",
+    "send": "Versturen",
+    "stop": "Stoppen",
+    "thinking": "Harmony denkt na…",
+    "retry": "Opnieuw proberen",
+    "error": "Dat is niet gelukt. Probeer het opnieuw.",
+    "connect": "Harmony heeft een AI nodig om je te antwoorden. Verbind een gratis AI, of een die op je computer draait.",
+    "noLocal": "Er staat geen model klaar op je eigen server. Open dat programma of kies een andere AI.",
+    "problem": {
+      "no_model": "Harmony heeft geen AI om mee te antwoorden. Je bericht is opgeslagen.",
+      "bad_key": "OpenRouter of je server accepteert de sleutel niet. Maak opnieuw verbinding in de AI-instellingen.",
+      "no_credits": "Je OpenRouter-account heeft geen tegoed voor dit model. Kies een gratis model in de AI-instellingen.",
+      "model_missing": "Dit model is niet meer beschikbaar. Kies een ander in de AI-instellingen.",
+      "data_policy": "Je privacy-instellingen bij OpenRouter staan dit model niet toe. Pas ze aan of kies een ander model.",
+      "timeout": "De AI deed te lang over het antwoord.",
+      "rate_limited": "Te veel berichten tegelijk. Wacht een minuut en probeer het dan opnieuw.",
+      "daily_limit": "De gratis antwoorden van vandaag zijn op. Probeer het morgen opnieuw of kies een model op je computer.",
+      "prompt_too_long": "Dit bericht is te lang voor het model. Verstuur het in kleinere stukken.",
+      "service": "De AI-dienst heeft nu een probleem. Probeer het later opnieuw.",
+      "refused": "De AI wilde dit bericht niet beantwoorden. Als je in gevaar bent, bel dan de hulpdiensten bij jou in de buurt.",
+      "offline": "De AI is niet bereikbaar. Controleer je internetverbinding.",
+      "local_offline": "De AI op je eigen server antwoordt niet. Open dat programma en probeer het dan opnieuw.",
+      "bad_answer": "Het antwoord van de AI was niet bruikbaar.",
+      "stopped": "Je hebt Harmony hier gestopt.",
+      "interrupted": "Harmony werd onderbroken voordat ze klaar was.",
+      "unknown": "Er ging iets mis terwijl Harmony antwoordde."
+    }
+  },
+  "voice": {
+    "settings": "Steminstellingen",
+    "title": "Harmony’s stem",
+    "lead": "Harmony praat en luistert op je computer. Dat werkt zonder internet, en het geluid van je stem wordt nooit opgeslagen of ergens naartoe gestuurd.",
+    "talk": "Praten",
+    "stopListening": "Stoppen met luisteren",
+    "starting": "Even klaarmaken om te luisteren…",
+    "listening": "Harmony luistert. Zeg iets.",
+    "hearing": {
+      "title": "Luisteren",
+      "lead": "Nodig om met Harmony te praten. Ze kan je verkeerd verstaan, vooral bij een accent. Daarom zie je altijd wat ze heeft gehoord."
+    },
+    "heard": "Dit heeft Harmony gehoord. Klik erop om het te wijzigen, of wacht en het wordt verstuurd.",
+    "level": "Hoe hard je praat",
+    "offer": {
+      "text": "Harmony kan hardop praten. Haar stem is een gratis download.",
+      "open": "Haar stem downloaden",
+      "no": "Alleen tekst"
+    },
+    "speaking": {
+      "title": "Spreken",
+      "lead": "Eén stem voor alle 31 talen.",
+      "on": "Hardop praten",
+      "slow": "Langzaam praten",
+      "which": "Welke stem?",
+      "name": "Stem {{number}}",
+      "listen": "Afspelen",
+      "play": "{{name}} afspelen"
+    },
+    "download": {
+      "start": "Downloaden ({{size}})",
+      "continue": "Download hervatten ({{size}})",
+      "stop": "Pauzeren",
+      "remove": "Van deze computer verwijderen ({{size}})",
+      "progress": "{{received}} van {{size}}",
+      "problem": {
+        "failed": "De download is gestopt. Controleer je internetverbinding en ga dan verder.",
+        "damaged": "Een bestand kwam beschadigd aan en is verwijderd. Probeer het opnieuw.",
+        "no_space": "Er is niet genoeg vrije ruimte op deze computer."
+      }
+    },
+    "problem": {
+      "denied": "Harmony mag de microfoon niet gebruiken. Sta dit toe voor SpeakWithHarmony in de privacy-instellingen van je computer en probeer het dan opnieuw.",
+      "no_device": "Er is geen microfoon gevonden. Sluit er een aan en probeer het dan opnieuw.",
+      "failed": "Harmony kan nu niet luisteren. Probeer het opnieuw of typ."
+    },
+    "hears": "Harmony hoort je…",
+    "microphone": {
+      "which": "Microfoon",
+      "system": "De microfoon die je computer gebruikt"
+    }
+  },
+  "teaching": {
+    "change": "Iets anders doen",
+    "goal": {
+      "speaking": "Spreken",
+      "reading": "Lezen",
+      "writing": "Schrijven",
+      "words_and_grammar": "Woorden en grammatica"
+    },
+    "reason": {
+      "start": "om je te leren kennen",
+      "balance": "om spreken, lezen en schrijven in balans te houden",
+      "due": "omdat eerdere woorden weer aan de beurt zijn",
+      "liked": "omdat je het leuk vindt",
+      "works": "omdat je daarna meer onthield",
+      "variety": "om eens iets anders te proberen",
+      "asked": "omdat je iets anders wilde"
+    },
+    "method": {
+      "conversation": {
+        "name": "Gesprek",
+        "about": "Praat over iets wat je belangrijk vindt."
+      },
+      "tasks": {
+        "name": "Uit het echte leven",
+        "about": "Speel een situatie na, zoals eten bestellen."
+      },
+      "shadowing": {
+        "name": "Meespreken",
+        "about": "Zeg zinnen samen met Harmony. Je hebt een microfoon nodig."
+      },
+      "retelling": {
+        "name": "Navertellen",
+        "about": "Vertel hetzelfde verhaal drie keer, steeds sneller. Je hebt een microfoon nodig."
+      },
+      "stories": {
+        "name": "Makkelijk verhaal",
+        "about": "Lees en beluister een kort verhaal en beantwoord er vragen over."
+      },
+      "writing": {
+        "name": "Schrijven",
+        "about": "Schrijf iets korts en maak het daarna beter."
+      },
+      "recall": {
+        "name": "Onthouden",
+        "about": "Haal woorden terug vlak voordat je ze vergeet."
+      },
+      "explanation": {
+        "name": "Een beetje grammatica",
+        "about": "Eén regel, twee voorbeelden, en dan gebruik je hem zelf."
+      }
+    }
+  },
+  "progress": {
+    "open": "Voortgang",
+    "title": "Je {{language}}",
+    "lead": "Harmony bewaart dit op je computer en plant er je lessen mee. Je AI ziet je niveau en de woorden die je oefent.",
+    "levels": "Niveaus",
+    "skill": {
+      "speaking": "Spreken",
+      "listening": "Luisteren",
+      "reading": "Lezen",
+      "writing": "Schrijven"
+    },
+    "unknown": "Nog niet bekend",
+    "estimate": "Dit zijn Harmony’s schattingen, van A1 (beginner) tot C2 (vrijwel moedertaalniveau). Ze kan het mis hebben. Alleen een officieel examen kan een niveau bevestigen.",
+    "time": "Uren in lessen: ongeveer {{hours}}.",
+    "path": "Wie Engels als moedertaal heeft, heeft met voltijdlessen ongeveer {{hours}} uur nodig om in het {{language}} te kunnen werken.",
+    "pathAny": "Een taal vloeiend leren spreken kost honderden uren.",
+    "words": "Woorden en uitdrukkingen",
+    "noWords": "Nog geen. Na een les noteert Harmony wat je hebt geleerd, en de volgende dag laat ze het terugkomen.",
+    "counts": "Geleerd: {{total}}. Nu te oefenen: {{due}}. Blijft waarschijnlijk wekenlang hangen: {{lasting}}.",
+    "due": "Nu te oefenen",
+    "forget": "Verwijderen",
+    "forgetWord": "{{word}} verwijderen",
+    "methods": "Activiteiten",
+    "methodsLead": "Kies waarvan je meer of minder wilt. Van alles blijft een beetje, want spreken, lezen en schrijven hebben allemaal oefening nodig.",
+    "prefer": {
+      "more": "Meer",
+      "usual": "Normaal",
+      "less": "Minder"
+    },
+    "forgetAll": "Mijn voortgang vergeten",
+    "sure": "Dit verwijdert je woorden en niveaus voor het {{language}}. Je kunt dit niet ongedaan maken. Je lessen blijven.",
+    "yes": "Verwijderen",
+    "no": "Behouden"
+  },
+  "setup": {
+    "step": "Stap {{step}} van {{total}}",
+    "back": "Terug",
+    "next": "Volgende",
+    "later": "Later doen",
+    "skip": "Instellen overslaan",
+    "finish": "Mijn eerste les starten",
+    "ai": {
+      "title": "AI verbinden",
+      "lead": "Harmony heeft een AI nodig om mee te denken. OpenRouter is het makkelijkst: log in en gratis modellen geven je elke dag antwoord. Of gebruik een AI die op deze computer draait.",
+      "ready": "Klaar. Harmony gebruikt {{model}}."
+    },
+    "voice": {
+      "title": "Geef Harmony haar stem",
+      "lead": "Met deze downloads kun je met haar praten. Je kunt intussen verdergaan, of in plaats daarvan typen."
+    },
+    "microphone": {
+      "title": "Test je microfoon",
+      "lead": "Zeg een paar woorden in een van beide talen en kijk wat Harmony hoort. Je stem wordt nooit opgeslagen.",
+      "start": "Mijn microfoon testen",
+      "heard": "Harmony hoorde: ‘{{text}}’",
+      "unclear": "Harmony kon geen woorden verstaan. Probeer het opnieuw, iets dichter bij de microfoon.",
+      "downloading": "Harmony’s gehoor wordt nog gedownload. Je kunt nu beginnen en met haar praten zodra het klaar is.",
+      "missing": "Download Harmony’s gehoor om met haar te praten. Je kunt ook altijd typen."
+    }
+  },
+  "legal": {
+    "gateTitle": "Voordat je begint",
+    "gateLead": "Harmony is gratis en je lessen blijven op je computer. Lees hoe ze werkt en waar je mee akkoord gaat.",
+    "changedTitle": "Er is iets veranderd",
+    "changedLead": "Er is een nieuwe versie van deze teksten. Dit is er veranderd:",
+    "terms": "Gebruikersovereenkomst",
+    "privacy": "Privacybeleid",
+    "read": "{{name}} lezen",
+    "back": "Terug",
+    "accept": "Ik ben minstens 16 jaar oud en ik ga akkoord met de gebruikersovereenkomst en het privacybeleid.",
+    "continue": "Doorgaan",
+    "binding": "De Engelse tekst is bindend.",
+    "version": "Versie van {{date}}",
+    "draft": "Concept: deze tekst is nog niet door een jurist beoordeeld."
+  },
+  "about": {
+    "open": "Over",
+    "title": "Over Harmony",
+    "version": "Versie {{version}}",
+    "lead": "Harmony is een AI-taaldocente van Quanhex LLC. Ze is gratis en open source.",
+    "source": "Broncode",
+    "licenses": "Opensourcelicenties",
+    "licensesLead": "Alles waarmee Harmony is gemaakt, met de licentie erbij.",
+    "licensesFailed": "De lijst kan niet worden getoond. Je vindt hem alleen in de geïnstalleerde app.",
+    "delete": "Alles verwijderen",
+    "deleteLead": "Verwijdert je lessen, woorden, instellingen, sleutels en de gedownloade spraakmodellen van deze computer. Daarna sluit Harmony en start ze opnieuw.",
+    "deleteSure": "Alles verwijderen? Je kunt dit niet ongedaan maken.",
+    "deleteYes": "Nu alles verwijderen",
+    "deleteNo": "Behouden"
+  },
+  "updates": {
+    "title": "Updates",
+    "automatic": "Eén keer per dag naar nieuwe versies zoeken",
+    "check": "Nu zoeken",
+    "restart": "Nu opnieuw starten",
+    "page": "Downloadpagina openen",
+    "later": "Later",
+    "state": {
+      "not_installed": "Deze kopie draait vanuit de broncode en zoekt daarom niet naar updates.",
+      "idle": "",
+      "checking": "Zoeken naar een nieuwe versie…",
+      "latest": "Je hebt de nieuwste versie.",
+      "available": "Versie {{version}} is uit.",
+      "downloading": "Versie {{version}} wordt gedownload…",
+      "ready": "Versie {{version}} staat klaar. Die start als je Harmony opnieuw opent.",
+      "failed": "Dat is niet gelukt. Controleer je internetverbinding en probeer het opnieuw."
+    }
+  },
+  "system": {
+    "microphone": "Harmony luistert terwijl je met haar praat. Het geluid blijft op deze computer en wordt nooit opgeslagen.",
+    "couldNotOpen": "Harmony kon niet worden geopend. Installeer haar opnieuw.",
+    "notDeleted": "Sommige bestanden konden niet worden verwijderd. Verwijder ze zelf:"
+  },
+  "email": {
+    "title": "Je e-mailadres",
+    "lead": "Je kunt je e-mailadres delen, zodat we weten wie Harmony gebruikt. Het hoeft niet.",
+    "label": "Je e-mailadres",
+    "consent": "Ik deel mijn e-mailadres met Quanhex LLC, zodat het bedrijf weet wie Harmony gebruikt. Het mag me af en toe mailen over belangrijke updates. Ik kan me op elk moment afmelden.",
+    "share": "Mijn e-mailadres delen",
+    "shared": "Je hebt je e-mailadres gedeeld vanaf deze computer.",
+    "remove": "Mijn e-mailadres intrekken",
+    "removed": "Je e-mailadres is van onze lijst verwijderd.",
+    "problem": {
+      "invalid": "Controleer het e-mailadres.",
+      "consent": "Zet eerst het vinkje, zodat we weten dat je akkoord gaat.",
+      "offline": "De e-maildienst is niet bereikbaar. Controleer je internetverbinding.",
+      "rate_limited": "Te veel pogingen. Wacht een minuut en probeer het dan opnieuw.",
+      "failed": "Dat is niet gelukt. Probeer het later opnieuw.",
+      "no_token": "Deze computer kan het niet meer verwijderen. Schrijf naar carlos@quanhex.com, dan doen wij het."
+    }
+  }
+}

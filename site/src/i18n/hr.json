@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, besplatna učiteljica jezika s kojom možeš razgovarati",
+    "description": "Harmony je besplatna AI učiteljica jezika za Windows, macOS i Linux. Razgovaraj s njom ili piši na 31 jeziku. Tvoje lekcije ostaju na tvojem računalu."
+  },
+  "nav": {
+    "skip": "Prijeđi na sadržaj",
+    "main": "Glavni izbornik",
+    "download": "Preuzmi",
+    "support": "Podrži Harmony",
+    "language": "Jezik"
+  },
+  "home": {
+    "title": "Besplatna učiteljica jezika s kojom razgovaraš licem u lice.",
+    "lead": "Harmony je AI učiteljica koja živi na tvojem računalu. Razgovaraj s njom ili piši, a ona odgovara na jeziku koji učiš, s prijevodom na tvoj.",
+    "download": "Preuzmi Harmony",
+    "systems": "Za Windows, macOS i Linux. Besplatno i bez računa kod Harmony.",
+    "face": "Harmony, naslikana žena smeđe kose, s vijencem od ruža, velom boje šljive i zlatnom aureolom",
+    "helpTitle": "Kako Harmony pomaže",
+    "talk": {
+      "title": "Pravi razgovor",
+      "text": "Govori, miče usnama i sluša. Uvijek vidiš što je čula prije nego što se pošalje, a umjesto govora možeš pisati."
+    },
+    "correct": {
+      "title": "Blagi ispravci",
+      "text": "Kad nešto nije točno, kaže to ispravno i pusti te da nastaviš."
+    },
+    "remember": {
+      "title": "Riječi koje se vraćaju",
+      "text": "Nakon lekcije zabilježi nove riječi i vraća im se kad ih počneš zaboravljati."
+    },
+    "vary": {
+      "title": "Ponešto za svaku vještinu",
+      "text": "Razgovor, prizori iz života, priče, pisanje i malo gramatike. Reci joj čega želiš više."
+    },
+    "stepsTitle": "Od pozdrava do prve lekcije",
+    "steps": {
+      "pick": "Odaberi jezik koji govoriš i onaj koji želiš naučiti.",
+      "connect": "Poveži AI: besplatan račun za OpenRouter ili model koji radi na tvojem računalu.",
+      "voice": "Preuzmi njezin glas i slušanje ili samo piši.",
+      "talk": "Pozdravi je. Sljedeći put nastavlja gdje je lekcija stala."
+    },
+    "freeTitle": "Besplatno, a i AI može biti besplatan",
+    "freeText": "Bez cijene, pretplate i oglasa. Besplatni modeli na OpenRouter dopuštaju oko 50 odgovora dnevno, a model na tvojem računalu nema ograničenja. Ako odabereš model koji se plaća, plaćaš OpenRouter, a ne nama.",
+    "privateTitle": "Tvoje lekcije ostaju tvoje",
+    "privateText": "Lekcije, riječi i postavke spremaju se na tvojem računalu. Tvoj se glas nikad ne sprema i nikamo se ne šalje. Ono što kažeš ide kao tekst AI-ju koji odabereš. Uz model na vlastitom računalu nikad ga ne napušta.",
+    "privateLink": "Pročitaj pravila o privatnosti",
+    "languagesTitle": "31 jezik",
+    "languagesText": "Možeš učiti bilo koji od njih, a Harmony može objašnjavati na bilo kojem od njih.",
+    "honestTitle": "Što ne može",
+    "honestText": "Harmony je AI, a AI griješi. Mali modeli griješe više. Može te krivo čuti, osobito uz strani naglasak. Njezina procjena tvoje razine nije certifikat, a za tečno govorenje trebaju stotine sati.",
+    "questionsTitle": "Pitanja",
+    "questions": {
+      "human": {
+        "q": "Je li Harmony stvarna osoba?",
+        "a": "Ne. Njezine riječi piše AI model, glas stvara računalo, a lice joj je umjetnički rad."
+      },
+      "offline": {
+        "q": "Radi li bez interneta?",
+        "a": "Da, ako koristiš model na svojem računalu. Njezin glas i slušanje nakon preuzimanja uvijek rade na tvojem računalu."
+      },
+      "computer": {
+        "q": "Kakvo mi računalo treba?",
+        "a": "Windows 10 ili noviji, macOS 13 ili noviji ili noviji 64-bitni Linux. Za AI na vlastitom računalu treba više: 16 GB memorije ili više dobar je početak."
+      },
+      "topics": {
+        "q": "O čemu mogu razgovarati?",
+        "a": "O svakodnevici, putovanjima, poslu, hobijima i još mnogočemu. Harmony se drži učenja jezika: ne razgovara o seksu ni drogama i ne pomaže s nasiljem ni kriminalom. U vjeri i politici ne zauzima stranu."
+      },
+      "age": {
+        "q": "Koliko godina moram imati?",
+        "a": "Najmanje 16."
+      },
+      "code": {
+        "q": "Mogu li vidjeti kod?",
+        "a": "Da. Harmony je otvorenog koda, pod licencom AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Preuzmi Harmony",
+    "lead": "Besplatno za Windows, macOS i Linux.",
+    "none": "Prva verzija još nije izašla. Pojavit će se ovdje.",
+    "version": "Verzija {{version}}, {{date}}",
+    "yours": "Za tvoje računalo",
+    "windows": "Windows",
+    "macArm": "Mac s Appleovim čipom (M1 ili novijim)",
+    "macIntel": "Mac s Intelovim procesorom",
+    "deb": "Linux: Debian, Ubuntu i slični",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Ne znaš koji Mac imaš? Otvori izbornik Apple i odaberi „O ovom Macu”.",
+    "warningTitle": "Ako te računalo upozori",
+    "warningText": "Harmony još nije potpisana plaćenim certifikatom, pa je Windows i macOS ne prepoznaju. Preuzimaj je samo s ove stranice.",
+    "warningWindows": "Windows: klikni „Više informacija”, a zatim „Svejedno pokreni”.",
+    "warningMac": "Mac: jednom pokušaj otvoriti Harmony. Zatim otvori Postavke sustava, odaberi „Privatnost i sigurnost” i klikni „Svejedno otvori”.",
+    "checkTitle": "Provjeri preuzetu datoteku",
+    "checkText": "Na stranici izdanja uz svaku datoteku stoji kontrolni zbroj (SHA-256). Mora se podudarati s datotekom koju preuzmeš.",
+    "releases": "Sve verzije na GitHubu"
+  },
+  "support": {
+    "title": "Podrži Harmony",
+    "lead": "Harmony je besplatna i sve značajke ostaju besplatne. Ako ti pomaže, možeš ostaviti napojnicu.",
+    "custom": "Odaberi iznos",
+    "note": "Plaćaš na stranici Stripea. Napojnice su dobrovoljne, njima se ne kupuju značajke, nisu donacije u porezne svrhe i ne mogu se vratiti, osim ako zakon tako nalaže.",
+    "emailTitle": "Pozdravi nas e-poštom",
+    "emailLead": "Možeš podijeliti svoju e-adresu da znamo tko koristi Harmony. Nije obavezno.",
+    "email": "Tvoja e-adresa",
+    "consent": "Podijeli moju e-adresu s tvrtkom Quanhex LLC da zna tko koristi Harmony. Povremeno mi može poslati e-poštu o važnim novostima. Mogu odustati u bilo kojem trenutku.",
+    "share": "Podijeli moju e-adresu",
+    "robot": "Cloudflare Turnstile provjerava jesi li čovjek.",
+    "status": {
+      "sending": "Slanje…",
+      "shared": "Hvala! Tvoja je e-adresa podijeljena.",
+      "invalid": "Provjeri e-adresu.",
+      "consent": "Najprije označi kućicu da znamo da pristaješ.",
+      "robot": "Provjera jesi li čovjek nije dovršena. Pokušaj ponovno.",
+      "failed": "Nije uspjelo. Pokušaj ponovno kasnije.",
+      "closed": "Dijeljenje još nije dostupno."
+    },
+    "undo": "Za brisanje svoje e-adrese piši na {{email}}."
+  },
+  "legal": {
+    "terms": "Korisnički ugovor",
+    "privacy": "Pravila o privatnosti",
+    "binding": "Mjerodavan je engleski tekst.",
+    "version": "Verzija od {{date}}",
+    "draft": "Nacrt: ovaj tekst još nije pregledao pravnik."
+  },
+  "footer": {
+    "label": "Više o Harmony",
+    "code": "Izvorni kod",
+    "contact": "Kontakt",
+    "by": "Harmony izrađuje Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Ova stranica ne postoji",
+    "home": "Idi na početnu stranicu"
+  }
+}

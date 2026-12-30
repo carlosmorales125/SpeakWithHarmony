@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony: maalitud naine pruunide juuste, roosipärja, ploomikarva loori ja kuldse oreooliga",
+    "failed": "Harmony nägu ei saa selles arvutis kuvada."
+  },
+  "storage": {
+    "locked": "Harmony ei saa praegu sinu salvestatud tunde avada, sest need on lukus. Midagi ei kustutatud, kuid seda vestlust ei salvestata. Ava oma arvuti võtmehoidja lukust ja käivita Harmony uuesti.",
+    "error": "Harmony ei saa sinu salvestatud tunde avada. Midagi ei kustutatud, kuid seda vestlust ei salvestata."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Midagi läks valesti. Sulge Harmony ja ava ta uuesti."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony on ühendatud",
+      "message": "Võid selle lehe sulgeda ja Harmony juurde tagasi minna."
+    },
+    "denied": {
+      "title": "Harmonyt ei ühendatud",
+      "message": "Midagi ei muudetud. Võid selle lehe sulgeda ja Harmony juurde tagasi minna."
+    }
+  },
+  "ai": {
+    "open": "Ühenda tehisaru",
+    "title": "Harmony tehisaru",
+    "close": "Sulge",
+    "lead": "Harmony mõtleb tehisaruga, mille valid sina. Kasuta tasuta tehisaru internetis või sellist, mis töötab sinu arvutis.",
+    "loadError": "Midagi läks valesti. Sulge see aken ja proovi uuesti.",
+    "using": "Kasutusel: {{model}}",
+    "none": "Ühtegi tehisaru pole veel ühendatud.",
+    "localOnly": "Sinu serveris pole ühtegi mudelit valmis. Harmony ei kasuta internetti, kui sa just veebimudelit ei vali.",
+    "runs": {
+      "this_computer": "See, mida kirjutad, jääb sellesse arvutisse.",
+      "elsewhere": "See, mida kirjutad, saadetakse interneti kaudu ettevõttele, kes seda mudelit käitab.",
+      "unknown": "See, mida kirjutad, läheb sinu seadistatud serverisse. Harmony ei tea, kas see sealt edasi saadetakse."
+    },
+    "openRouter": {
+      "title": "Internetis, OpenRouteriga",
+      "lead": "Logi sisse tasuta kontoga. Tasuta mudelid annavad umbes 50 vastust päevas.",
+      "connect": "Logi OpenRouterisse sisse",
+      "waiting": "Vii sisselogimine brauseris lõpule.",
+      "cancel": "Tühista",
+      "connected": "Ühendatud. Võtme lõpp: {{ending}}.",
+      "left": "Täna alles tasuta vastuseid: {{remaining}}/{{limit}}.",
+      "notSaved": "Harmony sulgemisel võti unustatakse.",
+      "remove": "Katkesta ühendus",
+      "rememberWeak": "Salvesta võti ikkagi. See arvuti ei suuda seda hästi kaitsta.",
+      "noProtection": "See arvuti ei suuda salvestatud võtit kaitsta, seega pead järgmisel korral uuesti sisse logima.",
+      "paste": "Kasuta hoopis võtit",
+      "key": "OpenRouteri võti",
+      "save": "Salvesta võti",
+      "getKey": "Hangi võti",
+      "privacy": "OpenRouteri privaatsusseaded",
+      "problem": {
+        "bad_key": "OpenRouter ei aktsepteeri seda võtit.",
+        "offline": "OpenRouteriga ei saa ühendust. Kontrolli internetiühendust.",
+        "service": "OpenRouteril on praegu tõrge. Proovi hiljem uuesti.",
+        "denied": "OpenRouterile ei antud luba. Midagi ei muudetud.",
+        "timeout": "Sisselogimine võttis liiga kaua aega. Proovi uuesti.",
+        "cancelled": "Sisselogimine tühistati.",
+        "browser": "Brauserit ei õnnestunud avada. Kasuta hoopis võtit."
+      }
+    },
+    "local": {
+      "title": "Selles arvutis",
+      "lead": "Privaatne ja päevase piiranguta. Vaja on Ollamat või LM Studiot, milles on mudel.",
+      "other": "Seadista ise",
+      "found": "{{name}} töötab selles arvutis.",
+      "use": "Kasuta: {{name}}",
+      "kind": "Programm",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Muu server"
+      },
+      "address": "Aadress",
+      "key": "Võti, kui seda on vaja",
+      "keySaved": "Võti on salvestatud. Selle säilitamiseks jäta väli tühjaks.",
+      "save": "Ühenda",
+      "off": "Lõpeta kasutamine",
+      "get": "Hangi {{name}}",
+      "state": {
+        "running": "Ühendatud.",
+        "empty": "Programm töötab, kuid selles pole veel mudelit. Laadi mõni seal alla ja ühenda uuesti.",
+        "not_running": "Sellel aadressil ei vasta miski. Ava programm ja proovi uuesti.",
+        "needs_key": "See server vajab võtit.",
+        "not_recognized": "Sellel aadressil miski vastab, kuid see pole sinu valitud programm."
+      },
+      "problem": {
+        "invalid": "Seda aadressi Harmony kasutada ei saa.",
+        "needs_https": "Internetis oleva serveri aadressi alguses peab olema https."
+      }
+    },
+    "model": {
+      "title": "Mudel",
+      "search": "Otsi mudeleid",
+      "automatic": "Las Harmony valib",
+      "shown": "Kuvatud: {{shown}}/{{total}}. Teiste nägemiseks kasuta otsingut.",
+      "offline": "OpenRouteri loendit ei saa praegu laadida.",
+      "free": "Tasuta",
+      "local": "Sinu serveris, tasuta",
+      "cost": "Umbes {{cost}} 100 vastuse eest",
+      "problem": {
+        "small_context": "Sellesse ei mahu terve vestlus.",
+        "too_big": "See võib olla selle arvuti mälu jaoks liiga suur.",
+        "sends_out": "See saadab sinu kirjutatu internetti."
+      }
+    },
+    "settings": "Tehisaru seaded"
+  },
+  "languages": {
+    "back": "Tagasi",
+    "speak": "Ma räägin",
+    "learning": "Ma õpin"
+  },
+  "chat": {
+    "label": "Vestlus",
+    "new": "Uus tund",
+    "message": "Sinu sõnum",
+    "placeholder": "Kirjuta Harmonyle",
+    "send": "Saada",
+    "stop": "Peata",
+    "thinking": "Harmony mõtleb…",
+    "retry": "Proovi uuesti",
+    "error": "See ei õnnestunud. Palun proovi uuesti.",
+    "connect": "Sulle vastamiseks vajab Harmony tehisaru. Ühenda tasuta tehisaru või selline, mis töötab sinu arvutis.",
+    "noLocal": "Sinu serveris pole ühtegi mudelit valmis. Ava see programm või vali muu tehisaru.",
+    "problem": {
+      "no_model": "Harmonyl pole tehisaru, millega vastata. Sinu sõnum on salvestatud.",
+      "bad_key": "OpenRouter või sinu server ei aktsepteeri võtit. Ühenda tehisaru seadetes uuesti.",
+      "no_credits": "Sinu OpenRouteri kontol pole selle mudeli jaoks krediiti. Vali tehisaru seadetes tasuta mudel.",
+      "model_missing": "See mudel pole enam saadaval. Vali tehisaru seadetes mõni muu.",
+      "data_policy": "Sinu OpenRouteri privaatsusseaded ei luba seda mudelit. Muuda neid või vali muu mudel.",
+      "timeout": "Tehisaru vastamine võttis liiga kaua aega.",
+      "rate_limited": "Liiga palju sõnumeid korraga. Oota minut ja proovi uuesti.",
+      "daily_limit": "Tänased tasuta vastused on otsas. Proovi homme uuesti või vali mudel oma arvutis.",
+      "prompt_too_long": "See sõnum on mudeli jaoks liiga pikk. Saada see väiksemate osadena.",
+      "service": "Tehisaru teenusel on praegu tõrge. Proovi hiljem uuesti.",
+      "refused": "Tehisaru ei vastanud sellele sõnumile. Kui oled ohus, võta ühendust kohaliku hädaabiteenistusega.",
+      "offline": "Tehisaruga ei saa ühendust. Kontrolli internetiühendust.",
+      "local_offline": "Sinu serveris olev tehisaru ei vasta. Ava see programm ja proovi uuesti.",
+      "bad_answer": "Tehisaru vastust ei saanud kasutada.",
+      "stopped": "Peatasid Harmony siin.",
+      "interrupted": "Harmony vastus katkes enne lõppu.",
+      "unknown": "Harmony vastamise ajal läks midagi valesti."
+    }
+  },
+  "voice": {
+    "settings": "Hääle seaded",
+    "title": "Harmony hääl",
+    "lead": "Harmony räägib ja kuulab sinu arvutis. See töötab internetita ning sinu häält ei salvestata ega saadeta kunagi kuhugi.",
+    "talk": "Räägi",
+    "stopListening": "Lõpeta kuulamine",
+    "starting": "Valmistun kuulama…",
+    "listening": "Harmony kuulab. Ütle midagi.",
+    "hearing": {
+      "title": "Kuulamine",
+      "lead": "Vajalik Harmonyga rääkimiseks. Ta võib valesti kuulda, eriti aktsendi puhul, seega näed alati, mida ta kuulis."
+    },
+    "heard": "Seda Harmony kuulis. Muutmiseks klõpsa sellel või oota ja see saadetakse ära.",
+    "level": "Sinu hääle valjus",
+    "offer": {
+      "text": "Harmony oskab rääkida ka häälega. Tema hääle saab tasuta alla laadida.",
+      "open": "Hangi tema hääl",
+      "no": "Ainult tekst"
+    },
+    "speaking": {
+      "title": "Rääkimine",
+      "lead": "Üks hääl kõigi 31 keele jaoks.",
+      "on": "Räägi häälega",
+      "slow": "Räägi aeglaselt",
+      "which": "Milline hääl?",
+      "name": "{{number}}. hääl",
+      "listen": "Esita",
+      "play": "Esita: {{name}}"
+    },
+    "download": {
+      "start": "Laadi alla ({{size}})",
+      "continue": "Jätka allalaadimist ({{size}})",
+      "stop": "Peata ajutiselt",
+      "remove": "Eemalda sellest arvutist ({{size}})",
+      "progress": "{{received}} / {{size}}",
+      "problem": {
+        "failed": "Allalaadimine katkes. Kontrolli internetiühendust ja jätka siis.",
+        "damaged": "Üks fail oli vigane ja kustutati. Proovi uuesti.",
+        "no_space": "Selles arvutis pole piisavalt vaba ruumi."
+      }
+    },
+    "problem": {
+      "denied": "Harmonyl pole luba mikrofoni kasutada. Anna SpeakWithHarmony rakendusele luba arvuti privaatsusseadetes ja proovi uuesti.",
+      "no_device": "Mikrofoni ei leitud. Ühenda mikrofon ja proovi uuesti.",
+      "failed": "Harmony ei saa praegu kuulata. Proovi uuesti või kirjuta."
+    },
+    "hears": "Harmony kuuleb sind…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "See, mida arvuti kasutab"
+    }
+  },
+  "teaching": {
+    "change": "Teeme midagi muud",
+    "goal": {
+      "speaking": "Rääkimine",
+      "reading": "Lugemine",
+      "writing": "Kirjutamine",
+      "words_and_grammar": "Sõnad ja grammatika"
+    },
+    "reason": {
+      "start": "et sind tundma õppida",
+      "balance": "et hoida rääkimine, lugemine ja kirjutamine tasakaalus",
+      "due": "sest varasemaid sõnu on aeg korrata",
+      "liked": "sest see meeldib sulle",
+      "works": "sest pärast seda mäletasid rohkem",
+      "variety": "et proovida midagi teistsugust",
+      "asked": "sest soovisid midagi muud"
+    },
+    "method": {
+      "conversation": {
+        "name": "Vestlus",
+        "about": "Räägi millestki, mis on sulle oluline."
+      },
+      "tasks": {
+        "name": "Olukord elust",
+        "about": "Mängi läbi stseen, näiteks õhtusöögi tellimine."
+      },
+      "shadowing": {
+        "name": "Kaasarääkimine",
+        "about": "Ütle fraase koos Harmonyga. Vaja on mikrofoni."
+      },
+      "retelling": {
+        "name": "Ümberjutustamine",
+        "about": "Räägi sama lugu kolm korda, iga kord kiiremini. Vaja on mikrofoni."
+      },
+      "stories": {
+        "name": "Lihtne lugu",
+        "about": "Loe ja kuula lühikest lugu ning vasta selle kohta küsimustele."
+      },
+      "writing": {
+        "name": "Kirjutamine",
+        "about": "Kirjuta midagi lühikest ja tee see siis paremaks."
+      },
+      "recall": {
+        "name": "Meenutamine",
+        "about": "Tuleta sõnad meelde vahetult enne, kui need ununevad."
+      },
+      "explanation": {
+        "name": "Natuke grammatikat",
+        "about": "Üks reegel, kaks näidet ja siis kasutad seda ise."
+      }
+    }
+  },
+  "progress": {
+    "open": "Edenemine",
+    "title": "Sinu {{language}} keel",
+    "lead": "Harmony hoiab neid andmeid sinu arvutis ja kavandab nende järgi tunde. Sinu tehisaru näeb sinu taset ja sõnu, mida harjutad.",
+    "levels": "Tasemed",
+    "skill": {
+      "speaking": "Rääkimine",
+      "listening": "Kuulamine",
+      "reading": "Lugemine",
+      "writing": "Kirjutamine"
+    },
+    "unknown": "Veel pole",
+    "estimate": "Need on Harmony hinnangud, A1 (algaja) kuni C2 (meisterlik). Ta võib eksida. Taset saab tõendada ainult ametlik eksam.",
+    "time": "Tundides veedetud aeg: umbes {{hours}} h.",
+    "path": "Et töötada {{language}} keeles, vajavad inglise keele kõnelejad täiskoormusega kursustel umbes {{hours}} h.",
+    "pathAny": "Keele ladusaks oskamiseks kulub sadu tunde.",
+    "words": "Sõnad ja fraasid",
+    "noWords": "Veel pole. Pärast tundi märgib Harmony üles, mida õppisid, ja kordab seda järgmisel päeval.",
+    "counts": "Õpitud: {{total}}. Praegu harjutada: {{due}}. Püsib tõenäoliselt nädalaid: {{lasting}}.",
+    "due": "Praegu harjutada",
+    "forget": "Eemalda",
+    "forgetWord": "Eemalda: {{word}}",
+    "methods": "Tegevused",
+    "methodsLead": "Vali, mida soovid rohkem või vähem. Natuke jääb kõike, sest harjutada tuleb nii rääkimist, lugemist kui ka kirjutamist.",
+    "prefer": {
+      "more": "Rohkem",
+      "usual": "Tavaliselt",
+      "less": "Vähem"
+    },
+    "forgetAll": "Kustuta minu edenemine",
+    "sure": "See kustutab sinu {{language}} keele sõnad ja tasemed. Seda ei saa tagasi võtta. Sinu tunnid jäävad alles.",
+    "yes": "Kustuta",
+    "no": "Jäta alles"
+  },
+  "setup": {
+    "step": "{{step}}. samm, kokku {{total}}",
+    "back": "Tagasi",
+    "next": "Edasi",
+    "later": "Tee seda hiljem",
+    "skip": "Jäta seadistamine vahele",
+    "finish": "Alusta esimest tundi",
+    "ai": {
+      "title": "Ühenda tehisaru",
+      "lead": "Harmony vajab mõtlemiseks tehisaru. Lihtsaim viis on OpenRouter: logi sisse ja tasuta mudelid vastavad sulle iga päev. Või kasuta tehisaru, mis töötab selles arvutis.",
+      "ready": "Valmis. Harmony kasutab mudelit {{model}}."
+    },
+    "voice": {
+      "title": "Anna Harmonyle hääl",
+      "lead": "Nende allalaadimistega saad temaga rääkida. Võid allalaadimise ajal edasi minna või rääkimise asemel kirjutada."
+    },
+    "microphone": {
+      "title": "Proovi oma mikrofoni",
+      "lead": "Ütle paar sõna ükskõik kummas keeles ja vaata, mida Harmony kuuleb. Sinu häält ei salvestata kunagi.",
+      "start": "Proovi mikrofoni",
+      "heard": "Harmony kuulis: „{{text}}“",
+      "unclear": "Harmony ei saanud ühestki sõnast aru. Proovi uuesti, veidi mikrofonile lähemal.",
+      "downloading": "Harmony kuulmist laaditakse veel alla. Võid kohe alustada ja temaga rääkida, kui see on valmis.",
+      "missing": "Harmonyga rääkimiseks laadi alla tema kuulmine. Alati võid ka kirjutada."
+    }
+  },
+  "legal": {
+    "gateTitle": "Enne alustamist",
+    "gateLead": "Harmony on tasuta ja sinu tunnid jäävad sinu arvutisse. Palun loe, kuidas ta töötab ja millega nõustud.",
+    "changedTitle": "Midagi on muutunud",
+    "changedLead": "Nendest tekstidest on uus versioon. Mis muutus:",
+    "terms": "Kasutajaleping",
+    "privacy": "Privaatsuspoliitika",
+    "read": "Loe: {{name}}",
+    "back": "Tagasi",
+    "accept": "Olen vähemalt 16-aastane ning nõustun Kasutajalepingu ja Privaatsuspoliitikaga.",
+    "continue": "Jätka",
+    "binding": "Määrav on ingliskeelne tekst.",
+    "version": "Versiooni kuupäev: {{date}}",
+    "draft": "Mustand: jurist pole seda teksti veel üle vaadanud."
+  },
+  "about": {
+    "open": "Teave",
+    "title": "Teave Harmony kohta",
+    "version": "Versioon {{version}}",
+    "lead": "Harmony on tehisaruga keeleõpetaja, mille on loonud Quanhex LLC. Ta on tasuta ja avatud lähtekoodiga.",
+    "source": "Lähtekood",
+    "licenses": "Avatud lähtekoodi litsentsid",
+    "licensesLead": "Kõik, millest Harmony on tehtud, koos litsentsidega.",
+    "licensesFailed": "Loendit ei saa kuvada. See on ainult paigaldatud rakenduses.",
+    "delete": "Kustuta kõik",
+    "deleteLead": "Kustutab sellest arvutist sinu tunnid, sõnad, seaded, võtmed ja allalaaditud kõnemudelid. Seejärel Harmony sulgub ja käivitub uuesti.",
+    "deleteSure": "Kas kustutada kõik? Seda ei saa tagasi võtta.",
+    "deleteYes": "Kustuta kõik kohe",
+    "deleteNo": "Jäta alles"
+  },
+  "updates": {
+    "title": "Uuendused",
+    "automatic": "Otsi uut versiooni kord päevas",
+    "check": "Otsi kohe",
+    "restart": "Taaskäivita kohe",
+    "page": "Ava allalaadimisleht",
+    "later": "Hiljem",
+    "state": {
+      "not_installed": "See koopia töötab lähtekoodist, seega uuendusi ei otsita.",
+      "idle": "",
+      "checking": "Uue versiooni otsimine…",
+      "latest": "Sul on uusim versioon.",
+      "available": "Versioon {{version}} on väljas.",
+      "downloading": "Versiooni {{version}} allalaadimine…",
+      "ready": "Versioon {{version}} on valmis. See käivitub, kui Harmony uuesti avad.",
+      "failed": "See ei õnnestunud. Kontrolli internetiühendust ja proovi uuesti."
+    }
+  },
+  "system": {
+    "microphone": "Harmony kuulab, kui temaga räägid. Heli jääb sellesse arvutisse ja seda ei salvestata kunagi.",
+    "couldNotOpen": "Harmonyt ei õnnestunud avada. Palun paigalda ta uuesti.",
+    "notDeleted": "Mõnda faili ei õnnestunud kustutada. Kustuta need ise:"
+  },
+  "email": {
+    "title": "Sinu e-post",
+    "lead": "Võid jagada oma e-posti aadressi, et teaksime, kes Harmonyt kasutab. See pole kohustuslik.",
+    "label": "Sinu e-post",
+    "consent": "Jagan oma e-posti aadressi ettevõttega Quanhex LLC, et nad teaksid, kes Harmonyt kasutab. Nad võivad mulle aeg-ajalt olulistest uudistest e-kirju saata. Saan sellest igal ajal loobuda.",
+    "share": "Jaga minu e-posti",
+    "shared": "Jagasid sellest arvutist oma e-posti aadressi.",
+    "remove": "Võta e-post tagasi",
+    "removed": "Sinu e-posti aadress kustutati meie loendist.",
+    "problem": {
+      "invalid": "Kontrolli e-posti aadressi.",
+      "consent": "Märgi enne ruut, et teaksime, et oled nõus.",
+      "offline": "E-posti teenusega ei saa ühendust. Kontrolli internetiühendust.",
+      "rate_limited": "Liiga palju katseid. Oota minut ja proovi uuesti.",
+      "failed": "See ei õnnestunud. Proovi hiljem uuesti.",
+      "no_token": "See arvuti ei saa seda enam kustutada. Kirjuta aadressile carlos@quanhex.com ja me kustutame selle."
+    }
+  }
+}

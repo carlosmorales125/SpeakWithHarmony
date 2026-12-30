@@ -3,20 +3,19 @@
 // `licenses.json` with those, the packages shipped unbundled, and Electron.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, sep } from 'node:path';
+import { join } from 'node:path';
 import process from 'node:process';
 
 const LICENSE_FILE = /^(?:licen[cs]e|copying|ofl)(?:[.-].*)?$/i;
 
-/** The folder of the package a module comes from, or null for the app's own code. */
+/**
+ * The folder of the package a module comes from, or null for the app's own code. Vite writes `/`
+ * on every system, Windows included, and Node writes `\` there: both are read.
+ */
 export function packageOf(id) {
   const path = id.replace(/^\0/, '').replace(/\?.*$/, '');
-  const at = path.lastIndexOf(`node_modules${sep}`);
-  if (at === -1) return null;
-  const rest = path.slice(at + `node_modules${sep}`.length).split(sep);
-  const parts = rest[0]?.startsWith('@') ? 2 : 1;
-  if (rest.length < parts || rest[0] === '.pnpm') return null;
-  return path.slice(0, at + `node_modules${sep}`.length) + rest.slice(0, parts).join(sep);
+  const found = /^(.*[\\/]node_modules[\\/])(@[^\\/]+[\\/][^\\/]+|[^@.\\/][^\\/]*)[\\/]/.exec(path);
+  return found ? found[1] + found[2] : null;
 }
 
 /** A package's name, version, license and the text of its license file. */

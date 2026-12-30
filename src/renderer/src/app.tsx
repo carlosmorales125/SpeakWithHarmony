@@ -9,6 +9,7 @@ import { accepted, LegalGate } from '@/components/about/legal-gate';
 import { LanguageQuestion } from '@/components/language-question';
 import { Setup } from '@/components/setup/setup';
 import { StorageNotice } from '@/components/storage-notice';
+import { showIn } from '@/i18n';
 import { useSpeech } from '@/lib/use-speech';
 import questions from '@/locales/questions.json';
 
@@ -27,8 +28,9 @@ export function App() {
 
   useEffect(() => {
     Promise.all([window.api.settings.get(), window.api.app.status()]).then(
-      ([settings, { systemLanguage }]) => {
+      async ([settings, { systemLanguage }]) => {
         setSuggested(systemLanguage);
+        await showIn(settings.known_language ?? systemLanguage ?? 'en');
         setLanguages(settings);
       },
       () => setFailed(true),
@@ -38,8 +40,9 @@ export function App() {
   /** Shown only once it is saved, because main opens the lesson from the saved languages. */
   const save = (next: Partial<Saved>) => {
     window.api.settings.set(next).then(
-      (settings) => {
+      async (settings) => {
         setFailed(false);
+        await showIn(settings.known_language ?? suggested ?? 'en');
         setLanguages(settings);
       },
       () => setFailed(true),

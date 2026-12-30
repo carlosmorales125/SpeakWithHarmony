@@ -35,6 +35,10 @@ const api = {
     openLegalLink: (url: string) => invoke('app:openLegalLink', url),
     deleteEverything: () => invoke('app:deleteEverything'),
   },
+  email: {
+    share: (email: string) => invoke('email:share', { email }),
+    remove: () => invoke('email:remove'),
+  },
   updates: {
     status: () => invoke('updates:status'),
     check: () => invoke('updates:check'),

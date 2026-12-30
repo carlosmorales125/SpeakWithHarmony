@@ -1,4 +1,4 @@
-import { readFileSync, rmSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { totalmem } from 'node:os';
 import {
@@ -12,6 +12,7 @@ import {
   systemPreferences,
 } from 'electron';
 import { EXTERNAL_LINKS, ipcEvents, type IpcEvent, type IpcPayload } from '@shared/ipc-contract';
+import { EMAIL_API } from '@shared/email';
 import { legalLinks } from '@shared/legal';
 import { firstTaught } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
@@ -41,6 +42,9 @@ import { VoiceDownloads } from './voice/downloads';
 import { allowOnlyMicrophone, microphoneAllowed } from './voice/microphone-access';
 import { Voice } from './voice/voice';
 import { FakeUpdater } from './services/fake-updater';
+import { deleteEverything } from './services/delete-everything';
+import { EmailService } from './services/email-service';
+import { textsIn } from './services/texts';
 import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { createWindow, lockDownWebContents } from './window';
 import { workerEnvironment } from './worker-environment';
@@ -72,30 +76,13 @@ async function openInBrowser(url: string): Promise<void> {
   await shell.openExternal(url);
 }
 
+/** The computer's language, when Harmony speaks it. */
+const systemLanguage = () => firstTaught(app.getPreferredSystemLanguages());
+
 function fail(error: unknown): void {
   console.error(error);
-  dialog.showErrorBox('SpeakWithHarmony', 'Harmony could not open. Please install her again.');
+  dialog.showErrorBox('SpeakWithHarmony', textsIn(systemLanguage() ?? 'en').system.couldNotOpen);
   app.exit(1);
-}
-
-/** Everything Harmony wrote. Chromium's own files in the folder hold nothing about lessons. */
-const OWN_FILES = [
-  'harmony.db',
-  'harmony.db-wal',
-  'harmony.db-shm',
-  'secrets.bin',
-  'voice-models',
-  'window.json',
-  '.updaterId',
-];
-function deleteEverything(userData: string): void {
-  for (const name of OWN_FILES) {
-    try {
-      rmSync(join(userData, name), { recursive: true, force: true, maxRetries: 3 });
-    } catch {
-      console.error(`Could not delete ${name}`);
-    }
-  }
 }
 
 function createUpdates(
@@ -119,7 +106,7 @@ function createUpdates(
     installed: app.isPackaged || fake !== undefined,
     install: fake
       ? fake === 'install'
-      : canInstallUpdates({ platform: process.platform, macSigned: isMacSigned(), appImage }),
+      : canInstallUpdates({ platform: process.platform, signed: isSigned(), appImage }),
     // Nothing goes online before the agreement is accepted.
     automatic: () => settings.get().update_check && settings.get().legal_accepted !== null,
     now: Date.now,
@@ -132,10 +119,11 @@ function createUpdates(
   });
 }
 
-/** Set by electron-builder.config.mjs when the build has a Developer ID signature. */
-function isMacSigned(): boolean {
+/** Set by electron-builder.config.mjs when the build has a signature people's systems trust. */
+function isSigned(): boolean {
   const manifest = readFileSync(join(app.getAppPath(), 'package.json'), 'utf8');
-  return (JSON.parse(manifest) as { harmonyMacSigned?: boolean }).harmonyMacSigned === true;
+  const { harmonySigned } = JSON.parse(manifest) as { harmonySigned?: Record<string, boolean> };
+  return harmonySigned?.[process.platform] === true;
 }
 
 function openWindow(): void {
@@ -182,7 +170,8 @@ async function start(): Promise<void> {
     fetch,
     secrets,
     openBrowser: openInBrowser,
-    callbackPage,
+    callbackPage: (outcome) =>
+      callbackPage(outcome, settings.get().known_language ?? systemLanguage() ?? 'en'),
     onChange: refreshSecrets,
   });
   const local = new LocalModels({
@@ -259,7 +248,7 @@ async function start(): Promise<void> {
     storage: storage.state,
     encrypted: storage.encrypted,
     worker: worker.status,
-    systemLanguage: firstTaught(app.getPreferredSystemLanguages()),
+    systemLanguage: systemLanguage(),
   }));
   handle('settings:get', () => settings.get());
   handle('settings:set', (patch) => settings.update(patch));
@@ -318,6 +307,18 @@ async function start(): Promise<void> {
   handle('updates:check', () => updates.check());
   handle('updates:install', () => updates.install());
 
+  const email = new EmailService({
+    api: testAddress('HARMONY_EMAIL_URL') ?? EMAIL_API,
+    setShared: (email_shared) => settings.update({ email_shared }),
+    shared: () => settings.get().email_shared,
+    token: { get: () => secrets.emailToken, set: (token) => secrets.setEmailToken(token) },
+    fetch,
+  });
+  handle('email:share', ({ email: address }) =>
+    email.share({ email: address, language: settings.get().known_language ?? 'en' }),
+  );
+  handle('email:remove', () => email.remove());
+
   handle('app:openLegalLink', async (url) => {
     if (!legalLinks().includes(url)) throw new Error('Refused to open an address');
     await shell.openExternal(url);
@@ -340,7 +341,13 @@ async function start(): Promise<void> {
       stopped = true;
       storage.database?.close();
       if (deleting) {
-        deleteEverything(userData);
+        const left = deleteEverything(userData);
+        if (left.length > 0) {
+          const { notDeleted } = textsIn(
+            settings.get().known_language ?? systemLanguage() ?? 'en',
+          ).system;
+          dialog.showErrorBox('SpeakWithHarmony', `${notDeleted}\n\n${left.join('\n')}`);
+        }
         if (app.isPackaged) app.relaunch();
       }
       app.quit();

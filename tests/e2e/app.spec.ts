@@ -1,3 +1,5 @@
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import type { ChildProcess } from 'node:child_process';
 import {
   existsSync,
@@ -18,6 +20,7 @@ import {
   type ElectronApplication,
   type Page,
 } from '@playwright/test';
+import type english from '../../src/renderer/src/locales/en.json';
 import { PART_MODELS, VOICE_MODELS, type VoicePart } from '../../src/shared/voice';
 import { startModelServer } from '../fixtures/local-server';
 import { GOOD_KEY, startOpenRouterStub } from '../fixtures/openrouter-server';
@@ -115,6 +118,10 @@ async function acceptLegal(page: Page): Promise<void> {
   await page.getByRole('checkbox', { name: /at least 16 years old/ }).check();
   await page.getByRole('button', { name: 'Continue' }).click();
 }
+
+/** The interface's texts in a language. */
+const texts = (code: string) =>
+  JSON.parse(readFileSync(`src/renderer/src/locales/${code}.json`, 'utf8')) as typeof english;
 
 /** Answers both first questions the way a person does. */
 async function pickLanguages(page: Page): Promise<void> {
@@ -390,17 +397,27 @@ test('asks both questions once, in the language the learner speaks', async ({ la
   await page.getByRole('button', { name: 'Deutsch' }).click();
   await expect(page.getByRole('heading', { name: 'Was möchtest du lernen?' })).toBeFocused();
   await expect(page.getByRole('listitem')).toHaveCount(30);
-  await page.getByRole('button', { name: 'Back' }).click();
+  // Now the interface is in German too.
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await page.getByRole('button', { name: texts('de').languages.back }).click();
   await page.getByRole('button', { name: 'Español', exact: true }).click();
   await page.getByRole('button', { name: 'العربية' }).click();
-  await acceptLegal(page);
-  await page.getByRole('button', { name: 'Skip setup' }).click();
+  const es = texts('es');
+  await page.getByRole('checkbox', { name: es.legal.accept }).check();
+  await page.getByRole('button', { name: es.legal.continue }).click();
+  await page.getByRole('button', { name: es.setup.skip }).click();
   await expect(log(page)).toContainText('اسمي هارموني');
   await expect(log(page)).toContainText('Me alegra mucho que estés aquí.');
   await quit(first.app);
   const again = await launch();
-  await expect(again.page.getByLabel('Learning')).toHaveValue('ar');
-  await expect(again.page.getByLabel('I speak')).toHaveValue('es');
+  await expect(again.page.getByLabel(es.languages.learning)).toHaveValue('ar');
+  // Choosing another language to explain in turns the interface with it, right to left for Arabic.
+  await again.page.getByLabel(es.languages.learning).selectOption('de');
+  await again.page.getByLabel(es.languages.speak).selectOption('ar');
+  const ar = texts('ar');
+  await expect(again.page.getByRole('button', { name: ar.chat.new })).toBeVisible();
+  await expect(again.page.locator('html')).toHaveAttribute('dir', 'rtl');
+  expect(await axe(again.page)).toEqual([]);
 });
 
 test('switches languages, comes back to the lesson, and starts a new one', async ({ launch }) => {
@@ -658,7 +675,11 @@ test('shows what she is made with, looks for updates, and forgets everything', a
   launch,
   userData,
 }) => {
-  const { app, page, problems } = await launch({ HARMONY_FAKE_UPDATE: 'download' });
+  const emails = await startEmailStub();
+  const { app, page, problems } = await launch({
+    HARMONY_FAKE_UPDATE: 'download',
+    HARMONY_EMAIL_URL: emails.url,
+  });
   await pickLanguages(page);
   await page.getByRole('button', { name: 'About', exact: true }).click();
   const about = page.getByRole('dialog');
@@ -680,6 +701,18 @@ test('shows what she is made with, looks for updates, and forgets everything', a
   expect(refused).toBe(true);
   expect(problems).toEqual([]);
 
+  // Sharing an email needs a tick. Taking it back works from the same computer.
+  await about.getByRole('textbox', { name: 'Your email' }).fill('ana@example.com');
+  await about.getByRole('button', { name: 'Share my email' }).click();
+  await expect(about.getByRole('alert')).toHaveText(/Tick the box first/);
+  expect(emails.requests).toEqual([]);
+  await about.getByRole('checkbox', { name: /Share my email with Quanhex/ }).check();
+  await about.getByRole('button', { name: 'Share my email' }).click();
+  await about.getByRole('button', { name: 'Take my email back' }).click();
+  await expect(about.getByText('Your email was deleted from our list.')).toBeVisible();
+  expect(emails.requests).toEqual(['/signup', '/delete']);
+  await emails.close();
+
   expect(existsSync(join(userData, 'harmony.db'))).toBe(true);
   await about.getByRole('button', { name: 'Delete everything' }).click();
   const ended = new Promise((done) => processes.get(app)!.once('exit', done));
@@ -691,3 +724,20 @@ test('shows what she is made with, looks for updates, and forgets everything', a
   const again = await launch();
   await expect(again.page.getByRole('listitem')).toHaveCount(31);
 });
+
+/** The email API, without a database. */
+async function startEmailStub() {
+  const requests: string[] = [];
+  const server = createServer((request, response) => {
+    requests.push(request.url ?? '');
+    request.resume();
+    response.setHeader('content-type', 'application/json');
+    response.end(JSON.stringify({ token: 'a'.repeat(64), deleted: true }));
+  });
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  const { port } = server.address() as AddressInfo;
+  return {
+    ...{ requests, url: `http://127.0.0.1:${port}` },
+    close: () => new Promise((done) => server.close(done)),
+  };
+}

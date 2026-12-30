@@ -1,6 +1,11 @@
 # Cloudflare
 
-Status: planned, nothing created yet. The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's `worker/` folder, `site/` folder and Site workflow.
+Status on 2026-12-30:
+
+- **Live:** the email API (`harmony-email` at api.speakwithharmony.com), its database `harmony-signups`, and the Turnstile widget "SpeakWithHarmony Support". The site key is in the repository variable `SITE_TURNSTILE_SITE_KEY`, and the secret only in the Worker.
+- **Not created yet:** the Pages project, `harmony-www` and the main domain. They come when Carlos says the site may go live. The Site workflow also needs the two Cloudflare secrets on GitHub.
+
+The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's `worker/` folder, `site/` folder and Site workflow.
 
 ## What to create
 
@@ -23,7 +28,7 @@ Wrangler (checked in 4.177.0) has no command for DNS records or for attaching a 
 - Limit each IP address to 10 requests a minute. Use a rate limit `namespace_id` other than Alex's `1001`.
 - Allow browser calls only from `https://speakwithharmony.com`.
 
-People can share an email during setup, in Settings, or on the Support Harmony page. The consent box starts unticked and its wording is versioned. Skipping sends nothing, and the app works fully without an email or when the API is down.
+People can share an email in the app under About, or on the Support Harmony page. The consent box starts unticked and its wording is versioned. Skipping sends nothing, and the app works fully without an email or when the API is down.
 
 No emails are sent yet. Before the first: an email service, a postal address, an unsubscribe link, and a confirmation email.
 

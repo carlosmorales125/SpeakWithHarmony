@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, une tutrice de langues gratuite à qui tu peux parler",
+    "description": "Harmony est une tutrice de langues IA gratuite pour Windows, macOS et Linux. Parle-lui ou écris-lui dans 31 langues. Tes leçons restent sur ton ordinateur."
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "main": "Menu principal",
+    "download": "Télécharger",
+    "support": "Soutenir Harmony",
+    "language": "Langue"
+  },
+  "home": {
+    "title": "Une tutrice de langues gratuite à qui tu peux parler, face à face.",
+    "lead": "Harmony est une tutrice IA qui vit sur ton ordinateur. Parle-lui ou écris-lui : elle répond dans la langue que tu apprends, avec une traduction dans la tienne.",
+    "download": "Télécharger Harmony",
+    "systems": "Pour Windows, macOS et Linux. Gratuit, sans compte chez Harmony.",
+    "face": "Harmony, une femme peinte aux cheveux bruns, avec une couronne de roses, un voile prune et une auréole dorée",
+    "helpTitle": "Comment Harmony t’aide",
+    "talk": {
+      "title": "Une vraie conversation",
+      "text": "Elle parle, ses lèvres bougent, et elle écoute. Tu vois toujours ce qu’elle a entendu avant l’envoi, et tu peux aussi écrire."
+    },
+    "correct": {
+      "title": "Des corrections en douceur",
+      "text": "Quand quelque chose n’est pas juste, elle le redit correctement et te laisse continuer."
+    },
+    "remember": {
+      "title": "Des mots qui reviennent",
+      "text": "Après une leçon, elle note les mots que tu as rencontrés et te les ramène quand tu es sur le point de les oublier."
+    },
+    "vary": {
+      "title": "De quoi tout travailler",
+      "text": "Conversation, situations réelles, histoires, écriture et un peu de grammaire. Dis-lui ce que tu veux faire plus souvent."
+    },
+    "stepsTitle": "Du premier bonjour à ta première leçon",
+    "steps": {
+      "pick": "Choisis la langue que tu parles et celle que tu veux apprendre.",
+      "connect": "Connecte une IA : un compte OpenRouter gratuit, ou un modèle qui tourne sur ton ordinateur.",
+      "voice": "Télécharge sa voix et son écoute, ou écris simplement.",
+      "talk": "Dis bonjour. La prochaine fois, elle reprend là où vous en étiez."
+    },
+    "freeTitle": "Gratuite, et l’IA peut l’être aussi",
+    "freeText": "Pas de prix, pas d’abonnement, pas de publicité. Les modèles gratuits d’OpenRouter permettent environ 50 réponses par jour, et un modèle sur ton propre ordinateur n’a pas de limite. Si tu choisis un modèle payant, tu paies OpenRouter, pas nous.",
+    "privateTitle": "Tes leçons restent à toi",
+    "privateText": "Les leçons, les mots et les paramètres sont enregistrés sur ton ordinateur. Ta voix n’est jamais enregistrée ni envoyée où que ce soit. Ce que tu dis est transmis, sous forme de texte, à l’IA de ton choix. Avec un modèle sur ton propre ordinateur, rien n’en sort.",
+    "privateLink": "Lire la politique de confidentialité",
+    "languagesTitle": "31 langues",
+    "languagesText": "Tu peux apprendre chacune d’elles, et elle peut expliquer dans chacune d’elles.",
+    "honestTitle": "Ce qu’elle ne peut pas faire",
+    "honestText": "Harmony est une IA, et l’IA fait des erreurs. Les petits modèles en font plus. Elle peut mal t’entendre, surtout avec un accent. Son estimation de ton niveau n’est pas un certificat, et il faut des centaines d’heures pour parler couramment.",
+    "questionsTitle": "Questions",
+    "questions": {
+      "human": {
+        "q": "Harmony est-elle une vraie personne ?",
+        "a": "Non. Un modèle d’IA écrit ses mots, un ordinateur produit sa voix, et son visage est une illustration."
+      },
+      "offline": {
+        "q": "Fonctionne-t-elle sans internet ?",
+        "a": "Oui, si tu utilises un modèle sur ton propre ordinateur. Sa voix et son écoute fonctionnent toujours sur ton ordinateur, une fois téléchargées."
+      },
+      "computer": {
+        "q": "Quel ordinateur me faut-il ?",
+        "a": "Windows 10 ou plus récent, macOS 13 ou plus récent, ou un Linux 64 bits récent. Faire tourner l’IA sur ton propre ordinateur demande plus : 16 Go de mémoire ou plus, c’est un bon début."
+      },
+      "topics": {
+        "q": "De quoi puis-je parler ?",
+        "a": "De la vie quotidienne, de voyages, de travail, de loisirs et de bien d’autres choses. Elle s’en tient à l’apprentissage des langues : elle ne parle ni de sexe ni de drogue et n’aide pas à la violence ou au crime. Elle ne prend pas parti en religion ni en politique."
+      },
+      "age": {
+        "q": "Quel âge faut-il avoir ?",
+        "a": "Au moins 16 ans."
+      },
+      "code": {
+        "q": "Puis-je voir le code ?",
+        "a": "Oui. Harmony est open source, sous licence AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Télécharger Harmony",
+    "lead": "Gratuit pour Windows, macOS et Linux.",
+    "none": "La première version n’est pas encore sortie. Elle apparaîtra ici.",
+    "version": "Version {{version}} du {{date}}",
+    "yours": "Pour ton ordinateur",
+    "windows": "Windows",
+    "macArm": "Mac avec puce Apple (M1 ou plus récente)",
+    "macIntel": "Mac avec processeur Intel",
+    "deb": "Linux : Debian, Ubuntu et similaires",
+    "appImage": "Linux : AppImage",
+    "whichMac": "Tu ne sais pas quel Mac tu as ? Ouvre le menu Pomme, puis « À propos de ce Mac ».",
+    "warningTitle": "Si ton ordinateur affiche un avertissement",
+    "warningText": "Harmony n’est pas encore signée avec un certificat payant, donc Windows et macOS ne la reconnaissent pas. Télécharge-la uniquement depuis cette page.",
+    "warningWindows": "Windows : clique sur « Informations complémentaires », puis « Exécuter quand même ».",
+    "warningMac": "Mac : essaie d’ouvrir Harmony une fois. Ouvre ensuite Réglages Système, Confidentialité et sécurité, puis clique sur « Ouvrir quand même ».",
+    "checkTitle": "Vérifie ton téléchargement",
+    "checkText": "La page de chaque version indique une somme de contrôle (SHA-256) par fichier. Elle doit correspondre à celle du fichier téléchargé.",
+    "releases": "Toutes les versions sur GitHub"
+  },
+  "support": {
+    "title": "Soutenir Harmony",
+    "lead": "Harmony est gratuite, et toutes ses fonctions le restent. Si elle t’aide, tu peux laisser un pourboire.",
+    "custom": "Choisir un montant",
+    "note": "Tu paies sur la page de Stripe. Les pourboires sont volontaires, n’achètent aucune fonction, ne sont pas des dons au sens fiscal et ne sont pas remboursables, sauf si la loi l’exige.",
+    "emailTitle": "Dis bonjour par e-mail",
+    "emailLead": "Tu peux partager ton e-mail pour que nous sachions qui utilise Harmony. Ce n’est pas obligatoire.",
+    "email": "Ton e-mail",
+    "consent": "Partager mon e-mail avec Quanhex LLC, pour qu’ils sachent qui utilise Harmony. Ils peuvent m’écrire de temps en temps au sujet de mises à jour importantes. Je peux me désinscrire à tout moment.",
+    "share": "Partager mon e-mail",
+    "robot": "Cloudflare Turnstile vérifie que tu es une personne.",
+    "status": {
+      "sending": "Envoi…",
+      "shared": "Merci ! Ton e-mail a été partagé.",
+      "invalid": "Vérifie l’adresse e-mail.",
+      "consent": "Coche d’abord la case, pour que nous sachions que tu es d’accord.",
+      "robot": "La vérification que tu es une personne n’a pas abouti. Réessaie.",
+      "failed": "Ça n’a pas marché. Réessaie plus tard.",
+      "closed": "Le partage n’est pas encore ouvert."
+    },
+    "undo": "Pour faire supprimer ton e-mail, écris à {{email}}."
+  },
+  "legal": {
+    "terms": "Contrat d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "binding": "Seul le texte anglais fait foi.",
+    "version": "Version du {{date}}",
+    "draft": "Brouillon : aucun juriste n’a encore relu ce texte."
+  },
+  "footer": {
+    "label": "En savoir plus sur Harmony",
+    "code": "Code source",
+    "contact": "Contact",
+    "by": "Harmony est créée par Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "home": "Aller à la page d’accueil"
+  }
+}

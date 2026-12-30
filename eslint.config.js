@@ -11,6 +11,9 @@ export default defineConfig(
   globalIgnores([
     'out/',
     'dist/',
+    'site/dist/',
+    'site/.astro/',
+    '**/*.astro',
     'test-results/',
     'playwright-report/',
     'prototype/',
@@ -23,7 +26,7 @@ export default defineConfig(
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.web.json'],
+        project: ['./tsconfig.node.json', './tsconfig.web.json', './site/tsconfig.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },

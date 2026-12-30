@@ -1,0 +1,82 @@
+---
+import { EMAIL_CONSENT_VERSION } from '@shared/email';
+import Base from '../../layouts/Base.astro';
+import { translator } from '../../i18n';
+import { languagePaths } from '../../i18n/paths';
+import { API, CONTACT, TIPS, TURNSTILE_SITE_KEY } from '../../lib/config';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(Astro.props.code);
+const { t, code } = i18n;
+const dollars = new Intl.NumberFormat(code, {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+const names = ['sending', 'shared', 'invalid', 'consent', 'robot', 'failed'] as const;
+const messages = Object.fromEntries(names.map((name) => [name, t(`support.status.${name}`)]));
+---
+
+<Base i18n={i18n} path="/support" title={t('support.title')} description={t('support.lead')}>
+  <article class="wrap page">
+    <h1>{t('support.title')}</h1>
+    <p class="lead">{t('support.lead')}</p>
+    <ul class="tips">
+      {
+        TIPS.map(({ amount, url }) => (
+          <li>
+            <a class="button" href={url} rel="noopener">
+              {amount === null ? t('support.custom') : dollars.format(amount)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="soft">{t('support.note')}</p>
+
+    <h2>{t('support.emailTitle')}</h2>
+    <p>{t('support.emailLead')}</p>
+    {!TURNSTILE_SITE_KEY && <p class="note">{t('support.status.closed')}</p>}
+    {
+      TURNSTILE_SITE_KEY && (
+        <form
+          class="email-form"
+          novalidate
+          data-email-form
+          data-api={API}
+          data-consent-version={EMAIL_CONSENT_VERSION}
+          data-locale={code}
+          data-site-key={TURNSTILE_SITE_KEY}
+          data-messages={JSON.stringify(messages)}
+        >
+          <label for="email">{t('support.email')}</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            dir="ltr"
+            required
+            maxlength="254"
+            aria-describedby="email-status"
+          />
+          <p class="consent">
+            <input id="consent" name="consent" type="checkbox" required />
+            <label for="consent">{t('support.consent')}</label>
+          </p>
+          <div data-turnstile />
+          <button class="button" type="submit">
+            {t('support.share')}
+          </button>
+          <p id="email-status" role="status" />
+          <p class="soft">{t('support.robot')}</p>
+        </form>
+      )
+    }
+    <p class="soft">{t('support.undo', { email: CONTACT })}</p>
+  </article>
+  <script>
+    import { setUpEmailForm } from '../../components/email-form';
+    setUpEmailForm();
+  </script>
+</Base>

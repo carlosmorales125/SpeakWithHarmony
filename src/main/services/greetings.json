@@ -147,9 +147,9 @@
     "hello": "Sveiki! Mano vardas Harmony.",
     "name": "Koks jūsų vardas?",
     "welcome": "Labai džiaugiuosi, kad esate čia. Mokysimės kartu, jūsų tempu.",
-    "again": "Labas, malonu vėl tave matyti!",
+    "again": "Sveiki, malonu vėl jus matyti!",
     "recall": "Kaip pasakyti „{{meaning}}“?",
-    "today": "Kaip šiandien laikaisi?"
+    "today": "Kaip šiandien laikotės?"
   },
   "lv": {
     "hello": "Sveiki! Mani sauc Harmony.",

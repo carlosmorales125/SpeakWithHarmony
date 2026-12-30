@@ -1,0 +1,384 @@
+{
+  "face": {
+    "label": "Harmony, lukisan perempuan berambut cokelat dengan mahkota mawar, kerudung ungu tua, dan lingkaran cahaya emas",
+    "failed": "Wajah Harmony tidak bisa ditampilkan di komputer ini."
+  },
+  "storage": {
+    "locked": "Harmony belum bisa membuka kunci pelajaranmu yang tersimpan. Tidak ada yang dihapus, tetapi percakapan ini tidak akan disimpan. Buka kunci keychain atau keyring, lalu buka Harmony lagi.",
+    "error": "Harmony tidak bisa membuka pelajaranmu yang tersimpan. Tidak ada yang dihapus, tetapi percakapan ini tidak akan disimpan."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Terjadi masalah. Tutup Harmony, lalu buka lagi."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony sudah terhubung",
+      "message": "Kamu bisa menutup halaman ini dan kembali ke Harmony."
+    },
+    "denied": {
+      "title": "Harmony tidak terhubung",
+      "message": "Tidak ada yang berubah. Kamu bisa menutup halaman ini dan kembali ke Harmony."
+    }
+  },
+  "ai": {
+    "open": "Hubungkan AI",
+    "title": "AI Harmony",
+    "close": "Tutup",
+    "lead": "Harmony berpikir dengan AI pilihanmu. Gunakan AI online gratis, atau AI yang berjalan di komputermu.",
+    "loadError": "Terjadi masalah. Tutup ini, lalu coba lagi.",
+    "using": "Menggunakan {{model}}",
+    "none": "Belum ada AI yang terhubung.",
+    "localOnly": "Belum ada model yang siap di servermu sendiri. Harmony tidak akan online kecuali kamu memilih model online.",
+    "runs": {
+      "this_computer": "Yang kamu ketik tetap di komputer ini.",
+      "elsewhere": "Yang kamu ketik dikirim lewat internet ke perusahaan yang menjalankan model ini.",
+      "unknown": "Yang kamu ketik dikirim ke server yang kamu atur. Harmony tidak tahu apakah isinya keluar dari server itu."
+    },
+    "openRouter": {
+      "title": "Online, dengan OpenRouter",
+      "lead": "Masuk dengan akun gratis. Model gratis memberi sekitar 50 balasan sehari.",
+      "connect": "Masuk ke OpenRouter",
+      "waiting": "Selesaikan proses masuk di browser.",
+      "cancel": "Batal",
+      "connected": "Terhubung, dengan kunci berakhiran {{ending}}.",
+      "left": "Sisa balasan gratis hari ini: {{remaining}} dari {{limit}}.",
+      "notSaved": "Kunci dilupakan saat Harmony ditutup.",
+      "remove": "Putuskan",
+      "rememberWeak": "Tetap simpan kunci. Komputer ini tidak bisa melindunginya dengan baik.",
+      "noProtection": "Komputer ini tidak bisa melindungi kunci yang disimpan, jadi kamu perlu masuk lagi lain kali.",
+      "paste": "Gunakan kunci saja",
+      "key": "Kunci OpenRouter",
+      "save": "Simpan kunci",
+      "getKey": "Dapatkan kunci",
+      "privacy": "Pengaturan privasi OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter tidak menerima kunci ini.",
+        "offline": "OpenRouter tidak bisa dihubungi. Periksa koneksi internetmu.",
+        "service": "OpenRouter sedang bermasalah. Coba lagi nanti.",
+        "denied": "OpenRouter tidak diberi izin. Tidak ada yang berubah.",
+        "timeout": "Proses masuk terlalu lama. Coba lagi.",
+        "cancelled": "Proses masuk dibatalkan.",
+        "browser": "Browser tidak bisa dibuka. Gunakan kunci saja."
+      }
+    },
+    "local": {
+      "title": "Di komputer ini",
+      "lead": "Privat, tanpa batas harian. Kamu perlu Ollama atau LM Studio yang sudah berisi model.",
+      "other": "Atur sendiri",
+      "found": "{{name}} sedang berjalan di komputer ini.",
+      "use": "Gunakan {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Server lain"
+      },
+      "address": "Alamat",
+      "key": "Kunci, jika perlu",
+      "keySaved": "Kunci sudah tersimpan. Biarkan kosong untuk tetap memakainya.",
+      "save": "Hubungkan",
+      "off": "Berhenti memakai",
+      "get": "Dapatkan {{name}}",
+      "state": {
+        "running": "Terhubung.",
+        "empty": "Sudah berjalan, tetapi belum ada modelnya. Unduh model di sana, lalu hubungkan lagi.",
+        "not_running": "Tidak ada jawaban dari alamat ini. Buka programnya, lalu coba lagi.",
+        "needs_key": "Server ini memerlukan kunci.",
+        "not_recognized": "Ada jawaban dari alamat ini, tetapi bukan dari program yang kamu pilih."
+      },
+      "problem": {
+        "invalid": "Harmony tidak bisa memakai alamat ini.",
+        "needs_https": "Server di internet memerlukan alamat yang diawali https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Cari model",
+      "automatic": "Biarkan Harmony memilih",
+      "shown": "Menampilkan {{shown}} dari {{total}}. Cari untuk melihat yang lain.",
+      "offline": "Daftar OpenRouter sedang tidak bisa dimuat.",
+      "free": "Gratis",
+      "local": "Di servermu sendiri, tanpa biaya",
+      "cost": "Sekitar {{cost}} untuk 100 balasan",
+      "problem": {
+        "small_context": "Model ini tidak bisa mengingat seluruh percakapan.",
+        "too_big": "Model ini mungkin terlalu besar untuk memori komputer ini.",
+        "sends_out": "Model ini mengirim yang kamu ketik ke internet."
+      }
+    },
+    "settings": "Pengaturan AI"
+  },
+  "languages": {
+    "back": "Kembali",
+    "speak": "Bahasaku",
+    "learning": "Yang kupelajari"
+  },
+  "chat": {
+    "label": "Percakapan",
+    "new": "Pelajaran baru",
+    "message": "Pesanmu",
+    "placeholder": "Tulis ke Harmony",
+    "send": "Kirim",
+    "stop": "Berhenti",
+    "thinking": "Harmony sedang berpikir…",
+    "retry": "Coba lagi",
+    "error": "Tidak berhasil. Silakan coba lagi.",
+    "connect": "Harmony perlu AI untuk menjawabmu. Hubungkan AI gratis, atau AI yang berjalan di komputermu.",
+    "noLocal": "Belum ada model yang siap di servermu sendiri. Buka program itu, atau pilih AI lain.",
+    "problem": {
+      "no_model": "Harmony belum punya AI untuk menjawab. Pesanmu sudah disimpan.",
+      "bad_key": "OpenRouter atau servermu tidak menerima kuncinya. Hubungkan lagi di Pengaturan AI.",
+      "no_credits": "Akun OpenRouter-mu tidak punya kredit untuk model ini. Pilih yang gratis di Pengaturan AI.",
+      "model_missing": "Model ini tidak tersedia lagi. Pilih yang lain di Pengaturan AI.",
+      "data_policy": "Pengaturan privasi OpenRouter-mu tidak mengizinkan model ini. Ubah pengaturannya, atau pilih model lain.",
+      "timeout": "AI terlalu lama menjawab.",
+      "rate_limited": "Terlalu banyak pesan sekaligus. Tunggu satu menit, lalu coba lagi.",
+      "daily_limit": "Balasan gratis hari ini sudah habis. Coba lagi besok, atau pilih model di komputermu.",
+      "prompt_too_long": "Pesan ini terlalu panjang untuk modelnya. Kirim dalam bagian yang lebih pendek.",
+      "service": "Layanan AI sedang bermasalah. Coba lagi nanti.",
+      "refused": "AI tidak mau menjawab pesan ini. Kalau kamu dalam bahaya, hubungi layanan darurat setempat.",
+      "offline": "AI tidak bisa dihubungi. Periksa koneksi internetmu.",
+      "local_offline": "AI di servermu sendiri tidak menjawab. Buka program itu, lalu coba lagi.",
+      "bad_answer": "Balasan AI tidak bisa digunakan.",
+      "stopped": "Kamu menghentikan Harmony di sini.",
+      "interrupted": "Harmony terputus sebelum selesai.",
+      "unknown": "Terjadi masalah saat Harmony menjawab."
+    }
+  },
+  "voice": {
+    "settings": "Pengaturan suara",
+    "title": "Suara Harmony",
+    "lead": "Harmony berbicara dan mendengarkan di komputermu. Ini berfungsi tanpa internet, dan suaramu tidak pernah disimpan atau dikirim ke mana pun.",
+    "talk": "Bicara",
+    "stopListening": "Berhenti mendengarkan",
+    "starting": "Bersiap mendengarkan…",
+    "listening": "Harmony sedang mendengarkan. Katakan sesuatu.",
+    "hearing": {
+      "title": "Mendengarkan",
+      "lead": "Diperlukan untuk berbicara dengan Harmony. Dia bisa salah dengar, terutama kalau ada aksen, jadi kamu selalu melihat apa yang dia dengar."
+    },
+    "heard": "Ini yang didengar Harmony. Klik untuk mengubahnya, atau tunggu sampai terkirim.",
+    "level": "Volume suaramu",
+    "offer": {
+      "text": "Harmony bisa berbicara dengan suara. Suaranya bisa diunduh gratis.",
+      "open": "Dapatkan suaranya",
+      "no": "Teks saja"
+    },
+    "speaking": {
+      "title": "Berbicara",
+      "lead": "Satu suara untuk semua 31 bahasa.",
+      "on": "Bicara dengan suara",
+      "slow": "Bicara pelan-pelan",
+      "which": "Suara yang mana?",
+      "name": "Suara {{number}}",
+      "listen": "Putar",
+      "play": "Putar {{name}}"
+    },
+    "download": {
+      "start": "Unduh ({{size}})",
+      "continue": "Lanjutkan unduhan ({{size}})",
+      "stop": "Jeda",
+      "remove": "Hapus dari komputer ini ({{size}})",
+      "progress": "{{received}} dari {{size}}",
+      "problem": {
+        "failed": "Unduhan terhenti. Periksa koneksi internetmu, lalu lanjutkan.",
+        "damaged": "Ada file yang rusak saat diterima dan sudah dihapus. Coba lagi.",
+        "no_space": "Ruang kosong di komputer ini tidak cukup."
+      }
+    },
+    "problem": {
+      "denied": "Harmony tidak diizinkan memakai mikrofon. Izinkan untuk SpeakWithHarmony di pengaturan privasi komputermu, lalu coba lagi.",
+      "no_device": "Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu coba lagi.",
+      "failed": "Harmony sedang tidak bisa mendengarkan. Coba lagi, atau ketik saja."
+    },
+    "hears": "Harmony mendengarmu…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "Yang dipakai komputermu"
+    }
+  },
+  "teaching": {
+    "change": "Lakukan yang lain",
+    "goal": {
+      "speaking": "Berbicara",
+      "reading": "Membaca",
+      "writing": "Menulis",
+      "words_and_grammar": "Kata dan tata bahasa"
+    },
+    "reason": {
+      "start": "untuk mengenalmu",
+      "balance": "agar berbicara, membaca, dan menulis tetap seimbang",
+      "due": "karena sudah waktunya mengulang kata-kata sebelumnya",
+      "liked": "karena kamu menyukainya",
+      "works": "karena kamu mengingat lebih banyak setelahnya",
+      "variety": "untuk mencoba sesuatu yang berbeda",
+      "asked": "karena kamu ingin yang lain"
+    },
+    "method": {
+      "conversation": {
+        "name": "Percakapan",
+        "about": "Bicarakan sesuatu yang penting bagimu."
+      },
+      "tasks": {
+        "name": "Situasi nyata",
+        "about": "Mainkan sebuah adegan, misalnya memesan makan malam."
+      },
+      "shadowing": {
+        "name": "Bicara bersama",
+        "about": "Ucapkan frasa bersama Harmony. Perlu mikrofon."
+      },
+      "retelling": {
+        "name": "Bercerita ulang",
+        "about": "Ceritakan kisah yang sama tiga kali, makin lama makin cepat. Perlu mikrofon."
+      },
+      "stories": {
+        "name": "Cerita mudah",
+        "about": "Baca dan dengarkan cerita pendek, lalu jawab pertanyaan tentangnya."
+      },
+      "writing": {
+        "name": "Menulis",
+        "about": "Tulis sesuatu yang singkat, lalu perbaiki."
+      },
+      "recall": {
+        "name": "Mengingat",
+        "about": "Ingat kembali kata-kata tepat sebelum kamu lupa."
+      },
+      "explanation": {
+        "name": "Sedikit tata bahasa",
+        "about": "Satu aturan, dua contoh, lalu kamu memakainya."
+      }
+    }
+  },
+  "progress": {
+    "open": "Kemajuan",
+    "title": "Bahasa {{language}} kamu",
+    "lead": "Harmony menyimpan ini di komputermu dan memakainya untuk merencanakan pelajaranmu. AI-mu melihat tingkatmu dan kata-kata yang sedang kamu latih.",
+    "levels": "Tingkat",
+    "skill": {
+      "speaking": "Berbicara",
+      "listening": "Mendengarkan",
+      "reading": "Membaca",
+      "writing": "Menulis"
+    },
+    "unknown": "Belum ada",
+    "estimate": "Ini perkiraan Harmony, dari A1 (pemula) sampai C2 (mahir). Dia bisa salah. Hanya ujian resmi yang bisa mengesahkan tingkat bahasa.",
+    "time": "Kamu sudah belajar sekitar {{hours}} jam.",
+    "path": "Penutur bahasa Inggris di kelas penuh waktu perlu sekitar {{hours}} jam untuk bisa bekerja dalam bahasa {{language}}.",
+    "pathAny": "Untuk menjadi fasih, perlu ratusan jam.",
+    "words": "Kata dan frasa",
+    "noWords": "Belum ada. Setelah pelajaran, Harmony mencatat yang kamu pelajari dan mengulangnya keesokan hari.",
+    "counts": "Dipelajari: {{total}}. Perlu dilatih sekarang: {{due}}. Mungkin diingat berminggu-minggu: {{lasting}}.",
+    "due": "Perlu dilatih sekarang",
+    "forget": "Hapus",
+    "forgetWord": "Hapus {{word}}",
+    "methods": "Kegiatan",
+    "methodsLead": "Pilih yang ingin kamu perbanyak atau kurangi. Semuanya tetap ada sedikit, karena berbicara, membaca, dan menulis sama-sama perlu latihan.",
+    "prefer": {
+      "more": "Lebih banyak",
+      "usual": "Biasa",
+      "less": "Lebih sedikit"
+    },
+    "forgetAll": "Hapus kemajuanku",
+    "sure": "Ini menghapus kata-kata dan tingkatmu dalam bahasa {{language}}. Tidak bisa dibatalkan. Pelajaranmu tetap ada.",
+    "yes": "Hapus",
+    "no": "Simpan"
+  },
+  "setup": {
+    "step": "Langkah {{step}} dari {{total}}",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "later": "Lakukan nanti",
+    "skip": "Lewati penyiapan",
+    "finish": "Mulai pelajaran pertamaku",
+    "ai": {
+      "title": "Hubungkan AI",
+      "lead": "Harmony perlu AI untuk berpikir. OpenRouter adalah cara termudah: masuk, lalu model gratis menjawabmu setiap hari. Atau gunakan AI yang berjalan di komputer ini.",
+      "ready": "Siap. Harmony akan menggunakan {{model}}."
+    },
+    "voice": {
+      "title": "Beri Harmony suara",
+      "lead": "Dengan unduhan ini, kamu bisa berbicara dengannya. Kamu bisa lanjut selagi mengunduh, atau mengetik saja."
+    },
+    "microphone": {
+      "title": "Uji mikrofonmu",
+      "lead": "Ucapkan beberapa kata dalam salah satu dari kedua bahasa dan lihat apa yang didengar Harmony. Suaramu tidak pernah disimpan.",
+      "start": "Uji mikrofonku",
+      "heard": "Harmony mendengar: “{{text}}”",
+      "unclear": "Harmony tidak bisa menangkap kata apa pun. Coba lagi, sedikit lebih dekat ke mikrofon.",
+      "downloading": "Pendengaran Harmony masih diunduh. Kamu bisa mulai sekarang dan berbicara dengannya setelah siap.",
+      "missing": "Untuk berbicara dengan Harmony, unduh pendengarannya. Kamu selalu bisa mengetik."
+    }
+  },
+  "legal": {
+    "gateTitle": "Sebelum mulai",
+    "gateLead": "Harmony gratis, dan pelajaranmu tetap di komputermu. Silakan baca cara kerjanya dan apa yang kamu setujui.",
+    "changedTitle": "Ada yang berubah",
+    "changedLead": "Ada versi baru dari teks-teks ini. Yang berubah:",
+    "terms": "Perjanjian Pengguna",
+    "privacy": "Kebijakan Privasi",
+    "read": "Baca {{name}}",
+    "back": "Kembali",
+    "accept": "Aku berusia minimal 16 tahun, dan aku menyetujui Perjanjian Pengguna dan Kebijakan Privasi.",
+    "continue": "Lanjutkan",
+    "binding": "Yang berlaku adalah teks bahasa Inggris.",
+    "version": "Versi {{date}}",
+    "draft": "Draf: teks ini belum ditinjau pengacara."
+  },
+  "about": {
+    "open": "Tentang",
+    "title": "Tentang Harmony",
+    "version": "Versi {{version}}",
+    "lead": "Harmony adalah tutor AI dari Quanhex LLC, gratis dan bersumber terbuka.",
+    "source": "Kode sumber",
+    "licenses": "Lisensi sumber terbuka",
+    "licensesLead": "Semua yang dipakai untuk membuat Harmony, beserta lisensinya.",
+    "licensesFailed": "Daftar tidak bisa ditampilkan. Daftar ini hanya ada di aplikasi yang terpasang.",
+    "delete": "Hapus semuanya",
+    "deleteLead": "Menghapus pelajaran, kata, pengaturan, kunci, dan model suara yang diunduh dari komputer ini. Setelah itu Harmony ditutup dan dimulai lagi.",
+    "deleteSure": "Hapus semuanya? Tidak bisa dibatalkan.",
+    "deleteYes": "Hapus semuanya sekarang",
+    "deleteNo": "Simpan"
+  },
+  "updates": {
+    "title": "Pembaruan",
+    "automatic": "Cari versi baru sekali sehari",
+    "check": "Cari sekarang",
+    "restart": "Mulai ulang sekarang",
+    "page": "Buka halaman unduhan",
+    "later": "Nanti",
+    "state": {
+      "not_installed": "Salinan ini berjalan dari kode sumber, jadi tidak mencari pembaruan.",
+      "idle": "",
+      "checking": "Mencari versi baru…",
+      "latest": "Kamu sudah memakai versi terbaru.",
+      "available": "Versi {{version}} sudah tersedia.",
+      "downloading": "Mengunduh versi {{version}}…",
+      "ready": "Versi {{version}} sudah siap. Versi ini dipakai saat kamu membuka Harmony lagi.",
+      "failed": "Tidak berhasil. Periksa koneksi internetmu, lalu coba lagi."
+    }
+  },
+  "system": {
+    "microphone": "Harmony mendengarkan saat kamu berbicara dengannya. Suaramu tetap di komputer ini dan tidak pernah disimpan.",
+    "couldNotOpen": "Harmony tidak bisa dibuka. Silakan pasang lagi.",
+    "notDeleted": "Beberapa file tidak bisa dihapus. Hapus sendiri file ini:"
+  },
+  "email": {
+    "title": "Emailmu",
+    "lead": "Kamu bisa membagikan emailmu agar kami tahu siapa yang memakai Harmony. Ini tidak wajib.",
+    "label": "Emailmu",
+    "consent": "Bagikan emailku kepada Quanhex LLC, agar mereka tahu siapa yang memakai Harmony. Mereka mungkin sesekali mengirimiku email tentang kabar penting. Aku bisa berhenti kapan saja.",
+    "share": "Bagikan emailku",
+    "shared": "Kamu sudah membagikan emailmu dari komputer ini.",
+    "remove": "Tarik kembali emailku",
+    "removed": "Emailmu sudah dihapus dari daftar kami.",
+    "problem": {
+      "invalid": "Periksa alamat emailnya.",
+      "consent": "Centang kotaknya dulu, agar kami tahu kamu setuju.",
+      "offline": "Layanan email tidak bisa dihubungi. Periksa koneksi internetmu.",
+      "rate_limited": "Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.",
+      "failed": "Tidak berhasil. Coba lagi nanti.",
+      "no_token": "Komputer ini tidak bisa menghapusnya lagi. Tulis ke carlos@quanhex.com dan kami akan menghapusnya."
+    }
+  }
+}

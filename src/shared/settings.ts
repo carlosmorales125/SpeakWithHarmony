@@ -34,6 +34,8 @@ export const settingsSchema = z.strictObject({
   legal_accepted: z.strictObject({ terms: z.string(), privacy: z.string() }).nullable(),
   /** Look for new versions at the start and once a day. */
   update_check: z.boolean(),
+  /** An email address was shared from this computer. The address itself isn't kept. */
+  email_shared: z.boolean(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type SettingKey = keyof Settings;
@@ -53,6 +55,7 @@ export const settingsPatchSchema = z.strictObject({
   setup_done: settingsSchema.shape.setup_done.exactOptional(),
   legal_accepted: settingsSchema.shape.legal_accepted.exactOptional(),
   update_check: settingsSchema.shape.update_check.exactOptional(),
+  email_shared: settingsSchema.shape.email_shared.exactOptional(),
 });
 
 /** What the window may change itself. The server's address goes through `models:setLocalServer`. */
@@ -72,4 +75,5 @@ export const DEFAULT_SETTINGS: Settings = {
   setup_done: false,
   legal_accepted: null,
   update_check: true,
+  email_shared: false,
 };

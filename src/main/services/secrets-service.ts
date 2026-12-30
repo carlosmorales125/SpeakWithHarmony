@@ -19,6 +19,8 @@ const contentsSchema = z.object({
     .string()
     .regex(/^[0-9a-f]{64}$/)
     .optional(),
+  /** Proves to the email API that an address was shared from this computer. */
+  emailToken: z.string().min(1).optional(),
 });
 type Contents = z.infer<typeof contentsSchema>;
 type SecretName = keyof Contents;
@@ -107,6 +109,14 @@ export class SecretsService {
   /** Saved only where the system can protect it well. */
   async setLocalServerKey(key: LocalServerKey | null): Promise<void> {
     await this.set('localServerKey', key, this.protection === 'strong');
+  }
+
+  get emailToken(): string | null {
+    return this.current.emailToken ?? null;
+  }
+
+  async setEmailToken(token: string | null): Promise<void> {
+    await this.set('emailToken', token, this.protection !== 'none');
   }
 
   private set<N extends SecretName>(

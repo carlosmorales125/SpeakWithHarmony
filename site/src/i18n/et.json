@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, tasuta keeleõpetaja, kellega saad rääkida",
+    "description": "Harmony on tasuta tehisaruga keeleõpetaja Windowsile, macOS-ile ja Linuxile. Räägi temaga või kirjuta talle 31 keeles. Sinu tunnid jäävad sinu arvutisse."
+  },
+  "nav": {
+    "skip": "Liigu sisu juurde",
+    "main": "Peamenüü",
+    "download": "Laadi alla",
+    "support": "Toeta Harmonyt",
+    "language": "Keel"
+  },
+  "home": {
+    "title": "Tasuta keeleõpetaja, kellega saad silmast silma rääkida.",
+    "lead": "Harmony on tehisaruga õpetaja, kes elab sinu arvutis. Räägi temaga või kirjuta talle ja ta vastab keeles, mida õpid, koos tõlkega sinu keelde.",
+    "download": "Laadi Harmony alla",
+    "systems": "Windowsile, macOS-ile ja Linuxile. Tasuta ja ilma Harmony kontota.",
+    "face": "Harmony: maalitud naine pruunide juuste, roosipärja, ploomikarva loori ja kuldse oreooliga",
+    "helpTitle": "Kuidas Harmony aitab",
+    "talk": {
+      "title": "Päris vestlus",
+      "text": "Ta räägib, tema huuled liiguvad ja ta kuulab. Enne saatmist näed alati, mida ta kuulis, ja võid ka kirjutada."
+    },
+    "correct": {
+      "title": "Leebed parandused",
+      "text": "Kui midagi pole õige, ütleb ta seda õigesti ja laseb sul jätkata."
+    },
+    "remember": {
+      "title": "Sõnad, mis tulevad tagasi",
+      "text": "Pärast tundi märgib ta üles sõnad, millega kokku puutusid, ja kordab neid, kui hakkad neid unustama."
+    },
+    "vary": {
+      "title": "Midagi iga oskuse jaoks",
+      "text": "Vestlused, olukorrad elust, lood, kirjutamine ja natuke grammatikat. Ütle talle, mida soovid rohkem."
+    },
+    "stepsTitle": "Tervitusest esimese tunnini",
+    "steps": {
+      "pick": "Vali keel, mida räägid, ja keel, mida tahad õppida.",
+      "connect": "Ühenda tehisaru: tasuta OpenRouteri konto või mudel, mis töötab sinu arvutis.",
+      "voice": "Laadi alla tema hääl ja kuulmine või lihtsalt kirjuta.",
+      "talk": "Ütle tere. Järgmisel korral jätkab ta sealt, kus pooleli jäite."
+    },
+    "freeTitle": "Tasuta, ja ka tehisaru võib olla tasuta",
+    "freeText": "Ei hinda, tellimust ega reklaame. OpenRouteri tasuta mudelid annavad umbes 50 vastust päevas ja sinu enda arvutis oleval mudelil piirangut pole. Kui valid tasulise mudeli, maksad OpenRouterile, mitte meile.",
+    "privateTitle": "Sinu tunnid jäävad sinule",
+    "privateText": "Tunnid, sõnad ja seaded salvestatakse sinu arvutisse. Sinu häält ei salvestata ega saadeta kunagi kuhugi. See, mida ütled, läheb tekstina sinu valitud tehisarule. Kui mudel on sinu enda arvutis, ei lahku see sealt kunagi.",
+    "privateLink": "Loe privaatsuspoliitikat",
+    "languagesTitle": "31 keelt",
+    "languagesText": "Võid õppida neist ükskõik millist ja ta oskab selgitada neist igaühes.",
+    "honestTitle": "Mida ta ei suuda",
+    "honestText": "Harmony on tehisaru ja tehisaru teeb vigu. Väikesed mudelid teevad neid rohkem. Ta võib sind valesti kuulda, eriti aktsendi puhul. Tema hinnang sinu tasemele pole tunnistus ning keele ladusaks oskamiseks kulub sadu tunde.",
+    "questionsTitle": "Küsimused",
+    "questions": {
+      "human": {
+        "q": "Kas Harmony on päris inimene?",
+        "a": "Ei. Tema sõnad kirjutab tehisaru mudel, tema hääle loob arvuti ja tema nägu on kunstiteos."
+      },
+      "offline": {
+        "q": "Kas ta töötab ilma internetita?",
+        "a": "Jah, kui kasutad mudelit oma arvutis. Tema hääl ja kuulmine töötavad pärast allalaadimist alati sinu arvutis."
+      },
+      "computer": {
+        "q": "Millist arvutit mul vaja on?",
+        "a": "Windows 10 või uuem, macOS 13 või uuem või hiljutine 64-bitine Linux. Tehisaru käitamine oma arvutis nõuab rohkem: 16 GB või rohkem mälu on hea algus."
+      },
+      "topics": {
+        "q": "Millest ma rääkida saan?",
+        "a": "Igapäevaelust, reisimisest, tööst, hobidest ja paljust muust. Ta jääb keeleõppe juurde, ei räägi seksist ega uimastitest ega aita vägivalla või kuritegudega. Usu- ja poliitikaküsimustes ei vali ta poolt."
+      },
+      "age": {
+        "q": "Kui vana ma pean olema?",
+        "a": "Vähemalt 16-aastane."
+      },
+      "code": {
+        "q": "Kas ma saan koodi näha?",
+        "a": "Jah. Harmony on avatud lähtekoodiga, litsentsi AGPL-3.0 alusel."
+      }
+    }
+  },
+  "download": {
+    "title": "Laadi Harmony alla",
+    "lead": "Tasuta Windowsile, macOS-ile ja Linuxile.",
+    "none": "Esimene versioon pole veel ilmunud. See ilmub siia.",
+    "version": "Versioon {{version}}, {{date}}",
+    "yours": "Sinu arvutile",
+    "windows": "Windows",
+    "macArm": "Mac Apple’i kiibiga (M1 või uuem)",
+    "macIntel": "Mac Inteli protsessoriga",
+    "deb": "Linux: Debian, Ubuntu ja sarnased",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Kas sa ei tea, milline Mac sul on? Ava Apple’i menüü ja siis „About This Mac“.",
+    "warningTitle": "Kui arvuti sind hoiatab",
+    "warningText": "Harmonyt pole veel tasulise sertifikaadiga digitaalselt allkirjastatud, seega Windows ja macOS ei tunne teda ära. Laadi ta alla ainult sellelt lehelt.",
+    "warningWindows": "Windows: klõpsa „Lisateave“ ja seejärel „Käivita ikka“.",
+    "warningMac": "Mac: proovi Harmonyt üks kord avada. Seejärel ava „System Settings“, „Privacy & Security“ ja klõpsa „Open Anyway“.",
+    "checkTitle": "Kontrolli allalaaditud faili",
+    "checkText": "Väljalaske lehel on iga faili kontrollsumma (SHA-256). See peab ühtima sinu allalaaditud faili omaga.",
+    "releases": "Kõik versioonid GitHubis"
+  },
+  "support": {
+    "title": "Toeta Harmonyt",
+    "lead": "Harmony on tasuta ja kõik funktsioonid jäävad tasuta. Kui temast on sulle abi, võid jätta jootraha.",
+    "custom": "Vali summa",
+    "note": "Maksad Stripe’i lehel. Jootraha on vabatahtlik, selle eest ei saa lisafunktsioone, see pole maksustamise mõttes annetus ja seda ei tagastata, kui seadus seda ei nõua.",
+    "emailTitle": "Ütle tere e-postiga",
+    "emailLead": "Võid jagada oma e-posti aadressi, et teaksime, kes Harmonyt kasutab. See pole kohustuslik.",
+    "email": "Sinu e-post",
+    "consent": "Jagan oma e-posti aadressi ettevõttega Quanhex LLC, et nad teaksid, kes Harmonyt kasutab. Nad võivad mulle aeg-ajalt olulistest uudistest e-kirju saata. Saan sellest igal ajal loobuda.",
+    "share": "Jaga minu e-posti",
+    "robot": "Cloudflare Turnstile kontrollib, kas oled inimene.",
+    "status": {
+      "sending": "Saatmine…",
+      "shared": "Aitäh! Sinu e-posti aadress on jagatud.",
+      "invalid": "Kontrolli e-posti aadressi.",
+      "consent": "Märgi enne ruut, et teaksime, et oled nõus.",
+      "robot": "Kontroll, kas oled inimene, jäi pooleli. Proovi uuesti.",
+      "failed": "See ei õnnestunud. Proovi hiljem uuesti.",
+      "closed": "Jagamine pole veel avatud."
+    },
+    "undo": "Kui soovid oma e-posti aadressi kustutada, kirjuta aadressile {{email}}."
+  },
+  "legal": {
+    "terms": "Kasutajaleping",
+    "privacy": "Privaatsuspoliitika",
+    "binding": "Määrav on ingliskeelne tekst.",
+    "version": "Versiooni kuupäev: {{date}}",
+    "draft": "Mustand: jurist pole seda teksti veel üle vaadanud."
+  },
+  "footer": {
+    "label": "Rohkem Harmonyst",
+    "code": "Lähtekood",
+    "contact": "Kontakt",
+    "by": "Harmony on loonud Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Seda lehte pole olemas",
+    "home": "Mine avalehele"
+  }
+}

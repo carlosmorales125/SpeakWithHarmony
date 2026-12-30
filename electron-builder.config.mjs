@@ -6,6 +6,7 @@
 //   sign; APPLE_API_KEY (path to the .p8 file), APPLE_API_KEY_ID and APPLE_API_ISSUER notarize.
 // Windows: Azure Trusted Signing with the variables in AZURE.
 import process from 'node:process';
+import { translateMicrophoneQuestion } from './scripts/lib/mac-texts.mjs';
 import { checkPackage } from './scripts/lib/package-contents.mjs';
 
 /** What goes into the app's archive: of SQLite, only what it needs at run time. */
@@ -46,8 +47,8 @@ export function builderConfig(env = process.env) {
     copyright: 'Copyright © 2026 Quanhex LLC',
     artifactName: '${productName}-${version}-${os}-${arch}.${ext}',
     directories: { output: 'dist', buildResources: 'build' },
-    // Read by the app: only a signed copy can install updates on macOS.
-    extraMetadata: { harmonyMacSigned: macSigned },
+    // Read by the app: on these systems only a signed copy installs updates itself.
+    extraMetadata: { harmonySigned: { darwin: macSigned, win32: azure } },
     publish: [
       {
         ...{ provider: 'github', owner: 'carlosmorales125', repo: 'SpeakWithHarmony' },
@@ -56,7 +57,11 @@ export function builderConfig(env = process.env) {
     ],
     // SQLite and the speech engine ship ready-made binaries, so nothing is compiled here.
     npmRebuild: false,
-    afterPack: checkPackage,
+    // Before signing.
+    afterPack(context) {
+      checkPackage(context);
+      translateMicrophoneQuestion(context);
+    },
     files: APP_FILES,
     extraResources: [
       { from: 'src/main/db/migrations', to: 'migrations' },

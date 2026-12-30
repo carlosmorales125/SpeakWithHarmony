@@ -1,0 +1,127 @@
+---
+import back from '@/assets/face/back.webp';
+import bg from '@/assets/face/bg.jpg';
+import faceLayer from '@/assets/face/face.webp';
+import front from '@/assets/face/front.webp';
+import { TAUGHT_LANGUAGES } from '@shared/languages';
+import { ownName } from '@/lib/languages';
+import { greeting } from '../../../../src/main/services/greetings';
+import Base from '../../layouts/Base.astro';
+import { translator } from '../../i18n';
+import { languagePaths, localePath } from '../../i18n/paths';
+
+export const getStaticPaths = languagePaths;
+const { code } = Astro.props;
+const i18n = translator(code);
+const { t } = i18n;
+// What she says when the app opens for the first time: only the lines with a translation.
+const lines = greeting({ known: code, learning: code === 'es' ? 'fr' : 'es' }).filter(
+  ({ translation }) => translation !== '',
+);
+const help = ['talk', 'correct', 'remember', 'vary'] as const;
+const steps = ['pick', 'connect', 'voice', 'talk'] as const;
+const questions = ['human', 'offline', 'computer', 'topics', 'age', 'code'] as const;
+---
+
+<Base i18n={i18n} path="/">
+  <section class="wrap hero">
+    <div class="stack">
+      <h1>{t('home.title')}</h1>
+      <p class="lead">{t('home.lead')}</p>
+      <p><a class="button" href={localePath(code, '/download')}>{t('home.download')}</a></p>
+      <p class="soft">{t('home.systems')}</p>
+    </div>
+    <div>
+      <div
+        class="face"
+        role="img"
+        aria-label={t('home.face')}
+        data-face
+        data-bg={bg.src}
+        data-back={back.src}
+        data-layer={faceLayer.src}
+        data-front={front.src}
+      >
+        <canvas width="984" height="984"></canvas>
+      </div>
+      <ul class="lines">
+        {
+          lines.map(({ lang, text, translation }) => (
+            <li>
+              <p lang={lang} dir="auto" data-line>
+                {text}
+              </p>
+              <p class="soft">{translation}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('home.helpTitle')}</h2>
+    <ul class="cards">
+      {
+        help.map((name) => (
+          <li>
+            <h3>{t(`home.${name}.title`)}</h3>
+            <p>{t(`home.${name}.text`)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('home.stepsTitle')}</h2>
+    <ol class="steps">{steps.map((name) => <li>{t(`home.steps.${name}`)}</li>)}</ol>
+  </section>
+
+  <section class="wrap pair">
+    <div>
+      <h2>{t('home.freeTitle')}</h2>
+      <p>{t('home.freeText')}</p>
+    </div>
+    <div>
+      <h2>{t('home.privateTitle')}</h2>
+      <p>{t('home.privateText')}</p>
+      <p><a href={localePath(code, '/privacy')}>{t('home.privateLink')}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('home.languagesTitle')}</h2>
+    <p>{t('home.languagesText')}</p>
+    <ul class="languages">
+      {
+        TAUGHT_LANGUAGES.map((one) => (
+          <li lang={one} dir="auto">
+            {ownName(one)}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('home.honestTitle')}</h2>
+    <p>{t('home.honestText')}</p>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('home.questionsTitle')}</h2>
+    {
+      questions.map((name) => (
+        <details class="question">
+          <summary>{t(`home.questions.${name}.q`)}</summary>
+          <p>{t(`home.questions.${name}.a`)}</p>
+        </details>
+      ))
+    }
+  </section>
+  <script>
+    import { wakeHarmony } from '../../components/face';
+    void wakeHarmony();
+  </script>
+</Base>
