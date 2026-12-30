@@ -101,7 +101,20 @@ export async function readReleases(source: Source = {}): Promise<Release[]> {
     });
 }
 
-/** Read once per build. `SITE_RELEASES_FILE` stands in for GitHub in tests. */
+/** The site goes online with the first download, never before (Carlos, 2026-12-30). */
+export function requireDownload(found: Release[]): Release[] {
+  if (!found[0]?.downloads.length) {
+    throw new Error('The newest release has no downloads yet, so the site stays offline');
+  }
+  return found;
+}
+
+/**
+ * Read once per build. `SITE_RELEASES_FILE` stands in for GitHub in tests, and the Site workflow
+ * sets `SITE_REQUIRE_DOWNLOAD` for the build it deploys.
+ */
 let cached: Promise<Release[]> | undefined;
 export const releases = () =>
-  (cached ??= readReleases({ file: process.env.SITE_RELEASES_FILE || undefined }));
+  (cached ??= readReleases({ file: process.env.SITE_RELEASES_FILE || undefined }).then((found) =>
+    process.env.SITE_REQUIRE_DOWNLOAD ? requireDownload(found) : found,
+  ));

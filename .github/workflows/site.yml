@@ -40,6 +40,8 @@ jobs:
       - run: pnpm site:build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No download, no website: this build fails before anything is deployed.
+          SITE_REQUIRE_DOWNLOAD: '1'
           SITE_TURNSTILE_SITE_KEY: ${{ vars.SITE_TURNSTILE_SITE_KEY }}
           SITE_EMAIL_API: ${{ vars.SITE_EMAIL_API }}
       # No key, token or private address may ship in the site.

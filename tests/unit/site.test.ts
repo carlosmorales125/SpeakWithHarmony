@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TAUGHT_LANGUAGES } from '@shared/languages';
 import { localeProblems } from '../../scripts/lib/check-locales.mjs';
+import { readReleases, requireDownload } from '../../site/src/lib/releases';
 import { languageFromHeader, onRequest } from '../../site/functions/index';
 
 const read = (code: string) =>
@@ -10,6 +11,13 @@ const read = (code: string) =>
 describe('the website', () => {
   it.each(TAUGHT_LANGUAGES.filter((code) => code !== 'en'))('is complete in %s', (code) => {
     expect(localeProblems(read('en'), read(code))).toEqual([]);
+  });
+
+  it('goes online only once there is something to download', async () => {
+    const found = await readReleases({ file: 'tests/fixtures/site-releases.json' });
+    expect(requireDownload(found)).toBe(found);
+    expect(() => requireDownload([])).toThrow();
+    expect(() => requireDownload([{ ...found[0]!, downloads: [] }])).toThrow();
   });
 
   it('opens in the visitor’s language', async () => {
