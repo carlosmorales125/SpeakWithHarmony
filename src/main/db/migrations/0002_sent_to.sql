@@ -1,0 +1,1 @@
+ALTER TABLE `turns` ADD `sent_to` text;

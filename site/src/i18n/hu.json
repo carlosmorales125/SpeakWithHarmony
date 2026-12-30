@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, ingyenes nyelvtanár, akivel beszélgethetsz",
+    "description": "Harmony ingyenes MI-nyelvtanár Windowsra, macOS-re és Linuxra. Beszélj vagy írj vele 31 nyelven. A leckéid a gépeden maradnak."
+  },
+  "nav": {
+    "skip": "Ugrás a tartalomhoz",
+    "main": "Főmenü",
+    "download": "Letöltés",
+    "support": "Harmony támogatása",
+    "language": "Nyelv"
+  },
+  "home": {
+    "title": "Ingyenes nyelvtanár, akivel szemtől szemben beszélgethetsz.",
+    "lead": "Harmony MI-nyelvtanár, aki a gépeden él. Beszélj hozzá vagy írj neki, és ő azon a nyelven válaszol, amelyet tanulsz, a saját nyelvedre is lefordítva.",
+    "download": "Harmony letöltése",
+    "systems": "Windowsra, macOS-re és Linuxra. Ingyenes, és nem kell hozzá Harmony-fiók.",
+    "face": "Harmony, egy festett nő barna hajjal, rózsakoszorúval, szilvaszínű fátyollal és arany dicsfénnyel",
+    "helpTitle": "Így segít Harmony",
+    "talk": {
+      "title": "Igazi beszélgetés",
+      "text": "Beszél, közben mozog a szája, és figyel rád. Küldés előtt mindig látod, mit hallott, és beszéd helyett írhatsz is."
+    },
+    "correct": {
+      "title": "Kíméletes javítás",
+      "text": "Ha valami nem helyes, elmondja jól, és hagyja, hogy folytasd."
+    },
+    "remember": {
+      "title": "Szavak, amelyek visszatérnek",
+      "text": "Lecke után feljegyzi az új szavakat, és újra előveszi őket, amikor már majdnem elfelejtenéd."
+    },
+    "vary": {
+      "title": "Minden készséghez valami",
+      "text": "Beszélgetés, életből vett helyzetek, történetek, írás és egy kis nyelvtan. Mondd el neki, miből szeretnél többet."
+    },
+    "stepsTitle": "A köszönéstől az első leckédig",
+    "steps": {
+      "pick": "Válaszd ki, milyen nyelven beszélsz, és melyiket szeretnéd megtanulni.",
+      "connect": "Csatlakoztass egy MI-t: egy ingyenes OpenRouter-fiókot vagy egy modellt, amely a gépeden fut.",
+      "voice": "Töltsd le a hangját és a hallását, vagy csak írj.",
+      "talk": "Köszönj neki. Legközelebb onnan folytatja, ahol abbahagytátok."
+    },
+    "freeTitle": "Ingyenes, és az MI is lehet az",
+    "freeText": "Nincs ára, nincs előfizetés, és nincsenek hirdetések. Az OpenRouter ingyenes modelljei naponta körülbelül 50 választ adnak, a saját gépeden futó modellnek pedig nincs korlátja. Ha fizetős modellt választasz, az OpenRouternek fizetsz, nem nekünk.",
+    "privateTitle": "A leckéid a tieid maradnak",
+    "privateText": "A leckék, a szavak és a beállítások a gépeden tárolódnak. A hangodat soha nem menti el és nem küldi sehova. Amit mondasz, szövegként jut el az általad választott MI-hez. Ha a modell a saját gépeden fut, soha nem hagyja el a gépet.",
+    "privateLink": "Az adatvédelmi szabályzat elolvasása",
+    "languagesTitle": "31 nyelv",
+    "languagesText": "Bármelyiket tanulhatod, és Harmony bármelyiken tud magyarázni.",
+    "honestTitle": "Amire nem képes",
+    "honestText": "Harmony MI, és az MI hibázik. A kis modellek többet hibáznak. Előfordul, hogy félrehall téged, főleg akcentusnál. A szintedről adott becslése nem bizonyítvány, a folyékony beszédhez pedig több száz óra kell.",
+    "questionsTitle": "Kérdések",
+    "questions": {
+      "human": {
+        "q": "Harmony valódi ember?",
+        "a": "Nem. A szavait egy MI-modell írja, a hangját számítógép állítja elő, az arca pedig műalkotás."
+      },
+      "offline": {
+        "q": "Internet nélkül is működik?",
+        "a": "Igen, ha a saját gépeden futó modellt használsz. A hangja és a hallása letöltés után mindig a gépeden működik."
+      },
+      "computer": {
+        "q": "Milyen számítógép kell hozzá?",
+        "a": "Windows 10 vagy újabb, macOS 13 vagy újabb, vagy egy friss, 64 bites Linux. Ha az MI is a saját gépeden fut, ahhoz több kell: 16 GB vagy több memória jó kezdet."
+      },
+      "topics": {
+        "q": "Miről beszélgethetek?",
+        "a": "Hétköznapokról, utazásról, munkáról, hobbikról és sok minden másról. A nyelvtanulásnál marad, nem beszél szexről és drogokról, és nem segít erőszakban vagy bűncselekményben. Vallásban és politikában nem foglal állást."
+      },
+      "age": {
+        "q": "Hány évesnek kell lennem?",
+        "a": "Legalább 16."
+      },
+      "code": {
+        "q": "Megnézhetem a kódot?",
+        "a": "Igen. Harmony nyílt forráskódú, az AGPL-3.0 licenc alatt."
+      }
+    }
+  },
+  "download": {
+    "title": "Harmony letöltése",
+    "lead": "Ingyenes Windowsra, macOS-re és Linuxra.",
+    "none": "Az első verzió még nem jelent meg. Itt lesz elérhető.",
+    "version": "Verzió: {{version}}, {{date}}",
+    "yours": "A te gépedhez",
+    "windows": "Windows",
+    "macArm": "Mac Apple chippel (M1 vagy újabb)",
+    "macIntel": "Mac Intel processzorral",
+    "deb": "Linux: Debian, Ubuntu és hasonlók",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Nem tudod, milyen Maced van? Nyisd meg az Apple menüt, majd „A Mac névjegye” pontot.",
+    "warningTitle": "Ha a géped figyelmeztet",
+    "warningText": "Harmony még nincs fizetős tanúsítvánnyal digitálisan aláírva, ezért a Windows és a macOS nem ismeri fel. Csak erről az oldalról töltsd le.",
+    "warningWindows": "Windows: kattints a „További információ”, majd a „Futtatás mindenképpen” lehetőségre.",
+    "warningMac": "Mac: próbáld meg egyszer megnyitni Harmonyt. Ezután nyisd meg a Rendszerbeállítások Adatvédelem és biztonság részét, és kattints a „Megnyitás mindenképp” gombra.",
+    "checkTitle": "A letöltés ellenőrzése",
+    "checkText": "A kiadás oldalán minden fájlhoz szerepel egy ellenőrző összeg (SHA-256). Ennek egyeznie kell a letöltött fájléval.",
+    "releases": "Minden verzió a GitHubon"
+  },
+  "support": {
+    "title": "Harmony támogatása",
+    "lead": "Harmony ingyenes, és minden funkciója ingyenes marad. Ha segít neked, adhatsz borravalót.",
+    "custom": "Összeg megadása",
+    "note": "A Stripe oldalán fizetsz. A borravaló önkéntes, nem jár érte külön funkció, adózási szempontból nem adomány, és csak akkor téríthető vissza, ha a törvény előírja.",
+    "emailTitle": "Köszönj e-mailben",
+    "emailLead": "Megoszthatod velünk az e-mail-címedet, hogy tudjuk, kik használják Harmonyt. Nem kötelező.",
+    "email": "Az e-mail-címed",
+    "consent": "Megosztom az e-mail-címemet a Quanhex LLC-vel, hogy tudják, ki használja Harmonyt. Időnként e-mailt küldhetnek nekem fontos újdonságokról. Bármikor leiratkozhatok.",
+    "share": "E-mail-címem megosztása",
+    "robot": "A Cloudflare Turnstile ellenőrzi, hogy ember vagy-e.",
+    "status": {
+      "sending": "Küldés…",
+      "shared": "Köszönjük! Megosztottad az e-mail-címedet.",
+      "invalid": "Ellenőrizd az e-mail-címet.",
+      "consent": "Előbb jelöld be a négyzetet, hogy tudjuk, beleegyezel.",
+      "robot": "Nem fejeződött be annak ellenőrzése, hogy ember vagy-e. Próbáld újra.",
+      "failed": "Ez nem sikerült. Próbáld újra később.",
+      "closed": "A megosztás még nem érhető el."
+    },
+    "undo": "Ha töröltetnéd az e-mail-címedet, írj ide: {{email}}."
+  },
+  "legal": {
+    "terms": "Felhasználói megállapodás",
+    "privacy": "Adatvédelmi szabályzat",
+    "binding": "Az angol szöveg az irányadó.",
+    "version": "Változat dátuma: {{date}}",
+    "draft": "Tervezet: ezt a szöveget jogász még nem nézte át."
+  },
+  "footer": {
+    "label": "Továbbiak Harmonyról",
+    "code": "Forráskód",
+    "contact": "Kapcsolat",
+    "by": "Harmonyt a Quanhex LLC készíti."
+  },
+  "notFound": {
+    "title": "Ez az oldal nem létezik",
+    "home": "Ugrás a kezdőlapra"
+  }
+}

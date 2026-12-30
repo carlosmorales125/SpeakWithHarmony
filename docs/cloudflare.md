@@ -1,19 +1,23 @@
 # Cloudflare
 
-Status: planned, nothing created yet. The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's `worker/` folder, `site/` folder and Site workflow.
+Status on 2026-12-30:
+
+- **Live:** the email API (`harmony-email` at api.speakwithharmony.com), its database `harmony-signups`, and the Turnstile widget "SpeakWithHarmony Support". The site key is in the repository variable `SITE_TURNSTILE_SITE_KEY`, and the secret only in the Worker.
+- **Don't run `wrangler pages` commands in this repo.** Wrangler 4.177.0 deploys the current folder as a Worker instead, and moves its address along. A copy of the email API made that way was deleted on 2026-12-30.
+- **Prepared, not deployed:** the website as the Worker `harmony-site` (`site/wrangler.toml`), and `harmony-www`. Workers replaced the planned Pages project because Wrangler now steers Pages to Workers, and a Worker connects the main domain by itself.
+- **Decided by Carlos on 2026-12-30:** the site goes live when the first download is available. Publishing the 1.0 release starts the Site workflow, which refuses to deploy while the newest release has no downloads. The two Cloudflare secrets are on GitHub since 2026-12-30. 
+
+The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's `worker/` folder, `site/` folder and Site workflow.
 
 ## What to create
 
 | Piece | Name | Command |
 | --- | --- | --- |
-| Website | Pages project `speakwithharmony` | `npx wrangler pages project create speakwithharmony`, then `npx wrangler pages deploy` from the Site workflow |
+| Website | Worker `harmony-site` at `speakwithharmony.com` (`custom_domain = true`) | `npx wrangler deploy --config site/wrangler.toml`, only from the Site workflow |
 | Email API | Worker `harmony-email` at `api.speakwithharmony.com` (`custom_domain = true`, which creates the DNS record) | `npx wrangler deploy` |
 | Email list | D1 database `harmony-signups` | `npx wrangler d1 create harmony-signups`, then `npx wrangler d1 migrations apply harmony-signups --remote` |
 | Bot check | Turnstile widget for speakwithharmony.com | `npx wrangler turnstile widget` (alpha), or the dashboard |
 | www redirect | Worker `harmony-www` at `www.speakwithharmony.com` (`custom_domain = true`) | `npx wrangler deploy --config www/wrangler.toml` |
-| Main domain | `speakwithharmony.com` on the Pages project | Not in Wrangler, see below |
-
-Wrangler (checked in 4.177.0) has no command for DNS records or for attaching a domain to Pages. Use the Cloudflare API with a token limited to Pages: Edit and DNS: Edit for the speakwithharmony.com zone: attach the domain to the project, then add the CNAME to the project's `pages.dev` address. Without a token, Carlos attaches the domain in the Pages dashboard, which adds the record by itself.
 
 ## Email API
 
@@ -23,7 +27,7 @@ Wrangler (checked in 4.177.0) has no command for DNS records or for attaching a 
 - Limit each IP address to 10 requests a minute. Use a rate limit `namespace_id` other than Alex's `1001`.
 - Allow browser calls only from `https://speakwithharmony.com`.
 
-People can share an email during setup, in Settings, or on the Support Harmony page. The consent box starts unticked and its wording is versioned. Skipping sends nothing, and the app works fully without an email or when the API is down.
+People can share an email in the app under About, or on the Support Harmony page. The consent box starts unticked and its wording is versioned. Skipping sends nothing, and the app works fully without an email or when the API is down.
 
 No emails are sent yet. Before the first: an email service, a postal address, an unsubscribe link, and a confirmation email.
 

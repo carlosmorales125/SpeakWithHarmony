@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, eine kostenlose Sprachlehrerin, mit der du sprechen kannst",
+    "description": "Harmony ist eine kostenlose KI-Sprachlehrerin für Windows, macOS und Linux. Sprich oder schreib mit ihr in 31 Sprachen. Deine Lektionen bleiben auf deinem Computer."
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "main": "Hauptmenü",
+    "download": "Herunterladen",
+    "support": "Harmony unterstützen",
+    "language": "Sprache"
+  },
+  "home": {
+    "title": "Eine kostenlose Sprachlehrerin, mit der du von Angesicht zu Angesicht sprechen kannst.",
+    "lead": "Harmony ist eine KI-Sprachlehrerin, die auf deinem Computer lebt. Sprich oder schreib mit ihr, und sie antwortet in der Sprache, die du lernst, mit einer Übersetzung in deine.",
+    "download": "Harmony herunterladen",
+    "systems": "Für Windows, macOS und Linux. Kostenlos und ohne Konto bei Harmony.",
+    "face": "Harmony, eine gemalte Frau mit braunem Haar, Rosenkranz, pflaumenfarbenem Schleier und goldenem Heiligenschein",
+    "helpTitle": "Wie Harmony dir hilft",
+    "talk": {
+      "title": "Echte Gespräche",
+      "text": "Sie spricht, ihre Lippen bewegen sich, und sie hört zu. Du siehst immer, was sie verstanden hat, bevor es gesendet wird, und kannst stattdessen schreiben."
+    },
+    "correct": {
+      "title": "Behutsame Korrekturen",
+      "text": "Wenn etwas nicht stimmt, sagt sie es richtig und lässt dich weitersprechen."
+    },
+    "remember": {
+      "title": "Wörter, die wiederkommen",
+      "text": "Nach einer Lektion notiert sie die Wörter, die dir begegnet sind, und bringt sie zurück, wenn du kurz davor bist, sie zu vergessen."
+    },
+    "vary": {
+      "title": "Etwas für jede Fertigkeit",
+      "text": "Gespräche, Szenen aus dem Alltag, Geschichten, Schreiben und ein bisschen Grammatik. Sag ihr, wovon du mehr möchtest."
+    },
+    "stepsTitle": "Vom Hallo zur ersten Lektion",
+    "steps": {
+      "pick": "Wähle die Sprache, die du sprichst, und die, die du lernen möchtest.",
+      "connect": "Verbinde eine KI: ein kostenloses OpenRouter-Konto oder ein Modell, das auf deinem Computer läuft.",
+      "voice": "Lade ihre Stimme und ihr Gehör herunter, oder schreib einfach.",
+      "talk": "Sag Hallo. Beim nächsten Mal macht sie da weiter, wo ihr aufgehört habt."
+    },
+    "freeTitle": "Kostenlos, und die KI kann es auch sein",
+    "freeText": "Keine Kosten, kein Abo und keine Werbung. Die kostenlosen Modelle von OpenRouter erlauben etwa 50 Antworten am Tag, und ein Modell auf deinem eigenen Computer hat kein Limit. Wenn du ein kostenpflichtiges Modell wählst, bezahlst du OpenRouter, nicht uns.",
+    "privateTitle": "Deine Lektionen gehören dir",
+    "privateText": "Lektionen, Wörter und Einstellungen werden auf deinem Computer gespeichert. Deine Stimme wird nie gespeichert oder irgendwohin gesendet. Was du sagst, geht als Text an die KI, die du auswählst. Mit einem Modell auf deinem eigenen Computer verlässt es ihn nie.",
+    "privateLink": "Datenschutzerklärung lesen",
+    "languagesTitle": "31 Sprachen",
+    "languagesText": "Du kannst jede davon lernen, und sie kann in jeder davon erklären.",
+    "honestTitle": "Was sie nicht kann",
+    "honestText": "Harmony ist eine KI, und KI macht Fehler. Kleine Modelle machen mehr davon. Sie kann sich verhören, vor allem bei einem Akzent. Ihre Schätzung deines Niveaus ist kein Zertifikat, und bis man eine Sprache fließend spricht, dauert es Hunderte von Stunden.",
+    "questionsTitle": "Fragen",
+    "questions": {
+      "human": {
+        "q": "Ist Harmony ein echter Mensch?",
+        "a": "Nein. Ein KI-Modell schreibt ihre Worte, ein Computer erzeugt ihre Stimme, und ihr Gesicht ist ein Kunstwerk."
+      },
+      "offline": {
+        "q": "Funktioniert sie ohne Internet?",
+        "a": "Ja, wenn du ein Modell auf deinem eigenen Computer verwendest. Ihre Stimme und ihr Gehör funktionieren immer auf deinem Computer, sobald sie heruntergeladen sind."
+      },
+      "computer": {
+        "q": "Welchen Computer brauche ich?",
+        "a": "Windows 10 oder neuer, macOS 13 oder neuer oder ein aktuelles 64-Bit-Linux. Um die KI auf dem eigenen Computer laufen zu lassen, brauchst du mehr: 16 GB Arbeitsspeicher oder mehr sind ein guter Anfang."
+      },
+      "topics": {
+        "q": "Worüber kann ich sprechen?",
+        "a": "Alltag, Reisen, Arbeit, Hobbys und vieles mehr. Sie bleibt beim Sprachenlernen, spricht nicht über Sex oder Drogen und hilft nicht bei Gewalt oder Verbrechen. Bei Religion und Politik ergreift sie keine Partei."
+      },
+      "age": {
+        "q": "Wie alt muss ich sein?",
+        "a": "Mindestens 16."
+      },
+      "code": {
+        "q": "Kann ich den Code sehen?",
+        "a": "Ja. Harmony ist Open Source, unter der Lizenz AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Harmony herunterladen",
+    "lead": "Kostenlos für Windows, macOS und Linux.",
+    "none": "Die erste Version ist noch nicht erschienen. Du findest sie dann hier.",
+    "version": "Version {{version}} vom {{date}}",
+    "yours": "Für deinen Computer",
+    "windows": "Windows",
+    "macArm": "Mac mit Apple-Chip (M1 oder neuer)",
+    "macIntel": "Mac mit Intel-Prozessor",
+    "deb": "Linux: Debian, Ubuntu und ähnliche",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Du weißt nicht, welchen Mac du hast? Öffne das Apple-Menü und dann „Über diesen Mac“.",
+    "warningTitle": "Wenn dein Computer dich warnt",
+    "warningText": "Harmony ist noch nicht mit einem kostenpflichtigen Zertifikat signiert, deshalb kennen Windows und macOS sie nicht. Lade sie nur von dieser Seite herunter.",
+    "warningWindows": "Windows: Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
+    "warningMac": "Mac: Versuche einmal, Harmony zu öffnen. Öffne dann in den Systemeinstellungen „Datenschutz & Sicherheit“ und klicke auf „Dennoch öffnen“.",
+    "checkTitle": "Prüfe deinen Download",
+    "checkText": "Auf der Seite der Version steht für jede Datei eine Prüfsumme (SHA-256). Sie muss mit der Datei übereinstimmen, die du heruntergeladen hast.",
+    "releases": "Alle Versionen auf GitHub"
+  },
+  "support": {
+    "title": "Harmony unterstützen",
+    "lead": "Harmony ist kostenlos, und jede Funktion bleibt kostenlos. Wenn sie dir hilft, kannst du ein Trinkgeld geben.",
+    "custom": "Betrag wählen",
+    "note": "Du bezahlst auf der Seite von Stripe. Trinkgelder sind freiwillig, schalten keine Funktionen frei, sind keine Spenden im steuerlichen Sinn und können nicht erstattet werden, außer wenn das Gesetz es vorschreibt.",
+    "emailTitle": "Sag Hallo per E-Mail",
+    "emailLead": "Du kannst uns deine E-Mail-Adresse geben, damit wir wissen, wer Harmony nutzt. Du musst es nicht.",
+    "email": "Deine E-Mail-Adresse",
+    "consent": "Ich gebe meine E-Mail-Adresse an Quanhex LLC weiter, damit das Unternehmen weiß, wer Harmony nutzt. Es darf mir gelegentlich E-Mails zu wichtigen Neuigkeiten senden. Ich kann das jederzeit widerrufen.",
+    "share": "E-Mail-Adresse teilen",
+    "robot": "Cloudflare Turnstile prüft, ob du ein Mensch bist.",
+    "status": {
+      "sending": "Wird gesendet …",
+      "shared": "Danke! Deine E-Mail-Adresse wurde geteilt.",
+      "invalid": "Prüfe die E-Mail-Adresse.",
+      "consent": "Setze zuerst das Häkchen, damit wir wissen, dass du einverstanden bist.",
+      "robot": "Die Prüfung, ob du ein Mensch bist, wurde nicht abgeschlossen. Versuche es noch einmal.",
+      "failed": "Das hat nicht geklappt. Versuche es später noch einmal.",
+      "closed": "Das Teilen ist noch nicht möglich."
+    },
+    "undo": "Um deine E-Mail-Adresse löschen zu lassen, schreib an {{email}}."
+  },
+  "legal": {
+    "terms": "Nutzungsvereinbarung",
+    "privacy": "Datenschutzerklärung",
+    "binding": "Maßgeblich ist der englische Text.",
+    "version": "Fassung vom {{date}}",
+    "draft": "Entwurf: Dieser Text wurde noch nicht anwaltlich geprüft."
+  },
+  "footer": {
+    "label": "Mehr über Harmony",
+    "code": "Quellcode",
+    "contact": "Kontakt",
+    "by": "Harmony wird von Quanhex LLC entwickelt."
+  },
+  "notFound": {
+    "title": "Diese Seite gibt es nicht",
+    "home": "Zur Startseite"
+  }
+}

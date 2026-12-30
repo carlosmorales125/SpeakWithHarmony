@@ -1,0 +1,8 @@
+# Redirects www to the bare domain, where the email form works. Deploy: worker/README.md.
+name = "harmony-www"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+# No usage data from Wrangler to Cloudflare.
+send_metrics = false
+routes = [{ pattern = "www.speakwithharmony.com", custom_domain = true }]

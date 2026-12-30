@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony, egy festett nő barna hajjal, rózsakoszorúval, szilvaszínű fátyollal és arany dicsfénnyel",
+    "failed": "Harmony arca nem jeleníthető meg ezen a számítógépen."
+  },
+  "storage": {
+    "locked": "Harmony most nem tudja feloldani a mentett leckéidet. Semmi sem törlődött, de ez a beszélgetés nem lesz elmentve. Oldd fel a géped kulcstartóját, majd nyisd meg újra Harmonyt.",
+    "error": "Harmony nem tudja megnyitni a mentett leckéidet. Semmi sem törlődött, de ez a beszélgetés nem lesz elmentve."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Valami hiba történt. Zárd be Harmonyt, és nyisd meg újra."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony csatlakozott",
+      "message": "Bezárhatod ezt az oldalt, és visszatérhetsz Harmonyhoz."
+    },
+    "denied": {
+      "title": "Harmony nem csatlakozott",
+      "message": "Semmi sem változott. Bezárhatod ezt az oldalt, és visszatérhetsz Harmonyhoz."
+    }
+  },
+  "ai": {
+    "open": "MI csatlakoztatása",
+    "title": "Harmony MI-je",
+    "close": "Bezárás",
+    "lead": "Harmony egy általad választott mesterséges intelligenciával (MI) gondolkodik. Lehet ingyenes online MI, vagy olyan, amely a gépeden fut.",
+    "loadError": "Valami hiba történt. Zárd be ezt az ablakot, és próbáld újra.",
+    "using": "Használt modell: {{model}}",
+    "none": "Még nincs csatlakoztatva MI.",
+    "localOnly": "A saját szervereden nincs kész modell. Harmony csak akkor használja az internetet, ha online modellt választasz.",
+    "runs": {
+      "this_computer": "Amit írsz, ezen a számítógépen marad.",
+      "elsewhere": "Amit írsz, az interneten át eljut a modellt működtető céghez.",
+      "unknown": "Amit írsz, az általad beállított szerverre kerül. Harmony nem tudja, hogy onnan továbbjut-e."
+    },
+    "openRouter": {
+      "title": "Online, az OpenRouterrel",
+      "lead": "Jelentkezz be egy ingyenes fiókkal. Az ingyenes modellek naponta körülbelül 50 választ adnak.",
+      "connect": "Bejelentkezés az OpenRouterbe",
+      "waiting": "Fejezd be a bejelentkezést a böngészőben.",
+      "cancel": "Mégse",
+      "connected": "Csatlakoztatva. A kulcs vége: {{ending}}.",
+      "left": "Ma még elérhető ingyenes válaszok: {{remaining}} / {{limit}}.",
+      "notSaved": "A kulcs elvész, amikor Harmony bezárul.",
+      "remove": "Leválasztás",
+      "rememberWeak": "A kulcs mentése mégis. Ez a számítógép nem tudja jól megvédeni.",
+      "noProtection": "Ez a számítógép nem tudja megvédeni a mentett kulcsot, ezért legközelebb újra be kell jelentkezned.",
+      "paste": "Inkább kulcsot használok",
+      "key": "OpenRouter-kulcs",
+      "save": "Kulcs mentése",
+      "getKey": "Kulcs beszerzése",
+      "privacy": "Az OpenRouter adatvédelmi beállításai",
+      "problem": {
+        "bad_key": "Az OpenRouter nem fogadja el ezt a kulcsot.",
+        "offline": "Az OpenRouter nem érhető el. Ellenőrizd az internetkapcsolatot.",
+        "service": "Az OpenRouternél most hiba van. Próbáld újra később.",
+        "denied": "Az OpenRouter nem kapott engedélyt. Semmi sem változott.",
+        "timeout": "A bejelentkezés túl sokáig tartott. Próbáld újra.",
+        "cancelled": "A bejelentkezés megszakadt.",
+        "browser": "A böngészőt nem sikerült megnyitni. Használj inkább kulcsot."
+      }
+    },
+    "local": {
+      "title": "Ezen a számítógépen",
+      "lead": "Privát, napi korlát nélkül. Ollama vagy LM Studio kell hozzá, benne egy modellel.",
+      "other": "Beállítás kézzel",
+      "found": "{{name}} fut ezen a számítógépen.",
+      "use": "{{name}} használata",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Másik szerver"
+      },
+      "address": "Cím",
+      "key": "Kulcs, ha szükséges",
+      "keySaved": "Van mentett kulcs. Ha meg akarod tartani, hagyd üresen ezt a mezőt.",
+      "save": "Csatlakozás",
+      "off": "Ne használja tovább",
+      "get": "{{name}} beszerzése",
+      "state": {
+        "running": "Csatlakoztatva.",
+        "empty": "Fut, de még nincs benne modell. Tölts le ott egyet, majd csatlakozz újra.",
+        "not_running": "Ezen a címen semmi sem válaszol. Nyisd meg a programot, és próbáld újra.",
+        "needs_key": "Ehhez a szerverhez kulcs kell.",
+        "not_recognized": "Valami válaszol ezen a címen, de nem az a program, amelyet választottál."
+      },
+      "problem": {
+        "invalid": "Ezt a címet Harmony nem tudja használni.",
+        "needs_https": "Az interneten lévő szerver címének így kell kezdődnie: https."
+      }
+    },
+    "model": {
+      "title": "Modell",
+      "search": "Modellek keresése",
+      "automatic": "Válasszon Harmony",
+      "shown": "Látható: {{shown}} / {{total}}. A többihez használd a keresést.",
+      "offline": "Az OpenRouter listája most nem tölthető be.",
+      "free": "Ingyenes",
+      "local": "A saját szervereden, költség nélkül",
+      "cost": "Körülbelül {{cost}} 100 válaszért",
+      "problem": {
+        "small_context": "Nem fér bele egy teljes beszélgetés.",
+        "too_big": "Lehet, hogy túl nagy a gép memóriájához.",
+        "sends_out": "Elküldi az internetre, amit írsz."
+      }
+    },
+    "settings": "MI-beállítások"
+  },
+  "languages": {
+    "back": "Vissza",
+    "speak": "Ezt beszélem",
+    "learning": "Ezt tanulom"
+  },
+  "chat": {
+    "label": "Beszélgetés",
+    "new": "Új lecke",
+    "message": "Az üzeneted",
+    "placeholder": "Írj Harmonynak",
+    "send": "Küldés",
+    "stop": "Leállítás",
+    "thinking": "Harmony gondolkodik…",
+    "retry": "Újra",
+    "error": "Ez nem sikerült. Próbáld újra.",
+    "connect": "Harmonynak MI kell, hogy válaszolni tudjon. Csatlakoztass egy ingyeneset, vagy olyat, amely a gépeden fut.",
+    "noLocal": "A saját szervereden nincs kész modell. Nyisd meg azt a programot, vagy válassz másik MI-t.",
+    "problem": {
+      "no_model": "Harmonynak nincs MI-je, amellyel válaszolhatna. Az üzenetedet elmentettük.",
+      "bad_key": "Az OpenRouter vagy a szervered nem fogadja el a kulcsot. Csatlakozz újra az MI-beállításokban.",
+      "no_credits": "Az OpenRouter-fiókodon nincs egyenleg ehhez a modellhez. Válassz egy ingyeneset az MI-beállításokban.",
+      "model_missing": "Ez a modell már nem érhető el. Válassz másikat az MI-beállításokban.",
+      "data_policy": "Az OpenRouter adatvédelmi beállításaid nem engedik ezt a modellt. Módosítsd őket, vagy válassz másik modellt.",
+      "timeout": "Az MI túl sokáig nem válaszolt.",
+      "rate_limited": "Túl sok üzenet egyszerre. Várj egy percet, majd próbáld újra.",
+      "daily_limit": "A mai ingyenes válaszok elfogytak. Próbáld újra holnap, vagy válassz egy modellt a gépeden.",
+      "prompt_too_long": "Ez az üzenet túl hosszú a modellnek. Küldd el kisebb részekben.",
+      "service": "Az MI-szolgáltatásnál most hiba van. Próbáld újra később.",
+      "refused": "Az MI nem válaszolt erre az üzenetre. Ha veszélyben vagy, hívd a helyi segélyhívót.",
+      "offline": "Az MI nem érhető el. Ellenőrizd az internetkapcsolatot.",
+      "local_offline": "A saját szervereden lévő MI nem válaszol. Nyisd meg azt a programot, majd próbáld újra.",
+      "bad_answer": "Az MI válasza nem volt használható.",
+      "stopped": "Itt leállítottad Harmonyt.",
+      "interrupted": "Harmony válasza megszakadt, mielőtt befejezte volna.",
+      "unknown": "Valami hiba történt, miközben Harmony válaszolt."
+    }
+  },
+  "voice": {
+    "settings": "Hangbeállítások",
+    "title": "Harmony hangja",
+    "lead": "Harmony a gépeden beszél és hallgat. Internet nélkül is működik, a hangodat pedig soha nem menti el és nem küldi sehova.",
+    "talk": "Beszéd",
+    "stopListening": "Ne figyeljen tovább",
+    "starting": "Felkészülés a hallgatásra…",
+    "listening": "Harmony figyel. Mondj valamit.",
+    "hearing": {
+      "title": "Hallás",
+      "lead": "Ez kell ahhoz, hogy beszélhess Harmonyval. Előfordul, hogy félrehall valamit, főleg akcentusnál, ezért mindig látod, mit hallott."
+    },
+    "heard": "Ezt hallotta Harmony. Kattints rá, ha módosítanád, vagy várj, és elküldi.",
+    "level": "A hangerőd",
+    "offer": {
+      "text": "Harmony hangosan is tud beszélni. A hangja ingyen letölthető.",
+      "open": "Hang letöltése",
+      "no": "Csak szöveg"
+    },
+    "speaking": {
+      "title": "Beszéd",
+      "lead": "Egy hang mind a 31 nyelvhez.",
+      "on": "Hangos beszéd",
+      "slow": "Lassú beszéd",
+      "which": "Melyik hang?",
+      "name": "{{number}}. hang",
+      "listen": "Lejátszás",
+      "play": "Lejátszás: {{name}}"
+    },
+    "download": {
+      "start": "Letöltés ({{size}})",
+      "continue": "Letöltés folytatása ({{size}})",
+      "stop": "Szünet",
+      "remove": "Törlés erről a számítógépről ({{size}})",
+      "progress": "{{received}} / {{size}}",
+      "problem": {
+        "failed": "A letöltés leállt. Ellenőrizd az internetkapcsolatot, majd folytasd.",
+        "damaged": "Egy fájl sérülten érkezett, ezért törlődött. Próbáld újra.",
+        "no_space": "Nincs elég szabad hely ezen a számítógépen."
+      }
+    },
+    "problem": {
+      "denied": "Harmony nem használhatja a mikrofont. Engedélyezd a SpeakWithHarmony számára a géped adatvédelmi beállításaiban, majd próbáld újra.",
+      "no_device": "Nem található mikrofon. Csatlakoztass egyet, majd próbáld újra.",
+      "failed": "Harmony most nem tud figyelni. Próbáld újra, vagy írj."
+    },
+    "hears": "Harmony hall téged…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "Amelyiket a géped használja"
+    }
+  },
+  "teaching": {
+    "change": "Csináljunk mást",
+    "goal": {
+      "speaking": "Beszéd",
+      "reading": "Olvasás",
+      "writing": "Írás",
+      "words_and_grammar": "Szavak és nyelvtan"
+    },
+    "reason": {
+      "start": "hogy megismerjelek",
+      "balance": "hogy egyensúlyban legyen a beszéd, az olvasás és az írás",
+      "due": "mert ideje átismételni korábbi szavakat",
+      "liked": "mert szereted",
+      "works": "mert utána többre emlékeztél",
+      "variety": "hogy kipróbáljunk valami mást",
+      "asked": "mert mást szerettél volna"
+    },
+    "method": {
+      "conversation": {
+        "name": "Beszélgetés",
+        "about": "Beszélj valamiről, ami fontos neked."
+      },
+      "tasks": {
+        "name": "Életből vett helyzet",
+        "about": "Játssz el egy jelenetet, például egy vacsorarendelést."
+      },
+      "shadowing": {
+        "name": "Együtt mondás",
+        "about": "Mondj mondatokat Harmonyval egyszerre. Mikrofon kell hozzá."
+      },
+      "retelling": {
+        "name": "Újramesélés",
+        "about": "Meséld el háromszor ugyanazt a történetet, egyre gyorsabban. Mikrofon kell hozzá."
+      },
+      "stories": {
+        "name": "Könnyű történet",
+        "about": "Olvass és hallgass meg egy rövid történetet, és válaszolj a kérdésekre."
+      },
+      "writing": {
+        "name": "Írás",
+        "about": "Írj valami rövidet, aztán javíts rajta."
+      },
+      "recall": {
+        "name": "Felidézés",
+        "about": "Idézz fel szavakat, mielőtt elfelejtenéd őket."
+      },
+      "explanation": {
+        "name": "Egy kis nyelvtan",
+        "about": "Egy szabály, két példa, aztán te használod."
+      }
+    }
+  },
+  "progress": {
+    "open": "Haladás",
+    "title": "Így haladsz: {{language}}",
+    "lead": "Harmony ezt a gépeden tárolja, és ez alapján tervezi meg a leckéidet. Az MI látja a szintedet és a szavakat, amelyeket gyakorolsz.",
+    "levels": "Szintek",
+    "skill": {
+      "speaking": "Beszéd",
+      "listening": "Hallás utáni értés",
+      "reading": "Olvasás",
+      "writing": "Írás"
+    },
+    "unknown": "Még nincs",
+    "estimate": "Ezek Harmony becslései A1-től (kezdő) C2-ig (mesterfok). Tévedhet is. Szintet csak hivatalos vizsga igazolhat.",
+    "time": "Eddig körülbelül {{hours}} órát töltöttél leckékkel.",
+    "path": "Az angolul beszélőknek egész napos tanfolyamon körülbelül {{hours}} óra kell, hogy ezen a nyelven dolgozni tudjanak: {{language}}.",
+    "pathAny": "A folyékony beszédhez több száz óra kell.",
+    "words": "Szavak és kifejezések",
+    "noWords": "Még nincs egy sem. Lecke után Harmony feljegyzi, mit tanultál, és másnap újra előveszi.",
+    "counts": "Megtanulva: {{total}}. Most gyakorlandó: {{due}}. Valószínűleg hetekig megmarad: {{lasting}}.",
+    "due": "Most gyakorlandó",
+    "forget": "Eltávolítás",
+    "forgetWord": "Eltávolítás: {{word}}",
+    "methods": "Feladatok",
+    "methodsLead": "Válaszd ki, miből szeretnél többet vagy kevesebbet. Mindenből marad egy kevés, mert a beszédet, az olvasást és az írást is gyakorolni kell.",
+    "prefer": {
+      "more": "Több",
+      "usual": "Szokásos",
+      "less": "Kevesebb"
+    },
+    "forgetAll": "Haladásom törlése",
+    "sure": "Ez törli a szavaidat és a szintjeidet ezen a nyelven: {{language}}. Nem vonható vissza. A leckéid megmaradnak.",
+    "yes": "Törlés",
+    "no": "Megtartás"
+  },
+  "setup": {
+    "step": "{{step}}. lépés, összesen: {{total}}",
+    "back": "Vissza",
+    "next": "Tovább",
+    "later": "Majd később",
+    "skip": "Beállítás kihagyása",
+    "finish": "Kezdem az első leckémet",
+    "ai": {
+      "title": "MI csatlakoztatása",
+      "lead": "Harmonynak mesterséges intelligencia (MI) kell a gondolkodáshoz. Az OpenRouter a legegyszerűbb: bejelentkezel, és ingyenes modellek válaszolnak neked minden nap. Vagy használj olyan MI-t, amely ezen a számítógépen fut.",
+      "ready": "Kész. Harmony ezt a modellt használja: {{model}}."
+    },
+    "voice": {
+      "title": "Adj hangot Harmonynak",
+      "lead": "Ezekkel a letöltésekkel beszélni is tudsz vele. Letöltés közben továbbléphetsz, vagy írhatsz is beszéd helyett."
+    },
+    "microphone": {
+      "title": "Próbáld ki a mikrofonodat",
+      "lead": "Mondj néhány szót bármelyik nyelven a kettő közül, és nézd meg, mit hall Harmony. A hangodat soha nem menti el.",
+      "start": "Mikrofon kipróbálása",
+      "heard": "Harmony ezt hallotta: „{{text}}”",
+      "unclear": "Harmony egy szót sem tudott kivenni. Próbáld újra, kicsit közelebb a mikrofonhoz.",
+      "downloading": "Harmony hallása még letöltődik. Már most elkezdheted, és beszélhetsz vele, amint kész.",
+      "missing": "Ha beszélni szeretnél Harmonyval, töltsd le a hallását. Írni mindig tudsz helyette."
+    }
+  },
+  "legal": {
+    "gateTitle": "Mielőtt elkezded",
+    "gateLead": "Harmony ingyenes, és a leckéid a gépeden maradnak. Kérjük, olvasd el, hogyan működik, és mihez járulsz hozzá.",
+    "changedTitle": "Valami megváltozott",
+    "changedLead": "Ezeknek a szövegeknek új változata van. Ami változott:",
+    "terms": "Felhasználói megállapodás",
+    "privacy": "Adatvédelmi szabályzat",
+    "read": "Elolvasás: {{name}}",
+    "back": "Vissza",
+    "accept": "Legalább 16 éves vagyok, és elfogadom a Felhasználói megállapodást és az Adatvédelmi szabályzatot.",
+    "changes": "Tudomásul veszem, hogy mindkettő bármikor megváltozhat, és hogy Harmony ilyenkor értesít, és újra kéri a hozzájárulásomat.",
+    "continue": "Tovább",
+    "binding": "Az angol szöveg az irányadó.",
+    "version": "Változat dátuma: {{date}}",
+    "draft": "Tervezet: ezt a szöveget jogász még nem nézte át."
+  },
+  "about": {
+    "open": "Névjegy",
+    "title": "Harmony névjegye",
+    "version": "Verzió: {{version}}",
+    "lead": "Harmony a Quanhex LLC MI-alapú nyelvtanára. Ingyenes és nyílt forráskódú.",
+    "source": "Forráskód",
+    "licenses": "Nyílt forráskódú licencek",
+    "licensesLead": "Minden, amiből Harmony készült, a licencével együtt.",
+    "licensesFailed": "A lista nem jeleníthető meg. Csak a telepített alkalmazásban van meg.",
+    "delete": "Minden törlése",
+    "deleteLead": "Törli erről a számítógépről a leckéidet, szavaidat, beállításaidat, kulcsaidat és a letöltött beszédmodelleket. Harmony ezután bezárul és újraindul.",
+    "deleteSure": "Törölsz mindent? Ez nem vonható vissza.",
+    "deleteYes": "Minden törlése most",
+    "deleteNo": "Megtartás"
+  },
+  "updates": {
+    "title": "Frissítések",
+    "automatic": "Új verzió keresése naponta egyszer",
+    "check": "Keresés most",
+    "restart": "Újraindítás most",
+    "page": "Letöltési oldal megnyitása",
+    "later": "Később",
+    "state": {
+      "not_installed": "Ez a példány a forráskódból fut, ezért nem keres frissítéseket.",
+      "idle": "",
+      "checking": "Új verzió keresése…",
+      "latest": "A legújabb verziót használod.",
+      "available": "Megjelent új verzió: {{version}}.",
+      "downloading": "Új verzió letöltése: {{version}}…",
+      "ready": "Az új verzió kész: {{version}}. Akkor indul el, amikor újra megnyitod Harmonyt.",
+      "failed": "Ez nem sikerült. Ellenőrizd az internetkapcsolatot, és próbáld újra."
+    }
+  },
+  "system": {
+    "microphone": "Harmony figyel, amíg beszélsz hozzá. A hang ezen a számítógépen marad, és soha nem lesz elmentve.",
+    "couldNotOpen": "Harmonyt nem sikerült megnyitni. Telepítsd újra.",
+    "notDeleted": "Néhány fájlt nem sikerült törölni. Töröld őket te:"
+  },
+  "email": {
+    "title": "Az e-mail-címed",
+    "lead": "Megoszthatod velünk az e-mail-címedet, hogy tudjuk, kik használják Harmonyt. Nem kötelező.",
+    "label": "Az e-mail-címed",
+    "consent": "Megosztom az e-mail-címemet a Quanhex LLC-vel, hogy tudják, ki használja Harmonyt. Időnként e-mailt küldhetnek nekem fontos újdonságokról. Bármikor leiratkozhatok.",
+    "share": "E-mail-címem megosztása",
+    "shared": "Erről a számítógépről megosztottad az e-mail-címedet.",
+    "remove": "E-mail-címem visszavonása",
+    "removed": "Az e-mail-címedet töröltük a listánkról.",
+    "problem": {
+      "invalid": "Ellenőrizd az e-mail-címet.",
+      "consent": "Előbb jelöld be a négyzetet, hogy tudjuk, beleegyezel.",
+      "offline": "Az e-mail-szolgáltatás nem érhető el. Ellenőrizd az internetkapcsolatot.",
+      "rate_limited": "Túl sok próbálkozás. Várj egy percet, majd próbáld újra.",
+      "failed": "Ez nem sikerült. Próbáld újra később.",
+      "no_token": "Ez a számítógép már nem tudja törölni. Írj a carlos@quanhex.com címre, és mi töröljük."
+    }
+  }
+}

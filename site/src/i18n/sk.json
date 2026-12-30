@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, bezplatná lektorka jazykov, s ktorou sa porozprávaš",
+    "description": "Harmony je bezplatná AI lektorka jazykov pre Windows, macOS a Linux. Hovor s ňou alebo píš v 31 jazykoch. Tvoje lekcie zostávajú na tvojom počítači."
+  },
+  "nav": {
+    "skip": "Prejsť na obsah",
+    "main": "Hlavná ponuka",
+    "download": "Stiahnuť",
+    "support": "Podporiť Harmony",
+    "language": "Jazyk"
+  },
+  "home": {
+    "title": "Bezplatná lektorka jazykov, s ktorou sa rozprávaš tvárou v tvár.",
+    "lead": "Harmony je AI lektorka, ktorá žije na tvojom počítači. Hovor s ňou alebo píš a ona odpovie v jazyku, ktorý sa učíš, s prekladom do tvojho.",
+    "download": "Stiahnuť Harmony",
+    "systems": "Pre Windows, macOS a Linux. Zadarmo a bez účtu v Harmony.",
+    "face": "Harmony, maľovaná žena s hnedými vlasmi, vencom z ruží, slivkovým závojom a zlatou svätožiarou",
+    "helpTitle": "Ako Harmony pomáha",
+    "talk": {
+      "title": "Skutočný rozhovor",
+      "text": "Hovorí, hýbe perami a počúva. Vždy vidíš, čo počula, skôr než sa to odošle, a namiesto hovorenia môžeš písať."
+    },
+    "correct": {
+      "title": "Láskavé opravy",
+      "text": "Keď niečo nie je správne, povie to správne a nechá ťa pokračovať."
+    },
+    "remember": {
+      "title": "Slovíčka, ktoré sa vracajú",
+      "text": "Po lekcii si poznačí nové slovíčka a vráti sa k nim, keď ich začínaš zabúdať."
+    },
+    "vary": {
+      "title": "Niečo pre každú zručnosť",
+      "text": "Rozhovory, scénky zo života, príbehy, písanie a trocha gramatiky. Povedz jej, čoho chceš viac."
+    },
+    "stepsTitle": "Od pozdravu k prvej lekcii",
+    "steps": {
+      "pick": "Vyber jazyk, ktorým hovoríš, a ten, ktorý sa chceš naučiť.",
+      "connect": "Pripoj AI: bezplatný účet OpenRouter alebo model, ktorý beží na tvojom počítači.",
+      "voice": "Stiahni si jej hlas a počúvanie alebo jednoducho píš.",
+      "talk": "Pozdrav ju. Nabudúce nadviaže tam, kde ste skončili."
+    },
+    "freeTitle": "Zadarmo, a aj AI môže byť zadarmo",
+    "freeText": "Žiadna cena, predplatné ani reklamy. Bezplatné modely OpenRouter dovoľujú asi 50 odpovedí denne a model na tvojom počítači nemá žiadny limit. Ak si vyberieš platený model, platíš OpenRouter, nie nám.",
+    "privateTitle": "Tvoje lekcie zostávajú tvoje",
+    "privateText": "Lekcie, slovíčka a nastavenia sa ukladajú na tvojom počítači. Tvoj hlas sa nikdy neukladá ani nikam neposiela. Čo povieš, ide ako text do AI, ktorú si vyberieš. S modelom na vlastnom počítači to počítač nikdy neopustí.",
+    "privateLink": "Prečítať zásady ochrany súkromia",
+    "languagesTitle": "31 jazykov",
+    "languagesText": "Môžeš sa učiť ktorýkoľvek z nich a v ktoromkoľvek z nich vie Harmony vysvetľovať.",
+    "honestTitle": "Čo nedokáže",
+    "honestText": "Harmony je AI a AI robí chyby. Malé modely ich robia viac. Môže sa prepočuť, najmä pri cudzom prízvuku. Jej odhad tvojej úrovne nie je certifikát a plynulosť si vyžaduje stovky hodín.",
+    "questionsTitle": "Otázky",
+    "questions": {
+      "human": {
+        "q": "Je Harmony skutočný človek?",
+        "a": "Nie. Jej slová píše model AI, hlas vytvára počítač a jej tvár je výtvarné dielo."
+      },
+      "offline": {
+        "q": "Funguje bez internetu?",
+        "a": "Áno, ak používaš model na svojom počítači. Jej hlas a počúvanie po stiahnutí vždy fungujú na tvojom počítači."
+      },
+      "computer": {
+        "q": "Aký počítač potrebujem?",
+        "a": "Windows 10 alebo novší, macOS 13 alebo novší, alebo aktuálny 64-bitový Linux. AI na vlastnom počítači potrebuje viac: dobrý začiatok je 16 GB pamäte alebo viac."
+      },
+      "topics": {
+        "q": "O čom sa môžem rozprávať?",
+        "a": "O každodennom živote, cestovaní, práci, záľubách a mnohom inom. Harmony sa drží učenia jazykov: nehovorí o sexe ani drogách a nepomáha s násilím ani trestnou činnosťou. V náboženstve a politike nestojí na žiadnej strane."
+      },
+      "age": {
+        "q": "Koľko musím mať rokov?",
+        "a": "Aspoň 16."
+      },
+      "code": {
+        "q": "Môžem vidieť kód?",
+        "a": "Áno. Harmony má otvorený zdrojový kód pod licenciou AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Stiahnuť Harmony",
+    "lead": "Zadarmo pre Windows, macOS a Linux.",
+    "none": "Prvá verzia ešte nevyšla. Objaví sa tu.",
+    "version": "Verzia {{version}}, {{date}}",
+    "yours": "Pre tvoj počítač",
+    "windows": "Windows",
+    "macArm": "Mac s čipom Apple (M1 alebo novším)",
+    "macIntel": "Mac s procesorom Intel",
+    "deb": "Linux: Debian, Ubuntu a podobné",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Nevieš, aký máš Mac? Otvor ponuku Apple a vyber „O tomto Macu“.",
+    "warningTitle": "Ak ťa počítač varuje",
+    "warningText": "Harmony zatiaľ nie je podpísaná plateným certifikátom, takže ju Windows a macOS nepoznajú. Sťahuj ju iba z tejto stránky.",
+    "warningWindows": "Windows: klikni na „Ďalšie informácie“ a potom na „Spustiť aj tak“.",
+    "warningMac": "Mac: skús Harmony raz otvoriť. Potom otvor Systémové nastavenia, vyber „Súkromie a bezpečnosť“ a klikni na „Otvoriť aj tak“.",
+    "checkTitle": "Skontroluj stiahnutý súbor",
+    "checkText": "Na stránke vydania je pri každom súbore kontrolný súčet (SHA-256). Musí sa zhodovať so súborom, ktorý máš stiahnutý.",
+    "releases": "Všetky verzie na GitHube"
+  },
+  "support": {
+    "title": "Podporiť Harmony",
+    "lead": "Harmony je zadarmo a všetky funkcie zadarmo zostanú. Ak ti pomáha, môžeš nechať sprepitné.",
+    "custom": "Zvoliť sumu",
+    "note": "Platíš na stránke Stripe. Sprepitné je dobrovoľné, nekupuješ si ním žiadne funkcie, nie je darom na daňové účely a nedá sa vrátiť, ak zákon neustanovuje inak.",
+    "emailTitle": "Pozdrav nás e-mailom",
+    "emailLead": "Môžeš nám dať svoj e-mail, aby sme vedeli, kto Harmony používa. Nie je to nutné.",
+    "email": "Tvoj e-mail",
+    "consent": "Zdieľať môj e-mail so spoločnosťou Quanhex LLC, aby vedela, kto používa Harmony. Občas mi môže poslať e-mail o dôležitých novinkách. Kedykoľvek to môžem odvolať.",
+    "share": "Zdieľať môj e-mail",
+    "robot": "Cloudflare Turnstile overuje, že si človek.",
+    "status": {
+      "sending": "Odosiela sa…",
+      "shared": "Ďakujeme! Tvoj e-mail bol zdieľaný.",
+      "invalid": "Skontroluj e-mailovú adresu.",
+      "consent": "Najprv zaškrtni políčko, aby sme vedeli, že súhlasíš.",
+      "robot": "Overenie, že si človek, sa nedokončilo. Skús to znova.",
+      "failed": "Nepodarilo sa to. Skús to neskôr.",
+      "closed": "Zdieľanie zatiaľ nie je spustené."
+    },
+    "undo": "Ak chceš svoj e-mail vymazať, napíš na {{email}}."
+  },
+  "legal": {
+    "terms": "Používateľská zmluva",
+    "privacy": "Zásady ochrany súkromia",
+    "binding": "Záväzné je anglické znenie.",
+    "version": "Verzia zo dňa {{date}}",
+    "draft": "Návrh: tento text zatiaľ neskontroloval právnik."
+  },
+  "footer": {
+    "label": "Viac o Harmony",
+    "code": "Zdrojový kód",
+    "contact": "Kontakt",
+    "by": "Harmony vytvára Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Táto stránka neexistuje",
+    "home": "Prejsť na hlavnú stránku"
+  }
+}

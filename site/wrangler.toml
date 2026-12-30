@@ -1,0 +1,17 @@
+# The website, a Worker that serves the built pages. Deployed only by the Site workflow.
+name = "harmony-site"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+# No usage data from Wrangler to Cloudflare.
+send_metrics = false
+routes = [{ pattern = "speakwithharmony.com", custom_domain = true }]
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+# Only the home page needs code, to choose the visitor's language.
+run_worker_first = ["/"]

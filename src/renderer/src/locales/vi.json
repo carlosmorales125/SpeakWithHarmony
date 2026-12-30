@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony, tranh vẽ người phụ nữ tóc nâu, đội vòng hoa hồng, khăn voan màu mận và có vầng hào quang vàng",
+    "failed": "Không thể hiển thị khuôn mặt của Harmony trên máy tính này."
+  },
+  "storage": {
+    "locked": "Hiện Harmony không thể mở khóa các bài học đã lưu của bạn. Không có gì bị xóa, nhưng cuộc trò chuyện này sẽ không được lưu. Hãy mở khóa chuỗi khóa (keychain hoặc keyring) của máy, rồi mở lại Harmony.",
+    "error": "Harmony không thể mở các bài học đã lưu của bạn. Không có gì bị xóa, nhưng cuộc trò chuyện này sẽ không được lưu."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Đã xảy ra lỗi. Hãy đóng Harmony rồi mở lại."
+  },
+  "callback": {
+    "approved": {
+      "title": "Đã kết nối Harmony",
+      "message": "Bạn có thể đóng trang này và quay lại Harmony."
+    },
+    "denied": {
+      "title": "Chưa kết nối được Harmony",
+      "message": "Không có gì thay đổi. Bạn có thể đóng trang này và quay lại Harmony."
+    }
+  },
+  "ai": {
+    "open": "Kết nối AI",
+    "title": "AI của Harmony",
+    "close": "Đóng",
+    "lead": "Harmony suy nghĩ bằng AI do bạn chọn. Hãy dùng một AI trực tuyến miễn phí, hoặc một AI chạy trên máy tính của bạn.",
+    "loadError": "Đã xảy ra lỗi. Hãy đóng cửa sổ này và thử lại.",
+    "using": "Đang dùng {{model}}",
+    "none": "Chưa kết nối AI nào.",
+    "localOnly": "Chưa có mô hình nào sẵn sàng trên máy chủ của bạn. Harmony sẽ không kết nối mạng trừ khi bạn chọn một mô hình trực tuyến.",
+    "runs": {
+      "this_computer": "Những gì bạn nhập chỉ ở trên máy tính này.",
+      "elsewhere": "Những gì bạn nhập được gửi qua internet đến công ty vận hành mô hình này.",
+      "unknown": "Những gì bạn nhập được gửi đến máy chủ bạn đã thiết lập. Harmony không biết nội dung đó có rời khỏi máy chủ hay không."
+    },
+    "openRouter": {
+      "title": "Trực tuyến, qua OpenRouter",
+      "lead": "Đăng nhập bằng tài khoản miễn phí. Các mô hình miễn phí cho khoảng 50 câu trả lời mỗi ngày.",
+      "connect": "Đăng nhập OpenRouter",
+      "waiting": "Hãy hoàn tất đăng nhập trong trình duyệt.",
+      "cancel": "Hủy",
+      "connected": "Đã kết nối, bằng khóa có đuôi {{ending}}.",
+      "left": "Hôm nay còn {{remaining}}/{{limit}} câu trả lời miễn phí.",
+      "notSaved": "Khóa sẽ bị xóa khi bạn đóng Harmony.",
+      "remove": "Ngắt kết nối",
+      "rememberWeak": "Vẫn lưu khóa. Máy tính này không thể bảo vệ khóa thật tốt.",
+      "noProtection": "Máy tính này không thể bảo vệ khóa đã lưu, nên lần sau bạn sẽ phải đăng nhập lại.",
+      "paste": "Dùng khóa thay thế",
+      "key": "Khóa OpenRouter",
+      "save": "Lưu khóa",
+      "getKey": "Lấy khóa",
+      "privacy": "Cài đặt quyền riêng tư của OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter không chấp nhận khóa này.",
+        "offline": "Không thể kết nối với OpenRouter. Hãy kiểm tra kết nối internet.",
+        "service": "OpenRouter đang gặp sự cố. Hãy thử lại sau.",
+        "denied": "OpenRouter chưa được cấp quyền. Không có gì thay đổi.",
+        "timeout": "Đăng nhập mất quá nhiều thời gian. Hãy thử lại.",
+        "cancelled": "Đã hủy đăng nhập.",
+        "browser": "Không thể mở trình duyệt. Hãy dùng khóa thay thế."
+      }
+    },
+    "local": {
+      "title": "Trên máy tính này",
+      "lead": "Riêng tư, không giới hạn mỗi ngày. Bạn cần Ollama hoặc LM Studio đã có sẵn một mô hình.",
+      "other": "Tự thiết lập",
+      "found": "{{name}} đang chạy trên máy tính này.",
+      "use": "Dùng {{name}}",
+      "kind": "Chương trình",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Máy chủ khác"
+      },
+      "address": "Địa chỉ",
+      "key": "Khóa, nếu cần",
+      "keySaved": "Đã lưu một khóa. Để trống ô này nếu muốn giữ khóa đó.",
+      "save": "Kết nối",
+      "off": "Ngừng sử dụng",
+      "get": "Tải {{name}}",
+      "state": {
+        "running": "Đã kết nối.",
+        "empty": "Chương trình đang chạy nhưng chưa có mô hình. Hãy tải một mô hình trong đó, rồi kết nối lại.",
+        "not_running": "Không có phản hồi từ địa chỉ này. Hãy mở chương trình và thử lại.",
+        "needs_key": "Máy chủ này cần khóa.",
+        "not_recognized": "Có phản hồi từ địa chỉ này, nhưng không phải chương trình bạn đã chọn."
+      },
+      "problem": {
+        "invalid": "Harmony không thể dùng địa chỉ này.",
+        "needs_https": "Máy chủ trên internet cần địa chỉ bắt đầu bằng https."
+      }
+    },
+    "model": {
+      "title": "Mô hình",
+      "search": "Tìm mô hình",
+      "automatic": "Để Harmony chọn",
+      "shown": "Đang hiển thị {{shown}}/{{total}}. Hãy tìm kiếm để xem các mô hình khác.",
+      "offline": "Hiện không thể tải danh sách của OpenRouter.",
+      "free": "Miễn phí",
+      "local": "Trên máy chủ của bạn, không mất phí",
+      "cost": "Khoảng {{cost}} cho 100 câu trả lời",
+      "problem": {
+        "small_context": "Mô hình này không nhớ được cả cuộc trò chuyện.",
+        "too_big": "Mô hình này có thể quá lớn so với bộ nhớ của máy tính.",
+        "sends_out": "Mô hình này gửi những gì bạn nhập lên internet."
+      }
+    },
+    "settings": "Cài đặt AI"
+  },
+  "languages": {
+    "back": "Quay lại",
+    "speak": "Tôi nói",
+    "learning": "Tôi học"
+  },
+  "chat": {
+    "label": "Cuộc trò chuyện",
+    "new": "Bài học mới",
+    "message": "Tin nhắn của bạn",
+    "placeholder": "Nhắn cho Harmony",
+    "send": "Gửi",
+    "stop": "Dừng",
+    "thinking": "Harmony đang suy nghĩ…",
+    "retry": "Thử lại",
+    "error": "Không thành công. Vui lòng thử lại.",
+    "connect": "Harmony cần AI để trả lời bạn. Hãy kết nối một AI miễn phí, hoặc một AI chạy trên máy tính của bạn.",
+    "noLocal": "Chưa có mô hình nào sẵn sàng trên máy chủ của bạn. Hãy mở chương trình đó, hoặc chọn AI khác.",
+    "problem": {
+      "no_model": "Harmony chưa có AI để trả lời. Tin nhắn của bạn đã được lưu.",
+      "bad_key": "OpenRouter hoặc máy chủ của bạn không chấp nhận khóa. Hãy kết nối lại trong Cài đặt AI.",
+      "no_credits": "Tài khoản OpenRouter của bạn không còn tín dụng cho mô hình này. Hãy chọn một mô hình miễn phí trong Cài đặt AI.",
+      "model_missing": "Mô hình này không còn nữa. Hãy chọn mô hình khác trong Cài đặt AI.",
+      "data_policy": "Cài đặt quyền riêng tư OpenRouter của bạn không cho phép mô hình này. Hãy thay đổi cài đặt, hoặc chọn mô hình khác.",
+      "timeout": "AI mất quá nhiều thời gian để trả lời.",
+      "rate_limited": "Quá nhiều tin nhắn cùng lúc. Hãy đợi một phút rồi thử lại.",
+      "daily_limit": "Bạn đã dùng hết câu trả lời miễn phí hôm nay. Hãy thử lại vào ngày mai, hoặc chọn một mô hình trên máy tính của bạn.",
+      "prompt_too_long": "Tin nhắn này quá dài đối với mô hình. Hãy chia thành các phần nhỏ hơn để gửi.",
+      "service": "Dịch vụ AI đang gặp sự cố. Hãy thử lại sau.",
+      "refused": "AI không trả lời tin nhắn này. Nếu bạn đang gặp nguy hiểm, hãy liên hệ với dịch vụ khẩn cấp tại nơi bạn ở.",
+      "offline": "Không thể kết nối với AI. Hãy kiểm tra kết nối internet.",
+      "local_offline": "AI trên máy chủ của bạn không phản hồi. Hãy mở chương trình đó rồi thử lại.",
+      "bad_answer": "Không thể dùng câu trả lời của AI.",
+      "stopped": "Bạn đã dừng Harmony ở đây.",
+      "interrupted": "Harmony bị ngắt trước khi nói xong.",
+      "unknown": "Đã xảy ra lỗi khi Harmony đang trả lời."
+    }
+  },
+  "voice": {
+    "settings": "Cài đặt giọng nói",
+    "title": "Giọng nói của Harmony",
+    "lead": "Harmony nói và nghe ngay trên máy tính của bạn. Tính năng này hoạt động không cần internet, và giọng nói của bạn không bao giờ được lưu hay gửi đi đâu.",
+    "talk": "Nói",
+    "stopListening": "Ngừng nghe",
+    "starting": "Đang chuẩn bị nghe…",
+    "listening": "Harmony đang nghe. Bạn hãy nói gì đó.",
+    "hearing": {
+      "title": "Nghe",
+      "lead": "Cần có để nói chuyện với Harmony. Cô ấy có thể nghe nhầm, nhất là khi bạn nói có giọng, nên bạn luôn thấy những gì cô ấy nghe được."
+    },
+    "heard": "Đây là những gì Harmony nghe được. Nhấp vào để sửa, hoặc đợi để tự động gửi.",
+    "level": "Độ lớn giọng nói của bạn",
+    "offer": {
+      "text": "Harmony có thể nói thành tiếng. Giọng nói của cô ấy được tải xuống miễn phí.",
+      "open": "Tải giọng nói",
+      "no": "Chỉ văn bản"
+    },
+    "speaking": {
+      "title": "Nói",
+      "lead": "Một giọng nói cho cả 31 ngôn ngữ.",
+      "on": "Nói thành tiếng",
+      "slow": "Nói chậm",
+      "which": "Chọn giọng nào?",
+      "name": "Giọng {{number}}",
+      "listen": "Phát",
+      "play": "Phát {{name}}"
+    },
+    "download": {
+      "start": "Tải xuống ({{size}})",
+      "continue": "Tiếp tục tải xuống ({{size}})",
+      "stop": "Tạm dừng",
+      "remove": "Xóa khỏi máy tính này ({{size}})",
+      "progress": "{{received}} / {{size}}",
+      "problem": {
+        "failed": "Quá trình tải xuống đã dừng. Hãy kiểm tra kết nối internet rồi tiếp tục.",
+        "damaged": "Một tệp tải về bị hỏng và đã được xóa. Hãy thử lại.",
+        "no_space": "Máy tính này không đủ dung lượng trống."
+      }
+    },
+    "problem": {
+      "denied": "Harmony không được phép dùng micrô. Hãy cho phép SpeakWithHarmony trong cài đặt quyền riêng tư của máy tính, rồi thử lại.",
+      "no_device": "Không tìm thấy micrô. Hãy kết nối micrô rồi thử lại.",
+      "failed": "Hiện Harmony không thể nghe. Hãy thử lại, hoặc nhập văn bản."
+    },
+    "hears": "Harmony đang nghe thấy bạn…",
+    "microphone": {
+      "which": "Micrô",
+      "system": "Micrô máy tính đang dùng"
+    }
+  },
+  "teaching": {
+    "change": "Làm việc khác",
+    "goal": {
+      "speaking": "Nói",
+      "reading": "Đọc",
+      "writing": "Viết",
+      "words_and_grammar": "Từ vựng và ngữ pháp"
+    },
+    "reason": {
+      "start": "để làm quen với bạn",
+      "balance": "để cân bằng giữa nói, đọc và viết",
+      "due": "vì đã đến lúc ôn lại các từ trước đây",
+      "liked": "vì bạn thích hoạt động này",
+      "works": "vì bạn nhớ được nhiều hơn sau hoạt động này",
+      "variety": "để thử điều gì đó khác",
+      "asked": "vì bạn muốn làm việc khác"
+    },
+    "method": {
+      "conversation": {
+        "name": "Trò chuyện",
+        "about": "Nói về điều bạn quan tâm."
+      },
+      "tasks": {
+        "name": "Tình huống thực tế",
+        "about": "Đóng vai trong một tình huống, chẳng hạn như gọi món ăn tối."
+      },
+      "shadowing": {
+        "name": "Nói cùng nhau",
+        "about": "Nói các cụm từ cùng lúc với Harmony. Cần có micrô."
+      },
+      "retelling": {
+        "name": "Kể lại",
+        "about": "Kể cùng một câu chuyện ba lần, lần sau nhanh hơn lần trước. Cần có micrô."
+      },
+      "stories": {
+        "name": "Truyện dễ",
+        "about": "Đọc và nghe một truyện ngắn, rồi trả lời câu hỏi về truyện."
+      },
+      "writing": {
+        "name": "Viết",
+        "about": "Viết một đoạn ngắn, rồi sửa cho hay hơn."
+      },
+      "recall": {
+        "name": "Ghi nhớ",
+        "about": "Ôn lại các từ ngay trước khi bạn quên chúng."
+      },
+      "explanation": {
+        "name": "Một chút ngữ pháp",
+        "about": "Một quy tắc, hai ví dụ, rồi bạn tự áp dụng."
+      }
+    }
+  },
+  "progress": {
+    "open": "Tiến độ",
+    "title": "{{language}} của bạn",
+    "lead": "Harmony lưu thông tin này trên máy tính của bạn và dùng nó để lên kế hoạch cho các bài học. AI của bạn thấy trình độ và những từ bạn đang luyện.",
+    "levels": "Trình độ",
+    "skill": {
+      "speaking": "Nói",
+      "listening": "Nghe",
+      "reading": "Đọc",
+      "writing": "Viết"
+    },
+    "unknown": "Chưa có",
+    "estimate": "Đây là ước tính của Harmony, từ A1 (mới bắt đầu) đến C2 (thành thạo). Cô ấy có thể sai. Chỉ kỳ thi chính thức mới có thể chứng nhận trình độ.",
+    "time": "Bạn đã học khoảng {{hours}} giờ.",
+    "path": "{{language}}: người nói tiếng Anh học toàn thời gian cần khoảng {{hours}} giờ để dùng được trong công việc.",
+    "pathAny": "Để nói trôi chảy cần hàng trăm giờ.",
+    "words": "Từ và cụm từ",
+    "noWords": "Chưa có. Sau mỗi bài học, Harmony ghi lại những gì bạn đã học và ôn lại vào ngày hôm sau.",
+    "counts": "Đã học: {{total}}. Cần luyện ngay: {{due}}. Có thể nhớ được nhiều tuần: {{lasting}}.",
+    "due": "Cần luyện ngay",
+    "forget": "Xóa",
+    "forgetWord": "Xóa {{word}}",
+    "methods": "Hoạt động",
+    "methodsLead": "Chọn hoạt động bạn muốn làm nhiều hơn hoặc ít hơn. Mỗi loại vẫn được giữ lại một ít, vì nói, đọc và viết đều cần luyện tập.",
+    "prefer": {
+      "more": "Nhiều hơn",
+      "usual": "Bình thường",
+      "less": "Ít hơn"
+    },
+    "forgetAll": "Xóa tiến độ của tôi",
+    "sure": "Thao tác này xóa các từ và trình độ của bạn ({{language}}). Không thể hoàn tác. Các bài học vẫn được giữ lại.",
+    "yes": "Xóa",
+    "no": "Giữ lại"
+  },
+  "setup": {
+    "step": "Bước {{step}}/{{total}}",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "later": "Để sau",
+    "skip": "Bỏ qua thiết lập",
+    "finish": "Bắt đầu bài học đầu tiên",
+    "ai": {
+      "title": "Kết nối AI",
+      "lead": "Harmony cần AI để suy nghĩ. OpenRouter là cách dễ nhất: chỉ cần đăng nhập, các mô hình miễn phí sẽ trả lời bạn mỗi ngày. Hoặc dùng một AI chạy trên máy tính này.",
+      "ready": "Đã sẵn sàng. Harmony sẽ dùng {{model}}."
+    },
+    "voice": {
+      "title": "Cho Harmony giọng nói",
+      "lead": "Với các tệp tải xuống này, bạn có thể nói chuyện với cô ấy. Bạn có thể tiếp tục trong lúc tải, hoặc nhập văn bản."
+    },
+    "microphone": {
+      "title": "Thử micrô",
+      "lead": "Hãy nói vài từ bằng một trong hai ngôn ngữ và xem Harmony nghe được gì. Giọng nói của bạn không bao giờ được lưu.",
+      "start": "Thử micrô của tôi",
+      "heard": "Harmony nghe được: “{{text}}”",
+      "unclear": "Harmony không nghe rõ từ nào. Hãy thử lại, gần micrô hơn một chút.",
+      "downloading": "Phần nghe của Harmony vẫn đang tải xuống. Bạn có thể bắt đầu ngay và nói chuyện với cô ấy khi tải xong.",
+      "missing": "Để nói chuyện với Harmony, hãy tải xuống phần nghe của cô ấy. Bạn luôn có thể nhập văn bản."
+    }
+  },
+  "legal": {
+    "gateTitle": "Trước khi bắt đầu",
+    "gateLead": "Harmony miễn phí, và các bài học của bạn ở lại trên máy tính của bạn. Hãy đọc về cách cô ấy hoạt động và những gì bạn đồng ý.",
+    "changedTitle": "Có thay đổi",
+    "changedLead": "Các văn bản này có phiên bản mới. Những thay đổi:",
+    "terms": "Thỏa thuận người dùng",
+    "privacy": "Chính sách quyền riêng tư",
+    "read": "Đọc {{name}}",
+    "back": "Quay lại",
+    "accept": "Tôi từ 16 tuổi trở lên, và tôi chấp nhận Thỏa thuận người dùng và Chính sách quyền riêng tư.",
+    "changes": "Tôi hiểu rằng cả hai có thể thay đổi bất cứ lúc nào, và khi đó Harmony sẽ báo cho tôi và đề nghị tôi đồng ý lại.",
+    "continue": "Tiếp tục",
+    "binding": "Bản tiếng Anh là bản có giá trị.",
+    "version": "Phiên bản ngày {{date}}",
+    "draft": "Bản nháp: luật sư chưa xem xét văn bản này."
+  },
+  "about": {
+    "open": "Giới thiệu",
+    "title": "Giới thiệu về Harmony",
+    "version": "Phiên bản {{version}}",
+    "lead": "Harmony là gia sư AI của Quanhex LLC, miễn phí và có mã nguồn mở.",
+    "source": "Mã nguồn",
+    "licenses": "Giấy phép nguồn mở",
+    "licensesLead": "Mọi thành phần tạo nên Harmony, kèm theo giấy phép.",
+    "licensesFailed": "Không thể hiển thị danh sách. Danh sách chỉ có trong ứng dụng đã cài đặt.",
+    "delete": "Xóa tất cả",
+    "deleteLead": "Xóa các bài học, từ vựng, cài đặt, khóa và mô hình giọng nói đã tải xuống khỏi máy tính này. Sau đó Harmony sẽ đóng và khởi động lại.",
+    "deleteSure": "Xóa tất cả? Không thể hoàn tác.",
+    "deleteYes": "Xóa tất cả ngay",
+    "deleteNo": "Giữ lại"
+  },
+  "updates": {
+    "title": "Cập nhật",
+    "automatic": "Kiểm tra phiên bản mới mỗi ngày một lần",
+    "check": "Kiểm tra ngay",
+    "restart": "Khởi động lại ngay",
+    "page": "Mở trang tải xuống",
+    "later": "Để sau",
+    "state": {
+      "not_installed": "Bản này chạy từ mã nguồn nên không kiểm tra cập nhật.",
+      "idle": "",
+      "checking": "Đang kiểm tra phiên bản mới…",
+      "latest": "Bạn đang dùng phiên bản mới nhất.",
+      "available": "Đã có phiên bản {{version}}.",
+      "downloading": "Đang tải xuống phiên bản {{version}}…",
+      "ready": "Phiên bản {{version}} đã sẵn sàng. Phiên bản này sẽ chạy khi bạn mở lại Harmony.",
+      "failed": "Không thành công. Hãy kiểm tra kết nối internet và thử lại."
+    }
+  },
+  "system": {
+    "microphone": "Harmony lắng nghe khi bạn nói chuyện với cô ấy. Âm thanh chỉ ở trên máy tính này và không bao giờ được lưu.",
+    "couldNotOpen": "Không thể mở Harmony. Vui lòng cài đặt lại.",
+    "notDeleted": "Không thể xóa một số tệp. Bạn hãy tự xóa chúng:"
+  },
+  "email": {
+    "title": "Email của bạn",
+    "lead": "Bạn có thể chia sẻ email để chúng tôi biết ai đang dùng Harmony. Điều này không bắt buộc.",
+    "label": "Email của bạn",
+    "consent": "Chia sẻ email của tôi với Quanhex LLC để họ biết ai đang dùng Harmony. Thỉnh thoảng họ có thể gửi email cho tôi về các cập nhật quan trọng. Tôi có thể ngừng nhận bất cứ lúc nào.",
+    "share": "Chia sẻ email của tôi",
+    "shared": "Bạn đã chia sẻ email từ máy tính này.",
+    "remove": "Rút lại email của tôi",
+    "removed": "Email của bạn đã được xóa khỏi danh sách của chúng tôi.",
+    "problem": {
+      "invalid": "Hãy kiểm tra địa chỉ email.",
+      "consent": "Hãy đánh dấu vào ô trước, để chúng tôi biết bạn đồng ý.",
+      "offline": "Không thể kết nối với dịch vụ email. Hãy kiểm tra kết nối internet.",
+      "rate_limited": "Quá nhiều lần thử. Hãy đợi một phút rồi thử lại.",
+      "failed": "Không thành công. Hãy thử lại sau.",
+      "no_token": "Máy tính này không thể xóa email đó nữa. Hãy viết cho carlos@quanhex.com và chúng tôi sẽ xóa."
+    }
+  }
+}

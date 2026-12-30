@@ -12,3 +12,4 @@ CLAUDE.md
 README.md
 # Moved from the prototype as it was: the drawing code is easier to compare that way.
 src/renderer/src/face/*.js
+src/main/db/migrations/

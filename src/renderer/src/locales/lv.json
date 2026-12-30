@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony: gleznota sieviete ar brūniem matiem, rožu vainagu, plūmju krāsas plīvuru un zelta oreolu",
+    "failed": "Šajā datorā nevar uzzīmēt Harmony seju."
+  },
+  "storage": {
+    "locked": "Harmony pašlaik nevar atslēgt tavas saglabātās nodarbības. Nekas nav izdzēsts, taču šī saruna netiks saglabāta. Atslēdz sava datora atslēgu saišķi un atver Harmony vēlreiz.",
+    "error": "Harmony nevar atvērt tavas saglabātās nodarbības. Nekas nav izdzēsts, taču šī saruna netiks saglabāta."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Radās kļūda. Aizver Harmony un atver viņu vēlreiz."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony ir savienota",
+      "message": "Vari aizvērt šo lapu un atgriezties pie Harmony."
+    },
+    "denied": {
+      "title": "Harmony netika savienota",
+      "message": "Nekas nav mainīts. Vari aizvērt šo lapu un atgriezties pie Harmony."
+    }
+  },
+  "ai": {
+    "open": "Pievienot MI",
+    "title": "Harmony MI",
+    "close": "Aizvērt",
+    "lead": "Harmony domā ar tevis izvēlētu mākslīgo intelektu (MI). Izmanto bezmaksas MI tiešsaistē vai tādu, kas darbojas tavā datorā.",
+    "loadError": "Radās kļūda. Aizver šo logu un mēģini vēlreiz.",
+    "using": "Modelis: {{model}}",
+    "none": "Vēl nav pievienots neviens MI.",
+    "localOnly": "Tavā serverī nav gatava modeļa. Harmony neizmantos internetu, ja vien neizvēlēsies tiešsaistes modeli.",
+    "runs": {
+      "this_computer": "Tas, ko raksti, paliek šajā datorā.",
+      "elsewhere": "Tas, ko raksti, pa internetu tiek nosūtīts uzņēmumam, kas uztur šo modeli.",
+      "unknown": "Tas, ko raksti, nonāk tevis iestatītajā serverī. Harmony nevar zināt, vai tas no turienes tiek sūtīts tālāk."
+    },
+    "openRouter": {
+      "title": "Tiešsaistē, ar OpenRouter",
+      "lead": "Pieraksties ar bezmaksas kontu. Bezmaksas modeļi dienā sniedz aptuveni 50 atbildes.",
+      "connect": "Pierakstīties OpenRouter",
+      "waiting": "Pabeidz pierakstīšanos pārlūkā.",
+      "cancel": "Atcelt",
+      "connected": "Savienots. Atslēgas beigas: {{ending}}.",
+      "left": "Šodien atlikušās bezmaksas atbildes: {{remaining}} no {{limit}}.",
+      "notSaved": "Kad Harmony tiek aizvērta, atslēga tiek aizmirsta.",
+      "remove": "Atvienot",
+      "rememberWeak": "Tomēr saglabāt atslēgu. Šis dators nevar to labi aizsargāt.",
+      "noProtection": "Šis dators nevar aizsargāt saglabātu atslēgu, tāpēc nākamreiz būs jāpierakstās vēlreiz.",
+      "paste": "Izmantot atslēgu",
+      "key": "OpenRouter atslēga",
+      "save": "Saglabāt atslēgu",
+      "getKey": "Iegūt atslēgu",
+      "privacy": "OpenRouter privātuma iestatījumi",
+      "problem": {
+        "bad_key": "OpenRouter nepieņem šo atslēgu.",
+        "offline": "OpenRouter nav sasniedzams. Pārbaudi interneta savienojumu.",
+        "service": "OpenRouter pašlaik ir traucējumi. Mēģini vēlāk.",
+        "denied": "OpenRouter netika dota atļauja. Nekas nav mainīts.",
+        "timeout": "Pierakstīšanās ilga pārāk ilgi. Mēģini vēlreiz.",
+        "cancelled": "Pierakstīšanās tika atcelta.",
+        "browser": "Neizdevās atvērt pārlūku. Izmanto atslēgu."
+      }
+    },
+    "local": {
+      "title": "Šajā datorā",
+      "lead": "Privāti un bez dienas ierobežojuma. Vajadzīga programma Ollama vai LM Studio ar modeli.",
+      "other": "Iestatīt pašrocīgi",
+      "found": "{{name}} darbojas šajā datorā.",
+      "use": "Izmantot {{name}}",
+      "kind": "Programma",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Cits serveris"
+      },
+      "address": "Adrese",
+      "key": "Atslēga, ja vajadzīga",
+      "keySaved": "Atslēga ir saglabāta. Lai to paturētu, atstāj šo lauku tukšu.",
+      "save": "Savienot",
+      "off": "Vairs neizmantot",
+      "get": "Iegūt {{name}}",
+      "state": {
+        "running": "Savienots.",
+        "empty": "Programma darbojas, bet tajā vēl nav modeļa. Lejupielādē to tur un savieno vēlreiz.",
+        "not_running": "Šajā adresē nekas neatbild. Atver programmu un mēģini vēlreiz.",
+        "needs_key": "Šim serverim vajadzīga atslēga.",
+        "not_recognized": "Šajā adresē kaut kas atbild, bet tā nav tevis izvēlētā programma."
+      },
+      "problem": {
+        "invalid": "Šo adresi Harmony nevar izmantot.",
+        "needs_https": "Internetā esoša servera adresei jāsākas ar https."
+      }
+    },
+    "model": {
+      "title": "Modelis",
+      "search": "Meklēt modeļus",
+      "automatic": "Lai izvēlas Harmony",
+      "shown": "Redzami: {{shown}} no {{total}}. Meklē, lai redzētu citus.",
+      "offline": "OpenRouter sarakstu pašlaik nevar ielādēt.",
+      "free": "Bez maksas",
+      "local": "Tavā serverī, bez maksas",
+      "cost": "Aptuveni {{cost}} par 100 atbildēm",
+      "problem": {
+        "small_context": "Tajā neietilpst visa saruna.",
+        "too_big": "Tas var būt par lielu šī datora atmiņai.",
+        "sends_out": "Tas sūta internetā to, ko raksti."
+      }
+    },
+    "settings": "MI iestatījumi"
+  },
+  "languages": {
+    "back": "Atpakaļ",
+    "speak": "Es runāju",
+    "learning": "Es mācos"
+  },
+  "chat": {
+    "label": "Saruna",
+    "new": "Jauna nodarbība",
+    "message": "Tava ziņa",
+    "placeholder": "Raksti Harmony",
+    "send": "Sūtīt",
+    "stop": "Apturēt",
+    "thinking": "Harmony domā…",
+    "retry": "Mēģināt vēlreiz",
+    "error": "Neizdevās. Mēģini vēlreiz.",
+    "connect": "Lai tev atbildētu, Harmony vajadzīgs MI. Pievieno bezmaksas MI vai tādu, kas darbojas tavā datorā.",
+    "noLocal": "Tavā serverī nav gatava modeļa. Atver to programmu vai izvēlies citu MI.",
+    "problem": {
+      "no_model": "Harmony nav MI, ar ko atbildēt. Tava ziņa ir saglabāta.",
+      "bad_key": "OpenRouter vai tavs serveris nepieņem atslēgu. Izveido savienojumu vēlreiz MI iestatījumos.",
+      "no_credits": "Tavā OpenRouter kontā nav līdzekļu šim modelim. Izvēlies bezmaksas modeli MI iestatījumos.",
+      "model_missing": "Šis modelis vairs nav pieejams. Izvēlies citu MI iestatījumos.",
+      "data_policy": "Tavi OpenRouter privātuma iestatījumi neatļauj šo modeli. Maini tos vai izvēlies citu modeli.",
+      "timeout": "MI pārāk ilgi neatbildēja.",
+      "rate_limited": "Pārāk daudz ziņu vienlaikus. Uzgaidi minūti un mēģini vēlreiz.",
+      "daily_limit": "Šodienas bezmaksas atbildes ir izlietotas. Mēģini rīt vai izvēlies modeli savā datorā.",
+      "prompt_too_long": "Šī ziņa modelim ir par garu. Sūti to mazākās daļās.",
+      "service": "MI pakalpojumam pašlaik ir traucējumi. Mēģini vēlāk.",
+      "refused": "MI uz šo ziņu neatbildēja. Ja tev draud briesmas, sazinies ar vietējiem ārkārtas palīdzības dienestiem.",
+      "offline": "MI nav sasniedzams. Pārbaudi interneta savienojumu.",
+      "local_offline": "MI tavā serverī neatbild. Atver to programmu un mēģini vēlreiz.",
+      "bad_answer": "MI atbildi nevarēja izmantot.",
+      "stopped": "Šeit tu apturēji Harmony.",
+      "interrupted": "Harmony tika pārtraukta, pirms viņa pabeidza.",
+      "unknown": "Harmony atbildes laikā radās kļūda."
+    }
+  },
+  "voice": {
+    "settings": "Balss iestatījumi",
+    "title": "Harmony balss",
+    "lead": "Harmony runā un klausās tavā datorā. Tas darbojas bez interneta, un tavas balss skaņa nekad netiek saglabāta vai kaut kur nosūtīta.",
+    "talk": "Runāt",
+    "stopListening": "Beigt klausīties",
+    "starting": "Gatavojas klausīties…",
+    "listening": "Harmony klausās. Saki kaut ko.",
+    "hearing": {
+      "title": "Klausīšanās",
+      "lead": "Vajadzīga, lai runātu ar Harmony. Viņa var pārklausīties, īpaši akcenta dēļ, tāpēc tu vienmēr redzi, ko viņa sadzirdēja."
+    },
+    "heard": "Lūk, ko Harmony sadzirdēja. Noklikšķini, lai to mainītu, vai pagaidi, un tas tiks nosūtīts.",
+    "level": "Tavas balss skaļums",
+    "offer": {
+      "text": "Harmony var runāt balsī. Viņas balsi var lejupielādēt bez maksas.",
+      "open": "Iegūt viņas balsi",
+      "no": "Tikai teksts"
+    },
+    "speaking": {
+      "title": "Runāšana",
+      "lead": "Viena balss visām 31 valodai.",
+      "on": "Runāt balsī",
+      "slow": "Runāt lēnām",
+      "which": "Kura balss?",
+      "name": "{{number}}. balss",
+      "listen": "Atskaņot",
+      "play": "Atskaņot: {{name}}"
+    },
+    "download": {
+      "start": "Lejupielādēt ({{size}})",
+      "continue": "Turpināt lejupielādi ({{size}})",
+      "stop": "Pauzēt",
+      "remove": "Noņemt no šī datora ({{size}})",
+      "progress": "{{received}} no {{size}}",
+      "problem": {
+        "failed": "Lejupielāde apstājās. Pārbaudi interneta savienojumu un turpini.",
+        "damaged": "Viens fails pienāca bojāts un tika izdzēsts. Mēģini vēlreiz.",
+        "no_space": "Šajā datorā nepietiek brīvas vietas."
+      }
+    },
+    "problem": {
+      "denied": "Harmony nedrīkst izmantot mikrofonu. Atļauj to programmai SpeakWithHarmony sava datora privātuma iestatījumos un mēģini vēlreiz.",
+      "no_device": "Mikrofons nav atrasts. Pievieno to un mēģini vēlreiz.",
+      "failed": "Harmony pašlaik nevar klausīties. Mēģini vēlreiz vai raksti."
+    },
+    "hears": "Harmony tevi dzird…",
+    "microphone": {
+      "which": "Mikrofons",
+      "system": "Tas, ko izmanto dators"
+    }
+  },
+  "teaching": {
+    "change": "Darīt ko citu",
+    "goal": {
+      "speaking": "Runāšana",
+      "reading": "Lasīšana",
+      "writing": "Rakstīšana",
+      "words_and_grammar": "Vārdi un gramatika"
+    },
+    "reason": {
+      "start": "lai iepazītos",
+      "balance": "lai runāšana, lasīšana un rakstīšana būtu līdzsvarā",
+      "due": "jo laiks atkārtot agrākus vārdus",
+      "liked": "jo tev tas patīk",
+      "works": "jo pēc tā tu atcerējies vairāk",
+      "variety": "lai izmēģinātu ko citu",
+      "asked": "jo tu vēlējies ko citu"
+    },
+    "method": {
+      "conversation": {
+        "name": "Saruna",
+        "about": "Runā par to, kas tev rūp."
+      },
+      "tasks": {
+        "name": "Dzīves situācija",
+        "about": "Izspēlē ainu, piemēram, pasūti vakariņas."
+      },
+      "shadowing": {
+        "name": "Runāšana līdzi",
+        "about": "Saki frāzes kopā ar Harmony. Vajadzīgs mikrofons."
+      },
+      "retelling": {
+        "name": "Atstāstīšana",
+        "about": "Izstāsti to pašu stāstu trīs reizes, katru reizi ātrāk. Vajadzīgs mikrofons."
+      },
+      "stories": {
+        "name": "Viegls stāsts",
+        "about": "Izlasi un noklausies īsu stāstu un atbildi uz jautājumiem par to."
+      },
+      "writing": {
+        "name": "Rakstīšana",
+        "about": "Uzraksti ko īsu un pēc tam uzlabo to."
+      },
+      "recall": {
+        "name": "Atcerēšanās",
+        "about": "Atceries vārdus, tieši pirms tos aizmirsti."
+      },
+      "explanation": {
+        "name": "Mazliet gramatikas",
+        "about": "Viens likums, divi piemēri, un tad to lieto tu."
+      }
+    }
+  },
+  "progress": {
+    "open": "Progress",
+    "title": "Tava {{language}} valoda",
+    "lead": "Harmony to glabā tavā datorā un izmanto, lai plānotu nodarbības. Tavs MI redz tavu līmeni un vārdus, ar kuriem vingrinies.",
+    "levels": "Līmeņi",
+    "skill": {
+      "speaking": "Runāšana",
+      "listening": "Klausīšanās",
+      "reading": "Lasīšana",
+      "writing": "Rakstīšana"
+    },
+    "unknown": "Vēl nav",
+    "estimate": "Tie ir Harmony vērtējumi no A1 (iesācējs) līdz C2 (meistarība). Viņa var kļūdīties. Līmeni var apliecināt tikai oficiāls eksāmens.",
+    "time": "Nodarbībās pavadītais laiks: aptuveni {{hours}} st.",
+    "path": "Lai strādātu {{language}} valodā, angliski runājošajiem pilna laika kursos vajag aptuveni {{hours}} st.",
+    "pathAny": "Lai runātu brīvi, vajag simtiem stundu.",
+    "words": "Vārdi un frāzes",
+    "noWords": "Vēl nav. Pēc nodarbības Harmony pieraksta, ko iemācījies, un nākamajā dienā to atkārto.",
+    "counts": "Iemācīti: {{total}}. Jāatkārto tagad: {{due}}. Visticamāk, paliks atmiņā vairākas nedēļas: {{lasting}}.",
+    "due": "Jāatkārto tagad",
+    "forget": "Noņemt",
+    "forgetWord": "Noņemt: {{word}}",
+    "methods": "Uzdevumi",
+    "methodsLead": "Izvēlies, ko vēlies vairāk vai mazāk. No visa paliek pa druskai, jo jāvingrinās gan runāt, gan lasīt, gan rakstīt.",
+    "prefer": {
+      "more": "Vairāk",
+      "usual": "Kā parasti",
+      "less": "Mazāk"
+    },
+    "forgetAll": "Dzēst manu progresu",
+    "sure": "Tiks izdzēsti tavi {{language}} valodas vārdi un līmeņi. To nevar atsaukt. Nodarbības paliks.",
+    "yes": "Dzēst",
+    "no": "Paturēt"
+  },
+  "setup": {
+    "step": "{{step}}. solis no {{total}}",
+    "back": "Atpakaļ",
+    "next": "Tālāk",
+    "later": "Izdarīt vēlāk",
+    "skip": "Izlaist iestatīšanu",
+    "finish": "Sākt pirmo nodarbību",
+    "ai": {
+      "title": "Pievieno MI",
+      "lead": "Lai domātu, Harmony vajadzīgs mākslīgais intelekts (MI). Vienkāršākais veids ir OpenRouter: pieraksties, un bezmaksas modeļi tev atbildēs katru dienu. Vai arī izmanto MI, kas darbojas šajā datorā.",
+      "ready": "Gatavs. Harmony izmantos modeli {{model}}."
+    },
+    "voice": {
+      "title": "Dod Harmony balsi",
+      "lead": "Ar šīm lejupielādēm tu vari ar viņu runāt. Kamēr tās notiek, vari turpināt, vai arī vienkārši raksti."
+    },
+    "microphone": {
+      "title": "Pārbaudi mikrofonu",
+      "lead": "Pasaki dažus vārdus jebkurā no abām valodām un paskaties, ko Harmony sadzird. Tava balss nekad netiek saglabāta.",
+      "start": "Pārbaudīt mikrofonu",
+      "heard": "Harmony sadzirdēja: “{{text}}”",
+      "unclear": "Harmony nevarēja saprast nevienu vārdu. Mēģini vēlreiz, mazliet tuvāk mikrofonam.",
+      "downloading": "Harmony dzirde vēl tiek lejupielādēta. Vari sākt jau tagad un runāt ar viņu, kad tā būs gatava.",
+      "missing": "Lai runātu ar Harmony, lejupielādē viņas dzirdi. Vienmēr vari arī rakstīt."
+    }
+  },
+  "legal": {
+    "gateTitle": "Pirms sākam",
+    "gateLead": "Harmony ir bez maksas, un tavas nodarbības paliek tavā datorā. Lūdzu, izlasi, kā viņa darbojas un kam tu piekrīti.",
+    "changedTitle": "Kaut kas ir mainījies",
+    "changedLead": "Šiem tekstiem ir jauna versija. Kas mainījies:",
+    "terms": "Lietotāja līgums",
+    "privacy": "Privātuma politika",
+    "read": "Lasīt: {{name}}",
+    "back": "Atpakaļ",
+    "accept": "Man ir vismaz 16 gadu, un es piekrītu Lietotāja līgumam un Privātuma politikai.",
+    "changes": "Es saprotu, ka abi dokumenti var jebkurā laikā mainīties un ka tad Harmony man par to paziņos un vēlreiz lūgs manu piekrišanu.",
+    "continue": "Turpināt",
+    "binding": "Noteicošais ir teksts angļu valodā.",
+    "version": "Versijas datums: {{date}}",
+    "draft": "Melnraksts: jurists šo tekstu vēl nav pārskatījis."
+  },
+  "about": {
+    "open": "Par",
+    "title": "Par Harmony",
+    "version": "Versija {{version}}",
+    "lead": "Harmony ir Quanhex LLC veidota MI valodu skolotāja. Viņa ir bezmaksas, ar atvērtu pirmkodu.",
+    "source": "Pirmkods",
+    "licenses": "Atvērtā pirmkoda licences",
+    "licensesLead": "Viss, no kā Harmony ir veidota, un licences.",
+    "licensesFailed": "Sarakstu nevar parādīt. Tas ir tikai instalētajā lietotnē.",
+    "delete": "Dzēst visu",
+    "deleteLead": "No šī datora tiek izdzēstas tavas nodarbības, vārdi, iestatījumi, atslēgas un lejupielādētie runas modeļi. Pēc tam Harmony aizveras un sāk no jauna.",
+    "deleteSure": "Vai dzēst visu? To nevar atsaukt.",
+    "deleteYes": "Dzēst visu tagad",
+    "deleteNo": "Paturēt"
+  },
+  "updates": {
+    "title": "Atjauninājumi",
+    "automatic": "Reizi dienā meklēt jaunu versiju",
+    "check": "Meklēt tagad",
+    "restart": "Restartēt tagad",
+    "page": "Atvērt lejupielādes lapu",
+    "later": "Vēlāk",
+    "state": {
+      "not_installed": "Šī kopija darbojas no pirmkoda, tāpēc atjauninājumus nemeklē.",
+      "idle": "",
+      "checking": "Meklē jaunu versiju…",
+      "latest": "Tev ir jaunākā versija.",
+      "available": "Ir iznākusi versija {{version}}.",
+      "downloading": "Lejupielādē versiju {{version}}…",
+      "ready": "Versija {{version}} ir gatava. Tā sāks darboties, kad atkal atvērsi Harmony.",
+      "failed": "Neizdevās. Pārbaudi interneta savienojumu un mēģini vēlreiz."
+    }
+  },
+  "system": {
+    "microphone": "Harmony klausās, kamēr tu ar viņu runā. Skaņa paliek šajā datorā un nekad netiek saglabāta.",
+    "couldNotOpen": "Harmony neizdevās atvērt. Lūdzu, instalē viņu vēlreiz.",
+    "notDeleted": "Dažus failus neizdevās izdzēst. Izdzēs tos pašrocīgi:"
+  },
+  "email": {
+    "title": "Tavs e-pasts",
+    "lead": "Vari kopīgot savu e-pasta adresi, lai mēs zinātu, kas lieto Harmony. Tas nav obligāti.",
+    "label": "Tavs e-pasts",
+    "consent": "Kopīgot manu e-pasta adresi ar Quanhex LLC, lai uzņēmums zinātu, kas lieto Harmony. Tas var man reizēm rakstīt e-pastu par svarīgiem jaunumiem. Es varu no tā atteikties jebkurā laikā.",
+    "share": "Kopīgot manu e-pastu",
+    "shared": "Tu kopīgoji savu e-pasta adresi no šī datora.",
+    "remove": "Atsaukt manu e-pastu",
+    "removed": "Tava e-pasta adrese ir izdzēsta no mūsu saraksta.",
+    "problem": {
+      "invalid": "Pārbaudi e-pasta adresi.",
+      "consent": "Vispirms atzīmē izvēles rūtiņu, lai mēs zinātu, ka piekrīti.",
+      "offline": "E-pasta pakalpojums nav sasniedzams. Pārbaudi interneta savienojumu.",
+      "rate_limited": "Pārāk daudz mēģinājumu. Uzgaidi minūti un mēģini vēlreiz.",
+      "failed": "Neizdevās. Mēģini vēlāk.",
+      "no_token": "Šis dators to vairs nevar izdzēst. Raksti uz carlos@quanhex.com, un mēs to izdarīsim."
+    }
+  }
+}

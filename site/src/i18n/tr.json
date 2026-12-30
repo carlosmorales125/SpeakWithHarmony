@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, konuşabileceğin ücretsiz bir dil öğretmeni",
+    "description": "Harmony; Windows, macOS ve Linux için ücretsiz bir yapay zekâ dil öğretmenidir. Onunla 31 dilde konuş ya da yazış. Derslerin bilgisayarında kalır."
+  },
+  "nav": {
+    "skip": "İçeriğe geç",
+    "main": "Ana menü",
+    "download": "İndir",
+    "support": "Harmony’yi destekle",
+    "language": "Dil"
+  },
+  "home": {
+    "title": "Yüz yüze konuşabileceğin ücretsiz bir dil öğretmeni.",
+    "lead": "Harmony, bilgisayarında yaşayan bir yapay zekâ öğretmeni. Onunla konuş ya da ona yaz; öğrendiğin dilde, kendi diline çevirisiyle birlikte yanıt versin.",
+    "download": "Harmony’yi indir",
+    "systems": "Windows, macOS ve Linux için. Ücretsiz, Harmony hesabı gerekmez.",
+    "face": "Harmony: kahverengi saçlı, gül taçlı, mürdüm rengi duvaklı ve altın haleli, resmedilmiş bir kadın",
+    "helpTitle": "Harmony nasıl yardımcı olur?",
+    "talk": {
+      "title": "Gerçek sohbet",
+      "text": "Konuşur, dudakları oynar ve seni dinler. Ne duyduğunu gönderilmeden önce her zaman görürsün; istersen konuşmak yerine yazabilirsin."
+    },
+    "correct": {
+      "title": "Nazik düzeltmeler",
+      "text": "Bir şey doğru olmadığında doğrusunu söyler ve devam etmene izin verir."
+    },
+    "remember": {
+      "title": "Geri gelen kelimeler",
+      "text": "Dersten sonra karşılaştığın kelimeleri not eder ve tam unutmak üzereyken yeniden karşına çıkarır."
+    },
+    "vary": {
+      "title": "Her beceri için bir şey",
+      "text": "Sohbet, günlük hayattan sahneler, hikâyeler, yazma ve biraz dil bilgisi. Neyi daha çok istediğini ona söyle."
+    },
+    "stepsTitle": "Merhabadan ilk dersine",
+    "steps": {
+      "pick": "Konuştuğun dili ve öğrenmek istediğin dili seç.",
+      "connect": "Bir yapay zekâ bağla: ücretsiz bir OpenRouter hesabı ya da bilgisayarında çalışan bir model.",
+      "voice": "Sesini ve dinleme modelini indir ya da yalnızca yaz.",
+      "talk": "Merhaba de. Bir dahaki sefere kaldığınız yerden devam eder."
+    },
+    "freeTitle": "Ücretsiz, yapay zekâsı da ücretsiz olabilir",
+    "freeText": "Ücret yok, abonelik yok, reklam yok. OpenRouter’ın ücretsiz modelleri günde yaklaşık 50 yanıt verir; kendi bilgisayarındaki bir modelin ise sınırı yoktur. Ücretli bir model seçersen parayı bize değil, OpenRouter’a ödersin.",
+    "privateTitle": "Derslerin sende kalır",
+    "privateText": "Dersler, kelimeler ve ayarlar bilgisayarında saklanır. Sesin hiçbir zaman kaydedilmez ve hiçbir yere gönderilmez. Söylediklerin, seçtiğin yapay zekâya yazı olarak gider. Kendi bilgisayarındaki bir modelle, oradan hiç çıkmaz.",
+    "privateLink": "Gizlilik politikasını oku",
+    "languagesTitle": "31 dil",
+    "languagesText": "Bunların herhangi birini öğrenebilirsin; o da herhangi birinde açıklama yapabilir.",
+    "honestTitle": "Neleri yapamaz?",
+    "honestText": "Harmony bir yapay zekâ ve yapay zekâ hata yapar. Küçük modeller daha çok hata yapar. Özellikle aksan varsa seni yanlış duyabilir. Seviyenle ilgili tahmini bir sertifika değildir ve akıcı konuşmak yüzlerce saat ister.",
+    "questionsTitle": "Sorular",
+    "questions": {
+      "human": {
+        "q": "Harmony gerçek bir insan mı?",
+        "a": "Hayır. Sözlerini bir yapay zekâ modeli yazar, sesini bir bilgisayar üretir, yüzü ise bir çizimdir."
+      },
+      "offline": {
+        "q": "İnternet olmadan çalışır mı?",
+        "a": "Evet, kendi bilgisayarındaki bir modeli kullanırsan. Sesi ve dinleme modeli, indirildikten sonra her zaman bilgisayarında çalışır."
+      },
+      "computer": {
+        "q": "Nasıl bir bilgisayar gerekiyor?",
+        "a": "Windows 10 veya üstü, macOS 13 veya üstü ya da güncel bir 64 bit Linux. Yapay zekâyı kendi bilgisayarında çalıştırmak daha fazlasını ister: 16 GB veya daha fazla bellek iyi bir başlangıçtır."
+      },
+      "topics": {
+        "q": "Neler hakkında konuşabilirim?",
+        "a": "Günlük hayat, seyahat, iş, hobiler ve çok daha fazlası. Dil öğrenmenin dışına çıkmaz; cinsellik ya da uyuşturucu hakkında konuşmaz, şiddete ya da suça yardım etmez. Din ve siyasette taraf tutmaz."
+      },
+      "age": {
+        "q": "Kaç yaşında olmalıyım?",
+        "a": "En az 16."
+      },
+      "code": {
+        "q": "Kodu görebilir miyim?",
+        "a": "Evet. Harmony, AGPL-3.0 lisansıyla açık kaynaklıdır."
+      }
+    }
+  },
+  "download": {
+    "title": "Harmony’yi indir",
+    "lead": "Windows, macOS ve Linux için ücretsiz.",
+    "none": "İlk sürüm henüz çıkmadı. Burada yayımlanacak.",
+    "version": "Sürüm {{version}}, {{date}}",
+    "yours": "Bilgisayarın için",
+    "windows": "Windows",
+    "macArm": "Apple çipli Mac (M1 veya sonrası)",
+    "macIntel": "Intel işlemcili Mac",
+    "deb": "Linux: Debian, Ubuntu ve benzerleri",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Hangi Mac’in olduğundan emin değil misin? Apple menüsünü, sonra “Bu Mac Hakkında”yı aç.",
+    "warningTitle": "Bilgisayarın seni uyarırsa",
+    "warningText": "Harmony henüz ücretli bir sertifikayla dijital olarak imzalanmadı, bu yüzden Windows ve macOS onu tanımıyor. Harmony’yi yalnızca bu sayfadan indir.",
+    "warningWindows": "Windows: “Ek bilgi”ye, sonra “Yine de çalıştır”a tıkla.",
+    "warningMac": "Mac: Harmony’yi bir kez açmayı dene. Sonra Sistem Ayarları’nda Gizlilik ve Güvenlik bölümünü aç ve “Yine de Aç”a tıkla.",
+    "checkTitle": "İndirdiğin dosyayı kontrol et",
+    "checkText": "Sürüm sayfasında her dosya için bir sağlama toplamı (SHA-256) bulunur. Bu, indirdiğin dosyayla eşleşmelidir.",
+    "releases": "GitHub’daki tüm sürümler"
+  },
+  "support": {
+    "title": "Harmony’yi destekle",
+    "lead": "Harmony ücretsizdir ve her özelliği ücretsiz kalır. Sana yardımcı oluyorsa bahşiş bırakabilirsin.",
+    "custom": "Tutar seç",
+    "note": "Ödemeyi Stripe’ın sayfasında yaparsın. Bahşişler isteğe bağlıdır, özellik satın almaz, vergi açısından bağış sayılmaz ve yasa gerektirmedikçe iade edilmez.",
+    "emailTitle": "E-postayla merhaba de",
+    "emailLead": "Harmony’yi kimlerin kullandığını bilmemiz için e-postanı paylaşabilirsin. Zorunlu değil.",
+    "email": "E-postan",
+    "consent": "E-postamı Quanhex LLC ile paylaş; böylece Harmony’yi kimlerin kullandığını bilsinler. Önemli güncellemeler hakkında bana ara sıra e-posta gönderebilirler. İstediğim zaman vazgeçebilirim.",
+    "share": "E-postamı paylaş",
+    "robot": "Cloudflare Turnstile insan olduğunu doğrular.",
+    "status": {
+      "sending": "Gönderiliyor…",
+      "shared": "Teşekkürler! E-postan paylaşıldı.",
+      "invalid": "E-posta adresini kontrol et.",
+      "consent": "Kabul ettiğini bilmemiz için önce kutuyu işaretle.",
+      "robot": "İnsan olduğuna dair kontrol tamamlanmadı. Tekrar dene.",
+      "failed": "Olmadı. Daha sonra tekrar dene.",
+      "closed": "Paylaşım henüz açık değil."
+    },
+    "undo": "E-postanın silinmesi için {{email}} adresine yaz."
+  },
+  "legal": {
+    "terms": "Kullanıcı Sözleşmesi",
+    "privacy": "Gizlilik Politikası",
+    "binding": "Geçerli olan İngilizce metindir.",
+    "version": "{{date}} tarihli sürüm",
+    "draft": "Taslak: Bu metni henüz bir avukat incelemedi."
+  },
+  "footer": {
+    "label": "Harmony hakkında daha fazlası",
+    "code": "Kaynak kodu",
+    "contact": "İletişim",
+    "by": "Harmony, Quanhex LLC tarafından yapılmıştır."
+  },
+  "notFound": {
+    "title": "Bu sayfa yok",
+    "home": "Ana sayfaya git"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony: nemokama kalbų mokytoja, su kuria galite kalbėtis",
+    "description": "Harmony yra nemokama DI kalbų mokytoja, skirta „Windows“, „macOS“ ir „Linux“. Kalbėkite su ja arba rašykite jai 31 kalba. Pamokos lieka jūsų kompiuteryje."
+  },
+  "nav": {
+    "skip": "Pereiti prie turinio",
+    "main": "Pagrindinis meniu",
+    "download": "Atsisiųsti",
+    "support": "Paremti Harmony",
+    "language": "Kalba"
+  },
+  "home": {
+    "title": "Nemokama kalbų mokytoja, su kuria galite kalbėtis akis į akį.",
+    "lead": "Harmony yra DI mokytoja, gyvenanti jūsų kompiuteryje. Kalbėkite su ja arba rašykite jai, o ji atsakys kalba, kurios mokotės, ir pateiks vertimą į jūsų kalbą.",
+    "download": "Atsisiųsti Harmony",
+    "systems": "Skirta „Windows“, „macOS“ ir „Linux“. Nemokama, Harmony paskyros nereikia.",
+    "face": "Harmony: nutapyta moteris rudais plaukais, su rožių vainiku, slyvų spalvos šydu ir auksine aureole",
+    "helpTitle": "Kaip Harmony padeda",
+    "talk": {
+      "title": "Tikras pokalbis",
+      "text": "Ji kalba judindama lūpas ir klausosi. Prieš išsiųsdami visada matote, ką ji išgirdo, o jei norite, galite rašyti."
+    },
+    "correct": {
+      "title": "Švelnūs pataisymai",
+      "text": "Jei kas nors netaisyklinga, ji pasako taisyklingai ir leidžia jums tęsti."
+    },
+    "remember": {
+      "title": "Žodžiai, kurie sugrįžta",
+      "text": "Po pamokos ji užsirašo sutiktus žodžius ir juos pakartoja, kai jau beveik juos pamirštate."
+    },
+    "vary": {
+      "title": "Užduotys kiekvienam įgūdžiui",
+      "text": "Pokalbiai, gyvenimiškos situacijos, istorijos, rašymas ir šiek tiek gramatikos. Pasakykite jai, ko norėtumėte daugiau."
+    },
+    "stepsTitle": "Nuo pasisveikinimo iki pirmos pamokos",
+    "steps": {
+      "pick": "Pasirinkite kalbą, kuria kalbate, ir kalbą, kurios norite mokytis.",
+      "connect": "Prijunkite DI: nemokamą „OpenRouter“ paskyrą arba modelį, veikiantį jūsų kompiuteryje.",
+      "voice": "Atsisiųskite jos balsą ir klausą arba tiesiog rašykite.",
+      "talk": "Pasisveikinkite. Kitą kartą ji tęs nuo ten, kur baigėte."
+    },
+    "freeTitle": "Nemokama, ir DI gali būti nemokamas",
+    "freeText": "Jokios kainos, prenumeratos ar reklamų. Nemokami „OpenRouter“ modeliai per dieną pateikia apie 50 atsakymų, o modelis jūsų kompiuteryje ribos neturi. Jei pasirinksite mokamą modelį, mokėsite „OpenRouter“, o ne mums.",
+    "privateTitle": "Jūsų pamokos lieka jūsų",
+    "privateText": "Pamokos, žodžiai ir nustatymai saugomi jūsų kompiuteryje. Jūsų balso įrašas niekada nesaugomas ir niekur nesiunčiamas. Tai, ką sakote, kaip tekstas perduodama jūsų pasirinktam DI. Jei modelis veikia jūsų kompiuteryje, tekstas jo niekada nepalieka.",
+    "privateLink": "Skaityti privatumo politiką",
+    "languagesTitle": "31 kalba",
+    "languagesText": "Galite mokytis bet kurios iš jų, ir bet kuria iš jų ji gali aiškinti.",
+    "honestTitle": "Ko ji negali",
+    "honestText": "Harmony yra DI, o DI daro klaidų. Maži modeliai jų daro daugiau. Ji gali jus išgirsti klaidingai, ypač jei kalbate su akcentu. Jos pateiktas lygio vertinimas nėra pažymėjimas, o kad kalbėtumėte laisvai, reikia šimtų valandų.",
+    "questionsTitle": "Klausimai",
+    "questions": {
+      "human": {
+        "q": "Ar Harmony yra tikras žmogus?",
+        "a": "Ne. Jos žodžius rašo DI modelis, balsą kuria kompiuteris, o jos veidas yra meno kūrinys."
+      },
+      "offline": {
+        "q": "Ar ji veikia be interneto?",
+        "a": "Taip, jei naudojate modelį savo kompiuteryje. Atsisiųsti jos balsas ir klausa visada veikia jūsų kompiuteryje."
+      },
+      "computer": {
+        "q": "Kokio kompiuterio man reikia?",
+        "a": "„Windows 10“ ar naujesnės, „macOS 13“ ar naujesnės arba naujos 64 bitų „Linux“ sistemos. Kad DI veiktų jūsų kompiuteryje, reikia daugiau: gera pradžia yra 16 GB ar daugiau atminties."
+      },
+      "topics": {
+        "q": "Apie ką galiu kalbėti?",
+        "a": "Apie kasdienybę, keliones, darbą, pomėgius ir dar daug ką. Ji laikosi kalbų mokymosi, nekalba apie seksą ar narkotikus ir nepadeda smurtauti ar nusikalsti. Religijos ir politikos klausimais ji nepalaiko nė vienos pusės."
+      },
+      "age": {
+        "q": "Kiek man turi būti metų?",
+        "a": "Ne mažiau kaip 16."
+      },
+      "code": {
+        "q": "Ar galiu pamatyti kodą?",
+        "a": "Taip. Harmony yra atvirojo kodo, jai taikoma AGPL-3.0 licencija."
+      }
+    }
+  },
+  "download": {
+    "title": "Atsisiųsti Harmony",
+    "lead": "Nemokama, skirta „Windows“, „macOS“ ir „Linux“.",
+    "none": "Pirmoji versija dar neišleista. Ji atsiras čia.",
+    "version": "Versija {{version}}, {{date}}",
+    "yours": "Jūsų kompiuteriui",
+    "windows": "Windows",
+    "macArm": "„Mac“ su „Apple“ lustu (M1 ar naujesniu)",
+    "macIntel": "„Mac“ su „Intel“ procesoriumi",
+    "deb": "Linux: „Debian“, „Ubuntu“ ir panašios",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Nežinote, kokį „Mac“ turite? Atverkite „Apple“ meniu, tada „About This Mac“.",
+    "warningTitle": "Jei kompiuteris jus įspėja",
+    "warningText": "Harmony dar nepasirašyta skaitmeniniu parašu su mokamu sertifikatu, todėl „Windows“ ir „macOS“ jos neatpažįsta. Siųskitės ją tik iš šio puslapio.",
+    "warningWindows": "„Windows“: spustelėkite „Daugiau informacijos“, tada „Vis tiek vykdyti“.",
+    "warningMac": "„Mac“: vieną kartą pabandykite atverti Harmony. Tada atverkite „System Settings“, „Privacy & Security“ ir spustelėkite „Open Anyway“.",
+    "checkTitle": "Patikrinkite atsisiųstą failą",
+    "checkText": "Leidimo puslapyje pateikta kiekvieno failo kontrolinė suma (SHA-256). Ji turi sutapti su jūsų atsisiųsto failo suma.",
+    "releases": "Visos versijos „GitHub“"
+  },
+  "support": {
+    "title": "Paremti Harmony",
+    "lead": "Harmony yra nemokama, ir visos funkcijos liks nemokamos. Jei ji jums padeda, galite palikti arbatpinigių.",
+    "custom": "Pasirinkti sumą",
+    "note": "Mokate „Stripe“ puslapyje. Arbatpinigiai yra savanoriški, už juos negaunama jokių funkcijų, mokesčių tikslais jie nėra parama ir negrąžinami, nebent to reikalauja įstatymai.",
+    "emailTitle": "Pasisveikinkite el. paštu",
+    "emailLead": "Galite pasidalyti savo el. pašto adresu, kad žinotume, kas naudojasi Harmony. Tai neprivaloma.",
+    "email": "Jūsų el. paštas",
+    "consent": "Pasidalyti mano el. pašto adresu su „Quanhex LLC“, kad ji žinotų, kas naudojasi Harmony. Ji gali retkarčiais man rašyti el. paštu apie svarbias naujienas. Galiu bet kada to atsisakyti.",
+    "share": "Pasidalyti el. paštu",
+    "robot": "„Cloudflare Turnstile“ tikrina, ar esate žmogus.",
+    "status": {
+      "sending": "Siunčiama…",
+      "shared": "Ačiū! El. pašto adresu pasidalyta.",
+      "invalid": "Patikrinkite el. pašto adresą.",
+      "consent": "Pirmiausia pažymėkite langelį, kad žinotume, jog sutinkate.",
+      "robot": "Patikra, ar esate žmogus, nebaigta. Bandykite dar kartą.",
+      "failed": "Nepavyko. Bandykite vėliau.",
+      "closed": "Dalytis dar negalima."
+    },
+    "undo": "Jei norite, kad jūsų el. pašto adresas būtų ištrintas, parašykite {{email}}."
+  },
+  "legal": {
+    "terms": "Naudotojo sutartis",
+    "privacy": "Privatumo politika",
+    "binding": "Galioja tekstas anglų kalba.",
+    "version": "Versijos data: {{date}}",
+    "draft": "Juodraštis: teisininkas šio teksto dar neperžiūrėjo."
+  },
+  "footer": {
+    "label": "Daugiau apie Harmony",
+    "code": "Pirminis kodas",
+    "contact": "Kontaktai",
+    "by": "Harmony kuria „Quanhex LLC“."
+  },
+  "notFound": {
+    "title": "Tokio puslapio nėra",
+    "home": "Eiti į pradžios puslapį"
+  }
+}

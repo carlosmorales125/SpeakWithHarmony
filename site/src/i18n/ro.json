@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, o profesoară de limbi gratuită cu care poți vorbi",
+    "description": "Harmony este o profesoară de limbi AI, gratuită, pentru Windows, macOS și Linux. Vorbește sau scrie cu ea în 31 de limbi. Lecțiile tale rămân pe computerul tău."
+  },
+  "nav": {
+    "skip": "Sari la conținut",
+    "main": "Meniu principal",
+    "download": "Descarcă",
+    "support": "Susține-o pe Harmony",
+    "language": "Limbă"
+  },
+  "home": {
+    "title": "O profesoară de limbi gratuită cu care poți vorbi, față în față.",
+    "lead": "Harmony este o profesoară AI care trăiește pe computerul tău. Vorbește sau scrie cu ea, iar ea îți răspunde în limba pe care o înveți, cu o traducere în limba ta.",
+    "download": "Descarcă Harmony",
+    "systems": "Pentru Windows, macOS și Linux. Gratuit, fără cont la Harmony.",
+    "face": "Harmony, o femeie pictată, cu păr castaniu, o coroană de trandafiri, un văl de culoarea prunei și o aureolă aurie",
+    "helpTitle": "Cum te ajută Harmony",
+    "talk": {
+      "title": "Conversație adevărată",
+      "text": "Vorbește, își mișcă buzele și ascultă. Vezi mereu ce a auzit înainte să se trimită și poți oricând să scrii."
+    },
+    "correct": {
+      "title": "Corecturi blânde",
+      "text": "Când ceva nu este corect, spune ea varianta corectă și te lasă să continui."
+    },
+    "remember": {
+      "title": "Cuvinte care revin",
+      "text": "După o lecție, notează cuvintele pe care le-ai întâlnit și le readuce când ești pe cale să le uiți."
+    },
+    "vary": {
+      "title": "Câte ceva pentru fiecare abilitate",
+      "text": "Conversație, situații reale, povești, scriere și puțină gramatică. Spune-i ce ai vrea mai mult."
+    },
+    "stepsTitle": "De la primul salut la prima lecție",
+    "steps": {
+      "pick": "Alege limba pe care o vorbești și pe cea pe care vrei să o înveți.",
+      "connect": "Conectează un AI: un cont OpenRouter gratuit sau un model care rulează pe computerul tău.",
+      "voice": "Descarcă vocea și auzul ei sau doar scrie.",
+      "talk": "Spune-i salut. Data viitoare, continuă de unde ați rămas."
+    },
+    "freeTitle": "Gratuită, iar AI-ul poate fi și el gratuit",
+    "freeText": "Fără preț, fără abonament și fără reclame. Modelele gratuite OpenRouter permit cam 50 de răspunsuri pe zi, iar un model de pe computerul tău nu are limită. Dacă alegi un model cu plată, plătești către OpenRouter, nu către noi.",
+    "privateTitle": "Lecțiile tale rămân ale tale",
+    "privateText": "Lecțiile, cuvintele și setările se salvează pe computerul tău. Vocea ta nu este niciodată salvată sau trimisă undeva. Ce spui ajunge, ca text, la AI-ul ales de tine. Cu un model de pe computerul tău, nu pleacă niciodată de acolo.",
+    "privateLink": "Citește politica de confidențialitate",
+    "languagesTitle": "31 de limbi",
+    "languagesText": "Poți învăța oricare dintre ele, iar ea poate explica în oricare dintre ele.",
+    "honestTitle": "Ce nu poate face",
+    "honestText": "Harmony este un AI, iar AI-ul face greșeli. Modelele mici fac mai multe. Te poate auzi greșit, mai ales când există un accent. Estimarea nivelului tău nu este un certificat și ai nevoie de sute de ore ca să vorbești fluent.",
+    "questionsTitle": "Întrebări",
+    "questions": {
+      "human": {
+        "q": "Este Harmony o persoană reală?",
+        "a": "Nu. Un model AI îi scrie cuvintele, un computer îi creează vocea, iar chipul ei este o ilustrație."
+      },
+      "offline": {
+        "q": "Funcționează fără internet?",
+        "a": "Da, dacă folosești un model de pe computerul tău. Vocea și auzul ei funcționează mereu pe computerul tău, odată descărcate."
+      },
+      "computer": {
+        "q": "De ce computer am nevoie?",
+        "a": "Windows 10 sau mai nou, macOS 13 sau mai nou ori un Linux recent pe 64 de biți. Ca să rulezi AI-ul pe computerul tău ai nevoie de mai mult: 16 GB de memorie sau peste este un început bun."
+      },
+      "topics": {
+        "q": "Despre ce pot vorbi?",
+        "a": "Viața de zi cu zi, călătorii, muncă, hobbyuri și multe altele. Se ocupă doar de învățarea limbilor: nu vorbește despre sex sau droguri și nu ajută la violență sau infracțiuni. Nu ține partea nimănui în religie sau politică."
+      },
+      "age": {
+        "q": "Ce vârstă trebuie să am?",
+        "a": "Cel puțin 16 ani."
+      },
+      "code": {
+        "q": "Pot vedea codul?",
+        "a": "Da. Harmony este open source, sub licența AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Descarcă Harmony",
+    "lead": "Gratuit pentru Windows, macOS și Linux.",
+    "none": "Prima versiune nu a apărut încă. O vei găsi aici.",
+    "version": "Versiunea {{version}}, {{date}}",
+    "yours": "Pentru computerul tău",
+    "windows": "Windows",
+    "macArm": "Mac cu cip Apple (M1 sau mai nou)",
+    "macIntel": "Mac cu procesor Intel",
+    "deb": "Linux: Debian, Ubuntu și similare",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Nu știi ce Mac ai? Deschide meniul Apple, apoi „Despre acest Mac”.",
+    "warningTitle": "Dacă computerul îți afișează un avertisment",
+    "warningText": "Harmony nu este încă semnată cu un certificat plătit, așa că Windows și macOS nu o recunosc. Descarc-o doar de pe această pagină.",
+    "warningWindows": "Windows: dă clic pe „Mai multe informații”, apoi pe „Executare oricum”.",
+    "warningMac": "Mac: încearcă o dată să deschizi Harmony. Apoi deschide Configurări sistem, Intimitate și securitate și dă clic pe „Deschideți oricum”.",
+    "checkTitle": "Verifică descărcarea",
+    "checkText": "Pagina fiecărei versiuni conține o sumă de control (SHA-256) pentru fiecare fișier. Trebuie să fie aceeași cu cea a fișierului descărcat.",
+    "releases": "Toate versiunile pe GitHub"
+  },
+  "support": {
+    "title": "Susține-o pe Harmony",
+    "lead": "Harmony este gratuită, iar toate funcțiile rămân gratuite. Dacă te ajută, poți lăsa un bacșiș.",
+    "custom": "Alege o sumă",
+    "note": "Plătești pe pagina Stripe. Bacșișurile sunt voluntare, nu cumpără funcții, nu sunt donații în scopuri fiscale și nu pot fi rambursate decât dacă legea o cere.",
+    "emailTitle": "Salută-ne prin e-mail",
+    "emailLead": "Ne poți da adresa ta de e-mail, ca să știm cine folosește Harmony. Nu este obligatoriu.",
+    "email": "Adresa ta de e-mail",
+    "consent": "Trimite adresa mea de e-mail către Quanhex LLC, ca să știe cine folosește Harmony. Îmi pot scrie ocazional despre actualizări importante. Mă pot dezabona oricând.",
+    "share": "Trimite adresa de e-mail",
+    "robot": "Cloudflare Turnstile verifică dacă ești o persoană.",
+    "status": {
+      "sending": "Se trimite…",
+      "shared": "Mulțumim! Adresa ta de e-mail a fost trimisă.",
+      "invalid": "Verifică adresa de e-mail.",
+      "consent": "Bifează mai întâi caseta, ca să știm că ești de acord.",
+      "robot": "Verificarea că ești o persoană nu s-a încheiat. Încearcă din nou.",
+      "failed": "Nu a mers. Încearcă mai târziu.",
+      "closed": "Încă nu se pot trimite adrese de e-mail."
+    },
+    "undo": "Ca să-ți ștergem adresa de e-mail, scrie la {{email}}."
+  },
+  "legal": {
+    "terms": "Acordul de utilizare",
+    "privacy": "Politica de confidențialitate",
+    "binding": "Textul în engleză este cel valabil.",
+    "version": "Versiunea din {{date}}",
+    "draft": "Ciornă: un avocat nu a verificat încă acest text."
+  },
+  "footer": {
+    "label": "Mai multe despre Harmony",
+    "code": "Cod sursă",
+    "contact": "Contact",
+    "by": "Harmony este creată de Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Această pagină nu există",
+    "home": "Mergi la pagina principală"
+  }
+}

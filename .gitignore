@@ -8,3 +8,7 @@ playwright-report/
 *.log
 art/flat.jpg
 models/
+resources/voice/
+.astro/
+site/dist/
+.wrangler/

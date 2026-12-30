@@ -1,0 +1,9 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { translator } from '../../i18n';
+import { languagePaths } from '../../i18n/paths';
+
+export const getStaticPaths = languagePaths;
+---
+
+<LegalPage i18n={translator(Astro.props.code)} name="privacy" />

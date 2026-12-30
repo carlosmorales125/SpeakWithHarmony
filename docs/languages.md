@@ -1,6 +1,6 @@
 # Languages
 
-Harmony teaches the 31 languages her voice, Supertonic 3, can speak. The marketing site and the app's own text are planned in the same 31.
+Harmony teaches the 31 languages her voice, Supertonic 3, can speak. The website and the app's own text are in the same 31.
 
 | Code | Language | Code | Language | Code | Language |
 | --- | --- | --- | --- | --- | --- |

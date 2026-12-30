@@ -1,5 +1,14 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": { "lib": ["ES2024", "DOM", "DOM.Iterable"], "types": ["node", "vite/client"] },
-  "include": ["src/main", "src/shared", "tests", "*.config.ts"]
+  "include": [
+    "src/main",
+    "src/worker",
+    "src/preload",
+    "src/renderer/src/window.d.ts",
+    "src/shared",
+    "tests",
+    "worker",
+    "*.config.ts"
+  ]
 }

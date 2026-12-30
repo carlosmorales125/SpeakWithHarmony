@@ -1,6 +1,6 @@
 # Harmony desktop app plan
 
-The build plan. Status, 2026-12-29: milestone 1 is built, the rest is not.
+The build plan. Status, 2026-12-30: milestones 1 to 5 are built. Real lessons through OpenRouter and LM Studio still need a try, and so does her voice on real speakers with a real microphone.
 
 Harmony becomes a free, open-source desktop app for Windows, macOS and Linux, in her own repository. She is built on Alex's foundation, with the face and conversation from her first version. People bring their own AI: OpenRouter, Ollama or LM Studio. Most of the foundation already exists in Alex 2.10.0; the main new work is a live tutor conversation, a feminine voice and lips driven by real sound.
 
@@ -74,15 +74,27 @@ The repository is named `SpeakWithHarmony`. It is public, under the same AGPL-3.
 | 2. Conversation | Typed chat through OpenRouter, Ollama or LM Studio | The same lesson works with each one, and continues after a restart |
 | 3. Voice | She speaks, her lips follow, she listens, and she can be interrupted | A full spoken lesson works offline with a local model |
 | 4. Teaching | Teaching methods, a planner that finds what works for each learner, and progress in speaking, reading and writing | Next day's lesson uses what was learned the day before |
-| 5. First-time setup | Choose a language, connect an AI, test the microphone | A new person reaches their first conversation without help |
+| 5. First-time setup | Choose the language you speak and the one to learn (built in milestone 2), connect an AI, test the microphone | A new person reaches their first conversation without help |
 | 6. Launch | Installers, website, legal texts, interface translations | Version 1.0 can be downloaded from Harmony's site |
+
+The design for milestone 2 is in [conversation.md](conversation.md), for milestone 3 in [voice.md](voice.md), and for milestone 4 in [teaching.md](teaching.md). Milestone 5 is described in [conversation.md](conversation.md#first-open-two-questions-and-a-guide).
+
+### Milestone 6, so far
+
+- **Built:** update checks on GitHub Releases, the agreement and privacy policy (drafts in `legal/`, accepted before anything goes online), the license list, "Delete everything", installers that sign themselves once the secrets exist, and a release workflow that a `v*` tag starts. It makes a draft: publishing is done by hand.
+- **No tray icon.** Alex has one because its job queue works in the background. Harmony does nothing while her window is closed.
+- **Interface in 31 languages.** It follows the language the learner speaks, and the computer's language before that. `tests/unit/locales.test.ts` checks that every translation is complete and made from the current English. After changing an English text, update all 30 others and run `node scripts/hash-locales.mjs`. AI wrote the translations: a native speaker of each language must read them, above all the agreement's checkbox, the email consent, and the Windows and macOS button names on the download page.
+- **Website** (`site/`): home, download, support, agreement and privacy, in 31 languages. `pnpm site:dev` shows it and `pnpm site:check` tests it. It goes online together with the first download, see [cloudflare.md](cloudflare.md). No blog, changelog or accessibility page so far.
+- **Email API:** live, see [cloudflare.md](cloudflare.md).
+- **Still to do:** put the site online, publish version 1.0, and the checks by people listed under Risks.
+- **Voice license settled in the texts:** Supertonic's OpenRAIL-M asks for its use rules to be part of our agreement and for a copy of the license. Both are in. A test compares the rules word for word.
 
 ### What milestone 1 left
 
 - The window, her moving face and a silent greeting (`src/`), unit tests, tests of the real window, and a CI workflow started by hand.
 - The first version's page is in `prototype/` and the code that paints her is in `art/`. See [face.md](face.md).
 - Tests passed on Windows and Linux. The first macOS run was still waiting for a machine on 2026-12-29.
-- Not copied from Alex yet: the worker process, the database, the tray and updates. `src/worker` and `legal` don't exist yet, and `site` holds only icons.
+- Not copied from Alex yet: the tray and updates. The worker process and database came with milestone 2. `legal` and `site` came with milestone 6.
 
 ## Marketing site
 
@@ -121,7 +133,7 @@ The website, DNS, email sign-up API and the rules for touching Carlos's account 
 
 - **Small models may teach mistakes.** Before recommending any model, a test set checks its grammar, corrections and translations in each launch language.
 - **Slow computers.** A local model, listening and speaking share one machine. Milestone 3 measures the wait before Harmony's first word.
-- **Voice license.** The voice download includes an MIT license, but [a copy of its model page](https://huggingface.co/q3146dq4/supertonic-3) says the model is under OpenRAIL-M, a license type that can restrict use. This must be settled before release.
+- **Voice license.** Supertonic's code is under MIT, and its model under BigScience Open RAIL-M, which restricts some uses. Our agreement passes those rules on. A lawyer should confirm that this is enough.
 - **Legal texts.** Alex's lawyer-reviewed agreement and privacy policy don't cover Harmony. She needs her own, with the minimum age of 16, and a lawyer should review them.
 - **Unsigned installers.** As with Alex, Windows and macOS warn people until the app is signed with paid certificates.
 

@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony, en målad kvinna med brunt hår, en krans av rosor, plommonfärgad slöja och gyllene gloria",
+    "failed": "Harmonys ansikte kan inte visas på den här datorn."
+  },
+  "storage": {
+    "locked": "Harmony kan inte låsa upp dina sparade lektioner just nu. Inget har raderats, men det här samtalet sparas inte. Lås upp din nyckelring och öppna sedan Harmony igen.",
+    "error": "Harmony kan inte öppna dina sparade lektioner. Inget har raderats, men det här samtalet sparas inte."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Något gick fel. Stäng Harmony och öppna henne igen."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony är ansluten",
+      "message": "Du kan stänga den här sidan och gå tillbaka till Harmony."
+    },
+    "denied": {
+      "title": "Harmony anslöts inte",
+      "message": "Inget har ändrats. Du kan stänga den här sidan och gå tillbaka till Harmony."
+    }
+  },
+  "ai": {
+    "open": "Anslut en AI",
+    "title": "Harmonys AI",
+    "close": "Stäng",
+    "lead": "Harmony tänker med en AI som du väljer. Använd en gratis på nätet eller en som körs på din dator.",
+    "loadError": "Något gick fel. Stäng det här och försök igen.",
+    "using": "Används nu: {{model}}",
+    "none": "Ingen AI är ansluten än.",
+    "localOnly": "Ingen modell på din egen server är redo. Harmony går bara ut på nätet om du väljer en onlinemodell.",
+    "runs": {
+      "this_computer": "Det du skriver stannar på den här datorn.",
+      "elsewhere": "Det du skriver skickas via internet till företaget som driver modellen.",
+      "unknown": "Det du skriver går till servern du har ställt in. Harmony kan inte veta om det skickas vidare därifrån."
+    },
+    "openRouter": {
+      "title": "Online, med OpenRouter",
+      "lead": "Logga in med ett gratiskonto. Gratismodeller ger ungefär 50 svar om dagen.",
+      "connect": "Logga in på OpenRouter",
+      "waiting": "Slutför inloggningen i webbläsaren.",
+      "cancel": "Avbryt",
+      "connected": "Ansluten. Nyckeln slutar på {{ending}}.",
+      "left": "{{remaining}} av {{limit}} gratissvar kvar i dag.",
+      "notSaved": "Nyckeln glöms när Harmony stängs.",
+      "remove": "Koppla från",
+      "rememberWeak": "Spara nyckeln ändå. Den här datorn kan inte skydda den så bra.",
+      "noProtection": "Den här datorn kan inte skydda en sparad nyckel, så du får logga in igen nästa gång.",
+      "paste": "Använd en nyckel i stället",
+      "key": "OpenRouter-nyckel",
+      "save": "Spara nyckeln",
+      "getKey": "Skaffa en nyckel",
+      "privacy": "Sekretessinställningar hos OpenRouter",
+      "problem": {
+        "bad_key": "OpenRouter godtar inte den här nyckeln.",
+        "offline": "Det går inte att nå OpenRouter. Kontrollera din internetanslutning.",
+        "service": "OpenRouter har problem just nu. Försök igen senare.",
+        "denied": "OpenRouter fick inte tillåtelse. Inget har ändrats.",
+        "timeout": "Inloggningen tog för lång tid. Försök igen.",
+        "cancelled": "Inloggningen avbröts.",
+        "browser": "Webbläsaren kunde inte öppnas. Använd en nyckel i stället."
+      }
+    },
+    "local": {
+      "title": "På den här datorn",
+      "lead": "Privat och utan daglig gräns. Du behöver Ollama eller LM Studio med en modell i.",
+      "other": "Ställ in själv",
+      "found": "{{name}} körs på den här datorn.",
+      "use": "Använd {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "En annan server"
+      },
+      "address": "Adress",
+      "key": "Nyckel, om det behövs",
+      "keySaved": "En nyckel är sparad. Lämna tomt för att behålla den.",
+      "save": "Anslut",
+      "off": "Sluta använda",
+      "get": "Skaffa {{name}}",
+      "state": {
+        "running": "Ansluten.",
+        "empty": "Programmet körs men har ingen modell än. Ladda ner en där och anslut sedan igen.",
+        "not_running": "Inget svarar på den här adressen. Öppna programmet och försök igen.",
+        "needs_key": "Den här servern kräver en nyckel.",
+        "not_recognized": "Något svarar på den här adressen, men det är inte programmet du valde."
+      },
+      "problem": {
+        "invalid": "Harmony kan inte använda den här adressen.",
+        "needs_https": "Adressen till en server på internet måste börja med https."
+      }
+    },
+    "model": {
+      "title": "Modell",
+      "search": "Sök modeller",
+      "automatic": "Låt Harmony välja",
+      "shown": "Visar {{shown}} av {{total}}. Sök för att se fler.",
+      "offline": "Listan från OpenRouter kan inte hämtas just nu.",
+      "free": "Gratis",
+      "local": "På din egen server, utan kostnad",
+      "cost": "Ungefär {{cost}} för 100 svar",
+      "problem": {
+        "small_context": "Den kan inte minnas ett helt samtal.",
+        "too_big": "Den kan vara för stor för datorns minne.",
+        "sends_out": "Den skickar det du skriver ut på internet."
+      }
+    },
+    "settings": "AI-inställningar"
+  },
+  "languages": {
+    "back": "Tillbaka",
+    "speak": "Jag talar",
+    "learning": "Jag lär mig"
+  },
+  "chat": {
+    "label": "Samtal",
+    "new": "Ny lektion",
+    "message": "Ditt meddelande",
+    "placeholder": "Skriv till Harmony",
+    "send": "Skicka",
+    "stop": "Stoppa",
+    "thinking": "Harmony tänker…",
+    "retry": "Försök igen",
+    "error": "Det gick inte. Försök igen.",
+    "connect": "Harmony behöver en AI för att kunna svara dig. Anslut en gratis eller en som körs på din dator.",
+    "noLocal": "Ingen modell på din egen server är redo. Öppna programmet eller välj en annan AI.",
+    "problem": {
+      "no_model": "Harmony har ingen AI att svara med. Ditt meddelande är sparat.",
+      "bad_key": "OpenRouter eller din server godtar inte nyckeln. Anslut igen i AI-inställningarna.",
+      "no_credits": "Ditt OpenRouter-konto har inget saldo för den här modellen. Välj en gratis i AI-inställningarna.",
+      "model_missing": "Den här modellen finns inte längre. Välj en annan i AI-inställningarna.",
+      "data_policy": "Dina sekretessinställningar hos OpenRouter tillåter inte den här modellen. Ändra dem eller välj en annan modell.",
+      "timeout": "Det tog för lång tid för AI:n att svara.",
+      "rate_limited": "För många meddelanden på en gång. Vänta en minut och försök sedan igen.",
+      "daily_limit": "Dagens gratissvar är slut. Försök igen i morgon eller välj en modell på din dator.",
+      "prompt_too_long": "Meddelandet är för långt för modellen. Skicka det i mindre delar.",
+      "service": "AI-tjänsten har problem just nu. Försök igen senare.",
+      "refused": "AI:n ville inte svara på det här meddelandet. Om du är i fara, ring det lokala nödnumret.",
+      "offline": "Det går inte att nå AI:n. Kontrollera din internetanslutning.",
+      "local_offline": "AI:n på din egen server svarar inte. Öppna programmet och försök sedan igen.",
+      "bad_answer": "AI:ns svar gick inte att använda.",
+      "stopped": "Du stoppade Harmony här.",
+      "interrupted": "Harmony blev avbruten innan hon var klar.",
+      "unknown": "Något gick fel när Harmony svarade."
+    }
+  },
+  "voice": {
+    "settings": "Röstinställningar",
+    "title": "Harmonys röst",
+    "lead": "Harmony talar och lyssnar på din dator. Det fungerar utan internet, och ljudet av din röst sparas aldrig och skickas aldrig någonstans.",
+    "talk": "Prata",
+    "stopListening": "Sluta lyssna",
+    "starting": "Gör sig redo att lyssna…",
+    "listening": "Harmony lyssnar. Säg något.",
+    "hearing": {
+      "title": "Lyssna",
+      "lead": "Behövs för att prata med Harmony. Hon kan höra fel, särskilt om man har en brytning, så du ser alltid vad hon hörde."
+    },
+    "heard": "Det här hörde Harmony. Klicka för att ändra det, eller vänta så skickas det.",
+    "level": "Hur högt du pratar",
+    "offer": {
+      "text": "Harmony kan prata högt. Hennes röst är gratis att ladda ner.",
+      "open": "Skaffa hennes röst",
+      "no": "Bara text"
+    },
+    "speaking": {
+      "title": "Tala",
+      "lead": "En röst för alla 31 språk.",
+      "on": "Prata högt",
+      "slow": "Prata långsamt",
+      "which": "Vilken röst?",
+      "name": "Röst {{number}}",
+      "listen": "Spela upp",
+      "play": "Spela upp {{name}}"
+    },
+    "download": {
+      "start": "Ladda ner ({{size}})",
+      "continue": "Fortsätt ladda ner ({{size}})",
+      "stop": "Pausa",
+      "remove": "Ta bort från den här datorn ({{size}})",
+      "progress": "{{received}} av {{size}}",
+      "problem": {
+        "failed": "Nedladdningen avbröts. Kontrollera din internetanslutning och fortsätt sedan.",
+        "damaged": "En fil var skadad när den kom fram och har raderats. Försök igen.",
+        "no_space": "Det finns inte tillräckligt med ledigt utrymme på datorn."
+      }
+    },
+    "problem": {
+      "denied": "Harmony får inte använda mikrofonen. Tillåt det för SpeakWithHarmony i datorns sekretessinställningar och försök sedan igen.",
+      "no_device": "Ingen mikrofon hittades. Anslut en och försök sedan igen.",
+      "failed": "Harmony kan inte lyssna just nu. Försök igen eller skriv."
+    },
+    "hears": "Harmony hör dig…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "Den som datorn använder"
+    }
+  },
+  "teaching": {
+    "change": "Gör något annat",
+    "goal": {
+      "speaking": "Tala",
+      "reading": "Läsa",
+      "writing": "Skriva",
+      "words_and_grammar": "Ord och grammatik"
+    },
+    "reason": {
+      "start": "för att lära känna dig",
+      "balance": "för att hålla balansen mellan att tala, läsa och skriva",
+      "due": "för att det är dags att repetera tidigare ord",
+      "liked": "för att du gillar det",
+      "works": "för att du mindes mer efteråt",
+      "variety": "för att prova något annat",
+      "asked": "för att du ville göra något annat"
+    },
+    "method": {
+      "conversation": {
+        "name": "Samtal",
+        "about": "Prata om något du bryr dig om."
+      },
+      "tasks": {
+        "name": "Ur vardagen",
+        "about": "Spela upp en situation, till exempel att beställa middag."
+      },
+      "shadowing": {
+        "name": "Prata med",
+        "about": "Säg fraser tillsammans med Harmony. Kräver mikrofon."
+      },
+      "retelling": {
+        "name": "Återberätta",
+        "about": "Berätta samma historia tre gånger, snabbare varje gång. Kräver mikrofon."
+      },
+      "stories": {
+        "name": "Lätt berättelse",
+        "about": "Läs och lyssna på en kort berättelse och svara på frågor om den."
+      },
+      "writing": {
+        "name": "Skriva",
+        "about": "Skriv något kort och gör det sedan bättre."
+      },
+      "recall": {
+        "name": "Minnas",
+        "about": "Plocka fram ord precis innan du glömmer dem."
+      },
+      "explanation": {
+        "name": "Lite grammatik",
+        "about": "En regel, två exempel, sedan använder du den."
+      }
+    }
+  },
+  "progress": {
+    "open": "Framsteg",
+    "title": "Dina framsteg: {{language}}",
+    "lead": "Harmony sparar det här på din dator och planerar dina lektioner utifrån det. Din AI ser din nivå och orden du övar på.",
+    "levels": "Nivåer",
+    "skill": {
+      "speaking": "Tala",
+      "listening": "Lyssna",
+      "reading": "Läsa",
+      "writing": "Skriva"
+    },
+    "unknown": "Inte än",
+    "estimate": "Det här är Harmonys uppskattningar, från A1 (nybörjare) till C2 (nästan modersmålsnivå). Hon kan ha fel. Bara ett officiellt prov kan intyga en nivå.",
+    "time": "Timmar i lektioner: ungefär {{hours}}.",
+    "path": "Den som har engelska som modersmål och studerar på heltid behöver ungefär {{hours}} timmar för att kunna arbeta på {{language}}.",
+    "pathAny": "Det tar hundratals timmar att lära sig tala flytande.",
+    "words": "Ord och fraser",
+    "noWords": "Inga än. Efter en lektion antecknar Harmony vad du har lärt dig och tar upp det igen nästa dag.",
+    "counts": "Inlärda: {{total}}. Att öva på nu: {{due}}. Sitter troligen kvar i veckor: {{lasting}}.",
+    "due": "Att öva på nu",
+    "forget": "Ta bort",
+    "forgetWord": "Ta bort {{word}}",
+    "methods": "Aktiviteter",
+    "methodsLead": "Välj vad du vill ha mer eller mindre av. Lite av allt blir kvar, eftersom du behöver öva på att både tala, läsa och skriva.",
+    "prefer": {
+      "more": "Mer",
+      "usual": "Som vanligt",
+      "less": "Mindre"
+    },
+    "forgetAll": "Glöm mina framsteg",
+    "sure": "Det här raderar dina ord och nivåer i {{language}}. Det går inte att ångra. Dina lektioner blir kvar.",
+    "yes": "Radera",
+    "no": "Behåll"
+  },
+  "setup": {
+    "step": "Steg {{step}} av {{total}}",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "later": "Gör det senare",
+    "skip": "Hoppa över",
+    "finish": "Börja min första lektion",
+    "ai": {
+      "title": "Anslut en AI",
+      "lead": "Harmony behöver en AI att tänka med. OpenRouter är enklast: logga in, så svarar gratismodeller dig varje dag. Eller använd en AI som körs på den här datorn.",
+      "ready": "Klart. Harmony använder {{model}}."
+    },
+    "voice": {
+      "title": "Ge Harmony hennes röst",
+      "lead": "Med de här nedladdningarna kan du prata med henne. Du kan gå vidare medan de laddas ner, eller skriva i stället."
+    },
+    "microphone": {
+      "title": "Testa mikrofonen",
+      "lead": "Säg några ord på något av språken och se vad Harmony hör. Din röst sparas aldrig.",
+      "start": "Testa min mikrofon",
+      "heard": "Harmony hörde: ”{{text}}”",
+      "unclear": "Harmony kunde inte urskilja några ord. Försök igen, lite närmare mikrofonen.",
+      "downloading": "Harmonys hörsel laddas fortfarande ner. Du kan börja nu och prata med henne när den är klar.",
+      "missing": "Ladda ner Harmonys hörsel för att prata med henne. Du kan alltid skriva i stället."
+    }
+  },
+  "legal": {
+    "gateTitle": "Innan du börjar",
+    "gateLead": "Harmony är gratis, och dina lektioner stannar på din dator. Läs hur hon fungerar och vad du godkänner.",
+    "changedTitle": "Något har ändrats",
+    "changedLead": "Det finns en ny version av de här texterna. Det här har ändrats:",
+    "terms": "Användaravtal",
+    "privacy": "Integritetspolicy",
+    "read": "Läs: {{name}}",
+    "back": "Tillbaka",
+    "accept": "Jag är minst 16 år och godkänner användaravtalet och integritetspolicyn.",
+    "changes": "Jag förstår att båda kan ändras när som helst, och att Harmony då meddelar mig och ber mig godkänna dem igen.",
+    "continue": "Fortsätt",
+    "binding": "Det är den engelska texten som gäller.",
+    "version": "Version från {{date}}",
+    "draft": "Utkast: texten har inte granskats av en jurist än."
+  },
+  "about": {
+    "open": "Om",
+    "title": "Om Harmony",
+    "version": "Version {{version}}",
+    "lead": "Harmony är en AI-språklärare från Quanhex LLC. Hon är gratis och har öppen källkod.",
+    "source": "Källkod",
+    "licenses": "Licenser för öppen källkod",
+    "licensesLead": "Allt som Harmony är byggd med, och dess licens.",
+    "licensesFailed": "Listan kan inte visas. Den finns bara i den installerade appen.",
+    "delete": "Radera allt",
+    "deleteLead": "Raderar dina lektioner, ord, inställningar, nycklar och de nedladdade talmodellerna från den här datorn. Sedan stängs Harmony och startar igen.",
+    "deleteSure": "Radera allt? Det går inte att ångra.",
+    "deleteYes": "Radera allt nu",
+    "deleteNo": "Behåll"
+  },
+  "updates": {
+    "title": "Uppdateringar",
+    "automatic": "Sök efter nya versioner en gång om dagen",
+    "check": "Sök nu",
+    "restart": "Starta om nu",
+    "page": "Öppna nedladdningssidan",
+    "later": "Senare",
+    "state": {
+      "not_installed": "Den här kopian körs från källkoden och söker därför inte efter uppdateringar.",
+      "idle": "",
+      "checking": "Söker efter en ny version…",
+      "latest": "Du har den senaste versionen.",
+      "available": "Version {{version}} finns nu.",
+      "downloading": "Laddar ner version {{version}}…",
+      "ready": "Version {{version}} är klar. Den startar när du öppnar Harmony igen.",
+      "failed": "Det gick inte. Kontrollera din internetanslutning och försök igen."
+    }
+  },
+  "system": {
+    "microphone": "Harmony lyssnar medan du pratar med henne. Ljudet stannar på den här datorn och sparas aldrig.",
+    "couldNotOpen": "Harmony kunde inte öppnas. Installera henne igen.",
+    "notDeleted": "Vissa filer kunde inte raderas. Radera dem själv:"
+  },
+  "email": {
+    "title": "Din e-postadress",
+    "lead": "Du kan dela din e-postadress så att vi vet vilka som använder Harmony. Du måste inte.",
+    "label": "Din e-postadress",
+    "consent": "Jag delar min e-postadress med Quanhex LLC, så att företaget vet vilka som använder Harmony. Det kan ibland mejla mig om viktiga uppdateringar. Jag kan avregistrera mig när som helst.",
+    "share": "Dela min e-postadress",
+    "shared": "Du har delat din e-postadress från den här datorn.",
+    "remove": "Ta tillbaka min e-postadress",
+    "removed": "Din e-postadress har raderats från vår lista.",
+    "problem": {
+      "invalid": "Kontrollera e-postadressen.",
+      "consent": "Kryssa i rutan först, så att vi vet att du samtycker.",
+      "offline": "Det går inte att nå e-posttjänsten. Kontrollera din internetanslutning.",
+      "rate_limited": "För många försök. Vänta en minut och försök sedan igen.",
+      "failed": "Det gick inte. Försök igen senare.",
+      "no_token": "Den här datorn kan inte radera den längre. Skriv till carlos@quanhex.com så gör vi det."
+    }
+  }
+}

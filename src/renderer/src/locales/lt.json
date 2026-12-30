@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony: nutapyta moteris rudais plaukais, su rožių vainiku, slyvų spalvos šydu ir auksine aureole",
+    "failed": "Šiame kompiuteryje nepavyksta nupiešti Harmony veido."
+  },
+  "storage": {
+    "locked": "Harmony dabar negali atrakinti jūsų išsaugotų pamokų. Niekas neištrinta, bet šis pokalbis nebus išsaugotas. Atrakinkite savo kompiuterio raktinę ir vėl atverkite Harmony.",
+    "error": "Harmony negali atverti jūsų išsaugotų pamokų. Niekas neištrinta, bet šis pokalbis nebus išsaugotas."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Įvyko klaida. Uždarykite Harmony ir vėl ją atverkite."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony prijungta",
+      "message": "Galite uždaryti šį puslapį ir grįžti pas Harmony."
+    },
+    "denied": {
+      "title": "Harmony neprijungta",
+      "message": "Niekas nepakeista. Galite uždaryti šį puslapį ir grįžti pas Harmony."
+    }
+  },
+  "ai": {
+    "open": "Prijungti DI",
+    "title": "Harmony DI",
+    "close": "Uždaryti",
+    "lead": "Harmony mąsto pasitelkdama jūsų pasirinktą dirbtinį intelektą (DI). Naudokite nemokamą internetinį arba veikiantį jūsų kompiuteryje.",
+    "loadError": "Įvyko klaida. Uždarykite šį langą ir bandykite dar kartą.",
+    "using": "Modelis: {{model}}",
+    "none": "Joks DI dar neprijungtas.",
+    "localOnly": "Jūsų serveryje nėra paruošto modelio. Harmony nesijungs prie interneto, kol nepasirinksite internetinio modelio.",
+    "runs": {
+      "this_computer": "Tai, ką rašote, lieka šiame kompiuteryje.",
+      "elsewhere": "Tai, ką rašote, internetu siunčiama įmonei, kuri valdo šį modelį.",
+      "unknown": "Tai, ką rašote, siunčiama į jūsų nustatytą serverį. Harmony negali žinoti, ar tai iš jo iškeliauja."
+    },
+    "openRouter": {
+      "title": "Internetu, per „OpenRouter“",
+      "lead": "Prisijunkite su nemokama paskyra. Nemokami modeliai per dieną pateikia apie 50 atsakymų.",
+      "connect": "Prisijungti prie „OpenRouter“",
+      "waiting": "Užbaikite prisijungimą naršyklėje.",
+      "cancel": "Atšaukti",
+      "connected": "Prijungta. Rakto pabaiga: {{ending}}.",
+      "left": "Šiandien liko nemokamų atsakymų: {{remaining}} iš {{limit}}.",
+      "notSaved": "Uždarius Harmony, raktas pamirštamas.",
+      "remove": "Atjungti",
+      "rememberWeak": "Vis tiek išsaugoti raktą. Šis kompiuteris negali jo gerai apsaugoti.",
+      "noProtection": "Šis kompiuteris negali apsaugoti išsaugoto rakto, todėl kitą kartą reikės prisijungti iš naujo.",
+      "paste": "Naudoti raktą",
+      "key": "„OpenRouter“ raktas",
+      "save": "Išsaugoti raktą",
+      "getKey": "Gauti raktą",
+      "privacy": "„OpenRouter“ privatumo nustatymai",
+      "problem": {
+        "bad_key": "„OpenRouter“ nepriima šio rakto.",
+        "offline": "Nepavyksta pasiekti „OpenRouter“. Patikrinkite interneto ryšį.",
+        "service": "„OpenRouter“ šiuo metu turi nesklandumų. Bandykite vėliau.",
+        "denied": "„OpenRouter“ negavo leidimo. Niekas nepakeista.",
+        "timeout": "Prisijungimas truko per ilgai. Bandykite dar kartą.",
+        "cancelled": "Prisijungimas atšauktas.",
+        "browser": "Nepavyko atverti naršyklės. Naudokite raktą."
+      }
+    },
+    "local": {
+      "title": "Šiame kompiuteryje",
+      "lead": "Privatu ir be dienos ribos. Reikia „Ollama“ arba „LM Studio“ su modeliu.",
+      "other": "Nustatyti rankiniu būdu",
+      "found": "„{{name}}“ veikia šiame kompiuteryje.",
+      "use": "Naudoti „{{name}}“",
+      "kind": "Programa",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Kitas serveris"
+      },
+      "address": "Adresas",
+      "key": "Raktas, jei reikia",
+      "keySaved": "Raktas išsaugotas. Jei norite jį palikti, šio lauko nepildykite.",
+      "save": "Prijungti",
+      "off": "Nebenaudoti",
+      "get": "Gauti „{{name}}“",
+      "state": {
+        "running": "Prijungta.",
+        "empty": "Programa veikia, bet dar neturi modelio. Atsisiųskite jį ten ir prijunkite iš naujo.",
+        "not_running": "Šiuo adresu niekas neatsako. Atverkite programą ir bandykite dar kartą.",
+        "needs_key": "Šiam serveriui reikia rakto.",
+        "not_recognized": "Šiuo adresu kažkas atsako, bet tai ne jūsų pasirinkta programa."
+      },
+      "problem": {
+        "invalid": "Šio adreso Harmony naudoti negali.",
+        "needs_https": "Internete esančio serverio adresas turi prasidėti https."
+      }
+    },
+    "model": {
+      "title": "Modelis",
+      "search": "Ieškoti modelių",
+      "automatic": "Tegul renkasi Harmony",
+      "shown": "Rodoma: {{shown}} iš {{total}}. Kitų ieškokite paieška.",
+      "offline": "Šiuo metu nepavyksta įkelti „OpenRouter“ sąrašo.",
+      "free": "Nemokamas",
+      "local": "Jūsų serveryje, nemokamai",
+      "cost": "Apie {{cost}} už 100 atsakymų",
+      "problem": {
+        "small_context": "Jame netelpa visas pokalbis.",
+        "too_big": "Jis gali būti per didelis šio kompiuterio atminčiai.",
+        "sends_out": "Tai, ką rašote, jis siunčia į internetą."
+      }
+    },
+    "settings": "DI nustatymai"
+  },
+  "languages": {
+    "back": "Atgal",
+    "speak": "Kalbu",
+    "learning": "Mokausi"
+  },
+  "chat": {
+    "label": "Pokalbis",
+    "new": "Nauja pamoka",
+    "message": "Jūsų žinutė",
+    "placeholder": "Rašykite Harmony",
+    "send": "Siųsti",
+    "stop": "Stabdyti",
+    "thinking": "Harmony galvoja…",
+    "retry": "Bandyti dar kartą",
+    "error": "Nepavyko. Bandykite dar kartą.",
+    "connect": "Kad galėtų jums atsakyti, Harmony reikia DI. Prijunkite nemokamą arba veikiantį jūsų kompiuteryje.",
+    "noLocal": "Jūsų serveryje nėra paruošto modelio. Atverkite tą programą arba pasirinkite kitą DI.",
+    "problem": {
+      "no_model": "Harmony neturi DI, su kuriuo galėtų atsakyti. Jūsų žinutė išsaugota.",
+      "bad_key": "„OpenRouter“ arba jūsų serveris nepriima rakto. Prijunkite iš naujo DI nustatymuose.",
+      "no_credits": "Jūsų „OpenRouter“ paskyroje nėra lėšų šiam modeliui. DI nustatymuose pasirinkite nemokamą.",
+      "model_missing": "Šio modelio nebėra. DI nustatymuose pasirinkite kitą.",
+      "data_policy": "Jūsų „OpenRouter“ privatumo nustatymai neleidžia naudoti šio modelio. Pakeiskite juos arba pasirinkite kitą modelį.",
+      "timeout": "DI per ilgai neatsakė.",
+      "rate_limited": "Per daug žinučių vienu metu. Palaukite minutę ir bandykite dar kartą.",
+      "daily_limit": "Šios dienos nemokami atsakymai baigėsi. Bandykite rytoj arba pasirinkite modelį savo kompiuteryje.",
+      "prompt_too_long": "Ši žinutė modeliui per ilga. Siųskite ją mažesnėmis dalimis.",
+      "service": "DI paslauga šiuo metu turi nesklandumų. Bandykite vėliau.",
+      "refused": "DI į šią žinutę neatsakė. Jei jums gresia pavojus, kreipkitės į vietos skubios pagalbos tarnybas.",
+      "offline": "Nepavyksta pasiekti DI. Patikrinkite interneto ryšį.",
+      "local_offline": "Jūsų serveryje esantis DI neatsako. Atverkite tą programą ir bandykite dar kartą.",
+      "bad_answer": "DI atsakymo nepavyko panaudoti.",
+      "stopped": "Čia sustabdėte Harmony.",
+      "interrupted": "Harmony atsakymas nutrūko jai nebaigus.",
+      "unknown": "Harmony atsakant įvyko klaida."
+    }
+  },
+  "voice": {
+    "settings": "Balso nustatymai",
+    "title": "Harmony balsas",
+    "lead": "Harmony kalba ir klausosi jūsų kompiuteryje. Tai veikia be interneto, o jūsų balso įrašas niekada nesaugomas ir niekur nesiunčiamas.",
+    "talk": "Kalbėti",
+    "stopListening": "Nebesiklausyti",
+    "starting": "Ruošiamasi klausytis…",
+    "listening": "Harmony klausosi. Pasakykite ką nors.",
+    "hearing": {
+      "title": "Klausymasis",
+      "lead": "Reikalingas, kad galėtumėte kalbėtis su Harmony. Ji gali išgirsti klaidingai, ypač jei kalbate su akcentu, todėl visada matote, ką ji išgirdo."
+    },
+    "heard": "Štai ką Harmony išgirdo. Spustelėkite, jei norite pakeisti, arba palaukite ir bus išsiųsta.",
+    "level": "Jūsų balso garsumas",
+    "offer": {
+      "text": "Harmony gali kalbėti balsu. Jos balsą galite atsisiųsti nemokamai.",
+      "open": "Gauti jos balsą",
+      "no": "Tik tekstas"
+    },
+    "speaking": {
+      "title": "Kalbėjimas",
+      "lead": "Vienas balsas visoms 31 kalbai.",
+      "on": "Kalbėti balsu",
+      "slow": "Kalbėti lėtai",
+      "which": "Kuris balsas?",
+      "name": "{{number}} balsas",
+      "listen": "Paleisti",
+      "play": "Paleisti: {{name}}"
+    },
+    "download": {
+      "start": "Atsisiųsti ({{size}})",
+      "continue": "Tęsti atsisiuntimą ({{size}})",
+      "stop": "Pristabdyti",
+      "remove": "Pašalinti iš šio kompiuterio ({{size}})",
+      "progress": "{{received}} iš {{size}}",
+      "problem": {
+        "failed": "Atsisiuntimas sustojo. Patikrinkite interneto ryšį ir tęskite.",
+        "damaged": "Vienas failas atsiųstas sugadintas ir buvo ištrintas. Bandykite dar kartą.",
+        "no_space": "Šiame kompiuteryje nepakanka laisvos vietos."
+      }
+    },
+    "problem": {
+      "denied": "Harmony neleidžiama naudoti mikrofono. Kompiuterio privatumo nustatymuose leiskite tai programai „SpeakWithHarmony“ ir bandykite dar kartą.",
+      "no_device": "Mikrofonas nerastas. Prijunkite jį ir bandykite dar kartą.",
+      "failed": "Harmony dabar negali klausytis. Bandykite dar kartą arba rašykite."
+    },
+    "hears": "Harmony jus girdi…",
+    "microphone": {
+      "which": "Mikrofonas",
+      "system": "Tas, kurį naudoja kompiuteris"
+    }
+  },
+  "teaching": {
+    "change": "Daryti ką nors kita",
+    "goal": {
+      "speaking": "Kalbėjimas",
+      "reading": "Skaitymas",
+      "writing": "Rašymas",
+      "words_and_grammar": "Žodžiai ir gramatika"
+    },
+    "reason": {
+      "start": "kad susipažintume",
+      "balance": "kad kalbėjimas, skaitymas ir rašymas liktų subalansuoti",
+      "due": "nes laikas pakartoti ankstesnius žodžius",
+      "liked": "nes jums tai patinka",
+      "works": "nes po to daugiau prisiminėte",
+      "variety": "kad išbandytumėte ką nors kita",
+      "asked": "nes norėjote ko nors kito"
+    },
+    "method": {
+      "conversation": {
+        "name": "Pokalbis",
+        "about": "Kalbėkite apie tai, kas jums rūpi."
+      },
+      "tasks": {
+        "name": "Gyvenimiška situacija",
+        "about": "Suvaidinkite sceną, pavyzdžiui, užsisakykite vakarienę."
+      },
+      "shadowing": {
+        "name": "Kalbėjimas kartu",
+        "about": "Sakykite frazes kartu su Harmony. Reikia mikrofono."
+      },
+      "retelling": {
+        "name": "Atpasakojimas",
+        "about": "Tris kartus papasakokite tą pačią istoriją, kaskart greičiau. Reikia mikrofono."
+      },
+      "stories": {
+        "name": "Lengva istorija",
+        "about": "Perskaitykite ir išklausykite trumpą istoriją ir atsakykite į klausimus."
+      },
+      "writing": {
+        "name": "Rašymas",
+        "about": "Parašykite ką nors trumpo, tada patobulinkite."
+      },
+      "recall": {
+        "name": "Prisiminimas",
+        "about": "Prisiminkite žodžius prieš pat juos pamiršdami."
+      },
+      "explanation": {
+        "name": "Šiek tiek gramatikos",
+        "about": "Viena taisyklė, du pavyzdžiai, tada pritaikote jūs."
+      }
+    }
+  },
+  "progress": {
+    "open": "Pažanga",
+    "title": "Jūsų {{language}} kalba",
+    "lead": "Harmony tai saugo jūsų kompiuteryje ir pagal tai planuoja pamokas. Jūsų DI mato jūsų lygį ir žodžius, kurių mokotės.",
+    "levels": "Lygiai",
+    "skill": {
+      "speaking": "Kalbėjimas",
+      "listening": "Klausymas",
+      "reading": "Skaitymas",
+      "writing": "Rašymas"
+    },
+    "unknown": "Dar nėra",
+    "estimate": "Tai Harmony vertinimai nuo A1 (pradedantysis) iki C2 (puikus mokėjimas). Ji gali klysti. Lygį patvirtinti gali tik oficialus egzaminas.",
+    "time": "Pamokose praleidote apie {{hours}} val.",
+    "path": "Kad galėtų dirbti {{language}} kalba, angliškai kalbantiems žmonėms intensyviuose kursuose reikia apie {{hours}} val.",
+    "pathAny": "Kad kalbėtumėte laisvai, reikia šimtų valandų.",
+    "words": "Žodžiai ir frazės",
+    "noWords": "Dar nėra. Po pamokos Harmony užsirašo, ko išmokote, ir kitą dieną tai pakartoja.",
+    "counts": "Išmokta: {{total}}. Kartoti dabar: {{due}}. Tikriausiai išliks kelias savaites: {{lasting}}.",
+    "due": "Kartoti dabar",
+    "forget": "Pašalinti",
+    "forgetWord": "Pašalinti: {{word}}",
+    "methods": "Užduotys",
+    "methodsLead": "Pasirinkite, ko norėtumėte daugiau ar mažiau. Visko po truputį lieka, nes reikia lavinti ir kalbėjimą, ir skaitymą, ir rašymą.",
+    "prefer": {
+      "more": "Daugiau",
+      "usual": "Įprastai",
+      "less": "Mažiau"
+    },
+    "forgetAll": "Ištrinti mano pažangą",
+    "sure": "Bus ištrinti jūsų {{language}} kalbos žodžiai ir lygiai. To atšaukti nebus galima. Pamokos liks.",
+    "yes": "Ištrinti",
+    "no": "Palikti"
+  },
+  "setup": {
+    "step": "{{step}} žingsnis iš {{total}}",
+    "back": "Atgal",
+    "next": "Toliau",
+    "later": "Padaryti vėliau",
+    "skip": "Praleisti sąranką",
+    "finish": "Pradėti pirmą pamoką",
+    "ai": {
+      "title": "Prijunkite DI",
+      "lead": "Kad galėtų mąstyti, Harmony reikia dirbtinio intelekto (DI). Paprasčiausia naudoti „OpenRouter“: prisijunkite, ir nemokami modeliai jums atsakys kasdien. Arba naudokite DI, veikiantį šiame kompiuteryje.",
+      "ready": "Paruošta. Harmony naudos modelį {{model}}."
+    },
+    "voice": {
+      "title": "Suteikite Harmony balsą",
+      "lead": "Atsisiuntę šiuos failus galėsite su ja kalbėtis. Kol jie siunčiami, galite tęsti arba tiesiog rašyti."
+    },
+    "microphone": {
+      "title": "Išbandykite mikrofoną",
+      "lead": "Pasakykite kelis žodžius bet kuria iš dviejų kalbų ir pažiūrėkite, ką Harmony išgirsta. Jūsų balsas niekada neįrašomas.",
+      "start": "Išbandyti mikrofoną",
+      "heard": "Harmony išgirdo: „{{text}}“",
+      "unclear": "Harmony nepavyko suprasti nė žodžio. Bandykite dar kartą, šiek tiek arčiau mikrofono.",
+      "downloading": "Harmony klausa dar siunčiama. Galite pradėti dabar, o kalbėtis su ja, kai bus paruošta.",
+      "missing": "Kad galėtumėte kalbėtis su Harmony, atsisiųskite jos klausą. Visada galite ir rašyti."
+    }
+  },
+  "legal": {
+    "gateTitle": "Prieš pradedant",
+    "gateLead": "Harmony yra nemokama, o jūsų pamokos lieka jūsų kompiuteryje. Perskaitykite, kaip ji veikia ir su kuo sutinkate.",
+    "changedTitle": "Kai kas pasikeitė",
+    "changedLead": "Yra nauja šių tekstų versija. Kas pasikeitė:",
+    "terms": "Naudotojo sutartis",
+    "privacy": "Privatumo politika",
+    "read": "Skaityti: {{name}}",
+    "back": "Atgal",
+    "accept": "Man yra ne mažiau kaip 16 metų ir aš sutinku su Naudotojo sutartimi ir Privatumo politika.",
+    "changes": "Suprantu, kad abu dokumentai gali bet kada pasikeisti ir kad tada Harmony man apie tai praneš ir vėl paprašys mano sutikimo.",
+    "continue": "Tęsti",
+    "binding": "Galioja tekstas anglų kalba.",
+    "version": "Versijos data: {{date}}",
+    "draft": "Juodraštis: teisininkas šio teksto dar neperžiūrėjo."
+  },
+  "about": {
+    "open": "Apie",
+    "title": "Apie Harmony",
+    "version": "Versija {{version}}",
+    "lead": "Harmony yra „Quanhex LLC“ sukurta DI kalbų mokytoja. Ji nemokama ir atvirojo kodo.",
+    "source": "Pirminis kodas",
+    "licenses": "Atvirojo kodo licencijos",
+    "licensesLead": "Viskas, iš ko sukurta Harmony, ir licencijos.",
+    "licensesFailed": "Sąrašo parodyti negalima. Jis yra tik įdiegtoje programoje.",
+    "delete": "Ištrinti viską",
+    "deleteLead": "Iš šio kompiuterio ištrinamos jūsų pamokos, žodžiai, nustatymai, raktai ir atsisiųsti kalbos modeliai. Tada Harmony užsidaro ir pasileidžia iš naujo.",
+    "deleteSure": "Ištrinti viską? To atšaukti nebus galima.",
+    "deleteYes": "Ištrinti viską dabar",
+    "deleteNo": "Palikti"
+  },
+  "updates": {
+    "title": "Naujinimai",
+    "automatic": "Kartą per dieną ieškoti naujos versijos",
+    "check": "Ieškoti dabar",
+    "restart": "Paleisti iš naujo",
+    "page": "Atverti atsisiuntimo puslapį",
+    "later": "Vėliau",
+    "state": {
+      "not_installed": "Ši kopija veikia iš pirminio kodo, todėl naujinimų neieško.",
+      "idle": "",
+      "checking": "Ieškoma naujos versijos…",
+      "latest": "Turite naujausią versiją.",
+      "available": "Išleista versija {{version}}.",
+      "downloading": "Atsisiunčiama versija {{version}}…",
+      "ready": "Versija {{version}} paruošta. Ji pasileis, kai vėl atversite Harmony.",
+      "failed": "Nepavyko. Patikrinkite interneto ryšį ir bandykite dar kartą."
+    }
+  },
+  "system": {
+    "microphone": "Harmony klausosi, kol su ja kalbate. Garsas lieka šiame kompiuteryje ir niekada nesaugomas.",
+    "couldNotOpen": "Nepavyko atverti Harmony. Įdiekite ją iš naujo.",
+    "notDeleted": "Kai kurių failų nepavyko ištrinti. Ištrinkite juos rankiniu būdu:"
+  },
+  "email": {
+    "title": "Jūsų el. paštas",
+    "lead": "Galite pasidalyti savo el. pašto adresu, kad žinotume, kas naudojasi Harmony. Tai neprivaloma.",
+    "label": "Jūsų el. paštas",
+    "consent": "Pasidalyti mano el. pašto adresu su „Quanhex LLC“, kad ji žinotų, kas naudojasi Harmony. Ji gali retkarčiais man rašyti el. paštu apie svarbias naujienas. Galiu bet kada to atsisakyti.",
+    "share": "Pasidalyti el. paštu",
+    "shared": "Šiame kompiuteryje pasidalijote savo el. pašto adresu.",
+    "remove": "Atsiimti el. paštą",
+    "removed": "Jūsų el. pašto adresas ištrintas iš mūsų sąrašo.",
+    "problem": {
+      "invalid": "Patikrinkite el. pašto adresą.",
+      "consent": "Pirmiausia pažymėkite langelį, kad žinotume, jog sutinkate.",
+      "offline": "Nepavyksta pasiekti el. pašto paslaugos. Patikrinkite interneto ryšį.",
+      "rate_limited": "Per daug bandymų. Palaukite minutę ir bandykite dar kartą.",
+      "failed": "Nepavyko. Bandykite vėliau.",
+      "no_token": "Šis kompiuteris jo ištrinti nebegali. Parašykite carlos@quanhex.com ir mes ištrinsime."
+    }
+  }
+}

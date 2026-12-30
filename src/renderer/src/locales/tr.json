@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony: kahverengi saçlı, gül taçlı, mürdüm rengi duvaklı ve altın haleli, resmedilmiş bir kadın",
+    "failed": "Harmony’nin yüzü bu bilgisayarda gösterilemiyor."
+  },
+  "storage": {
+    "locked": "Harmony şu anda kayıtlı derslerinin kilidini açamıyor. Hiçbir şey silinmedi ama bu konuşma kaydedilmeyecek. Anahtar zincirinin kilidini aç, sonra Harmony’yi yeniden başlat.",
+    "error": "Harmony kayıtlı derslerini açamıyor. Hiçbir şey silinmedi ama bu konuşma kaydedilmeyecek."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Bir sorun oluştu. Harmony’yi kapatıp yeniden aç."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony bağlandı",
+      "message": "Bu sayfayı kapatıp Harmony’ye dönebilirsin."
+    },
+    "denied": {
+      "title": "Harmony bağlanmadı",
+      "message": "Hiçbir şey değişmedi. Bu sayfayı kapatıp Harmony’ye dönebilirsin."
+    }
+  },
+  "ai": {
+    "open": "Yapay zekâ bağla",
+    "title": "Harmony’nin yapay zekâsı",
+    "close": "Kapat",
+    "lead": "Harmony, senin seçtiğin bir yapay zekâyla düşünür. İnternetteki ücretsiz bir yapay zekâyı ya da bilgisayarında çalışan birini kullan.",
+    "loadError": "Bir sorun oluştu. Burayı kapatıp tekrar dene.",
+    "using": "Model: {{model}}",
+    "none": "Henüz bağlı bir yapay zekâ yok.",
+    "localOnly": "Kendi sunucunda hazır bir model yok. Sen çevrimiçi bir model seçmedikçe Harmony internete bağlanmaz.",
+    "runs": {
+      "this_computer": "Yazdıkların bu bilgisayarda kalır.",
+      "elsewhere": "Yazdıkların internet üzerinden bu modeli çalıştıran şirkete gönderilir.",
+      "unknown": "Yazdıkların, ayarladığın sunucuya gider. Harmony bunların o sunucudan çıkıp çıkmadığını bilemez."
+    },
+    "openRouter": {
+      "title": "Çevrimiçi, OpenRouter ile",
+      "lead": "Ücretsiz bir hesapla giriş yap. Ücretsiz modeller günde yaklaşık 50 yanıt verir.",
+      "connect": "OpenRouter’a giriş yap",
+      "waiting": "Girişi tarayıcında tamamla.",
+      "cancel": "İptal",
+      "connected": "Bağlandı. Anahtarın son karakterleri: {{ending}}.",
+      "left": "Bugün kalan ücretsiz yanıt: {{remaining}} / {{limit}}.",
+      "notSaved": "Harmony kapanınca anahtar unutulur.",
+      "remove": "Bağlantıyı kes",
+      "rememberWeak": "Anahtarı yine de kaydet. Bu bilgisayar onu iyi koruyamaz.",
+      "noProtection": "Bu bilgisayar kayıtlı bir anahtarı koruyamıyor, bu yüzden bir dahaki sefere yeniden giriş yapman gerekecek.",
+      "paste": "Bunun yerine anahtar kullan",
+      "key": "OpenRouter anahtarı",
+      "save": "Anahtarı kaydet",
+      "getKey": "Anahtar al",
+      "privacy": "OpenRouter gizlilik ayarları",
+      "problem": {
+        "bad_key": "OpenRouter bu anahtarı kabul etmiyor.",
+        "offline": "OpenRouter’a ulaşılamıyor. İnternet bağlantını kontrol et.",
+        "service": "OpenRouter’da şu anda bir sorun var. Daha sonra tekrar dene.",
+        "denied": "OpenRouter’a izin verilmedi. Hiçbir şey değişmedi.",
+        "timeout": "Giriş çok uzun sürdü. Tekrar dene.",
+        "cancelled": "Giriş iptal edildi.",
+        "browser": "Tarayıcın açılamadı. Bunun yerine anahtar kullan."
+      }
+    },
+    "local": {
+      "title": "Bu bilgisayarda",
+      "lead": "Gizli ve günlük sınır yok. İçinde model olan Ollama ya da LM Studio gerekir.",
+      "other": "Kendin ayarla",
+      "found": "{{name}} bu bilgisayarda çalışıyor.",
+      "use": "{{name}} kullan",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Başka bir sunucu"
+      },
+      "address": "Adres",
+      "key": "Anahtar, gerekiyorsa",
+      "keySaved": "Kayıtlı bir anahtar var. Onu korumak için burayı boş bırak.",
+      "save": "Bağlan",
+      "off": "Kullanmayı bırak",
+      "get": "{{name}} indir",
+      "state": {
+        "running": "Bağlandı.",
+        "empty": "Çalışıyor ama henüz modeli yok. Orada bir model indir, sonra yeniden bağlan.",
+        "not_running": "Bu adreste yanıt veren yok. Programı açıp tekrar dene.",
+        "needs_key": "Bu sunucu için anahtar gerekiyor.",
+        "not_recognized": "Bu adreste bir şey yanıt veriyor ama seçtiğin program değil."
+      },
+      "problem": {
+        "invalid": "Harmony bu adresi kullanamaz.",
+        "needs_https": "İnternetteki bir sunucunun adresi https ile başlamalı."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Model ara",
+      "automatic": "Harmony seçsin",
+      "shown": "Gösterilen: {{shown}} / {{total}}. Diğerlerini görmek için ara.",
+      "offline": "OpenRouter’ın listesi şu anda yüklenemiyor.",
+      "free": "Ücretsiz",
+      "local": "Kendi sunucunda, ücretsiz",
+      "cost": "100 yanıt için yaklaşık {{cost}}",
+      "problem": {
+        "small_context": "Bütün bir konuşmayı aklında tutamaz.",
+        "too_big": "Bu bilgisayarın belleği için fazla büyük olabilir.",
+        "sends_out": "Yazdıklarını internete gönderir."
+      }
+    },
+    "settings": "Yapay zekâ ayarları"
+  },
+  "languages": {
+    "back": "Geri",
+    "speak": "Konuştuğum dil",
+    "learning": "Öğrendiğim dil"
+  },
+  "chat": {
+    "label": "Konuşma",
+    "new": "Yeni ders",
+    "message": "Mesajın",
+    "placeholder": "Harmony’ye yaz",
+    "send": "Gönder",
+    "stop": "Durdur",
+    "thinking": "Harmony düşünüyor…",
+    "retry": "Tekrar dene",
+    "error": "Olmadı. Lütfen tekrar dene.",
+    "connect": "Harmony’nin sana yanıt vermek için bir yapay zekâya ihtiyacı var. Ücretsiz birini ya da bilgisayarında çalışan birini bağla.",
+    "noLocal": "Kendi sunucunda hazır bir model yok. O programı aç ya da başka bir yapay zekâ seç.",
+    "problem": {
+      "no_model": "Harmony’nin yanıt verecek bir yapay zekâsı yok. Mesajın kaydedildi.",
+      "bad_key": "OpenRouter ya da sunucun anahtarı kabul etmiyor. Yapay zekâ ayarlarından yeniden bağlan.",
+      "no_credits": "OpenRouter hesabında bu model için kredi yok. Yapay zekâ ayarlarından ücretsiz bir model seç.",
+      "model_missing": "Bu model artık yok. Yapay zekâ ayarlarından başka bir model seç.",
+      "data_policy": "OpenRouter gizlilik ayarların bu modele izin vermiyor. Ayarları değiştir ya da başka bir model seç.",
+      "timeout": "Yapay zekânın yanıt vermesi çok uzun sürdü.",
+      "rate_limited": "Bir anda çok fazla mesaj geldi. Bir dakika bekleyip tekrar dene.",
+      "daily_limit": "Bugünkü ücretsiz yanıtlar bitti. Yarın tekrar dene ya da bilgisayarındaki bir modeli seç.",
+      "prompt_too_long": "Bu mesaj model için çok uzun. Daha küçük parçalar hâlinde gönder.",
+      "service": "Yapay zekâ hizmetinde şu anda bir sorun var. Daha sonra tekrar dene.",
+      "refused": "Yapay zekâ bu mesaja yanıt vermedi. Tehlikedeysen bulunduğun yerdeki acil servisleri ara.",
+      "offline": "Yapay zekâya ulaşılamıyor. İnternet bağlantını kontrol et.",
+      "local_offline": "Kendi sunucundaki yapay zekâ yanıt vermiyor. O programı açıp tekrar dene.",
+      "bad_answer": "Yapay zekânın yanıtı kullanılamadı.",
+      "stopped": "Harmony’yi burada durdurdun.",
+      "interrupted": "Harmony sözünü bitiremeden kesildi.",
+      "unknown": "Harmony yanıt verirken bir sorun oluştu."
+    }
+  },
+  "voice": {
+    "settings": "Ses ayarları",
+    "title": "Harmony’nin sesi",
+    "lead": "Harmony senin bilgisayarında konuşur ve dinler. Bunun için internet gerekmez; sesin hiçbir zaman kaydedilmez ve hiçbir yere gönderilmez.",
+    "talk": "Konuş",
+    "stopListening": "Dinlemeyi durdur",
+    "starting": "Dinlemeye hazırlanıyor…",
+    "listening": "Harmony dinliyor. Bir şey söyle.",
+    "hearing": {
+      "title": "Dinleme",
+      "lead": "Harmony’yle konuşmak için gerekir. Özellikle aksan varsa yanlış duyabilir, bu yüzden ne duyduğunu her zaman görürsün."
+    },
+    "heard": "Harmony bunu duydu. Değiştirmek için tıkla ya da bekle, kendiliğinden gönderilir.",
+    "level": "Sesinin yüksekliği",
+    "offer": {
+      "text": "Harmony sesli konuşabilir. Sesini ücretsiz indirebilirsin.",
+      "open": "Sesini indir",
+      "no": "Yalnızca yazı"
+    },
+    "speaking": {
+      "title": "Konuşma",
+      "lead": "31 dilin hepsi için tek ses.",
+      "on": "Sesli konuş",
+      "slow": "Yavaş konuş",
+      "which": "Hangi ses?",
+      "name": "Ses {{number}}",
+      "listen": "Çal",
+      "play": "Çal: {{name}}"
+    },
+    "download": {
+      "start": "İndir ({{size}})",
+      "continue": "İndirmeye devam et ({{size}})",
+      "stop": "Duraklat",
+      "remove": "Bu bilgisayardan kaldır ({{size}})",
+      "progress": "{{received}} / {{size}}",
+      "problem": {
+        "failed": "İndirme durdu. İnternet bağlantını kontrol et, sonra devam et.",
+        "damaged": "Bir dosya bozuk geldi ve silindi. Tekrar dene.",
+        "no_space": "Bu bilgisayarda yeterli boş alan yok."
+      }
+    },
+    "problem": {
+      "denied": "Harmony’nin mikrofonu kullanma izni yok. Bilgisayarının gizlilik ayarlarında SpeakWithHarmony için izin ver, sonra tekrar dene.",
+      "no_device": "Mikrofon bulunamadı. Bir mikrofon bağlayıp tekrar dene.",
+      "failed": "Harmony şu anda dinleyemiyor. Tekrar dene ya da yaz."
+    },
+    "hears": "Harmony seni duyuyor…",
+    "microphone": {
+      "which": "Mikrofon",
+      "system": "Bilgisayarının kullandığı"
+    }
+  },
+  "teaching": {
+    "change": "Başka bir şey yap",
+    "goal": {
+      "speaking": "Konuşma",
+      "reading": "Okuma",
+      "writing": "Yazma",
+      "words_and_grammar": "Kelimeler ve dil bilgisi"
+    },
+    "reason": {
+      "start": "seni tanımak için",
+      "balance": "konuşma, okuma ve yazmayı dengelemek için",
+      "due": "önceki kelimelerin tekrar zamanı geldiği için",
+      "liked": "sevdiğin için",
+      "works": "böyle daha çok hatırladığın için",
+      "variety": "farklı bir şey denemek için",
+      "asked": "başka bir şey istediğin için"
+    },
+    "method": {
+      "conversation": {
+        "name": "Sohbet",
+        "about": "Önem verdiğin bir şey hakkında konuş."
+      },
+      "tasks": {
+        "name": "Günlük hayattan",
+        "about": "Bir sahne canlandır, örneğin yemek siparişi ver."
+      },
+      "shadowing": {
+        "name": "Birlikte söyleme",
+        "about": "Cümleleri Harmony’yle birlikte söyle. Mikrofon gerekir."
+      },
+      "retelling": {
+        "name": "Yeniden anlatma",
+        "about": "Aynı hikâyeyi üç kez, her seferinde daha hızlı anlat. Mikrofon gerekir."
+      },
+      "stories": {
+        "name": "Kolay hikâye",
+        "about": "Kısa bir hikâye oku, dinle ve hakkındaki soruları yanıtla."
+      },
+      "writing": {
+        "name": "Yazma",
+        "about": "Kısa bir şey yaz, sonra onu geliştir."
+      },
+      "recall": {
+        "name": "Hatırlama",
+        "about": "Kelimeleri tam unutmadan önce hatırla."
+      },
+      "explanation": {
+        "name": "Biraz dil bilgisi",
+        "about": "Bir kural, iki örnek, sonra sıra sende."
+      }
+    }
+  },
+  "progress": {
+    "open": "İlerleme",
+    "title": "İlerlemen: {{language}}",
+    "lead": "Harmony bunları bilgisayarında saklar ve derslerini planlamak için kullanır. Yapay zekân, seviyeni ve çalıştığın kelimeleri görür.",
+    "levels": "Seviyeler",
+    "skill": {
+      "speaking": "Konuşma",
+      "listening": "Dinleme",
+      "reading": "Okuma",
+      "writing": "Yazma"
+    },
+    "unknown": "Henüz yok",
+    "estimate": "Bunlar Harmony’nin tahminleri: A1 (başlangıç) ile C2 (ustalık) arası. Yanılabilir. Bir seviyeyi yalnızca resmî bir sınav belgeleyebilir.",
+    "time": "Derslerde yaklaşık {{hours}} saat geçirdin.",
+    "path": "{{language}}: İngilizce konuşanların bu dilde çalışabilmesi için tam zamanlı kurslarda yaklaşık {{hours}} saat gerekir.",
+    "pathAny": "Akıcı konuşmak yüzlerce saat ister.",
+    "words": "Kelimeler ve ifadeler",
+    "noWords": "Henüz yok. Dersten sonra Harmony öğrendiklerini not eder ve ertesi gün yeniden karşına çıkarır.",
+    "counts": "Öğrenilen: {{total}}. Şimdi çalışılacak: {{due}}. Haftalarca kalması beklenen: {{lasting}}.",
+    "due": "Şimdi çalışılacak",
+    "forget": "Kaldır",
+    "forgetWord": "Kaldır: {{word}}",
+    "methods": "Etkinlikler",
+    "methodsLead": "Neyi daha çok ya da daha az istediğini seç. Her şeyden biraz kalır, çünkü konuşma, okuma ve yazmanın hepsi pratik ister.",
+    "prefer": {
+      "more": "Daha çok",
+      "usual": "Normal",
+      "less": "Daha az"
+    },
+    "forgetAll": "İlerlememi unut",
+    "sure": "Bu, kelimelerini ve seviyelerini siler ({{language}}). Geri alınamaz. Derslerin kalır.",
+    "yes": "Sil",
+    "no": "Kalsın"
+  },
+  "setup": {
+    "step": "Adım {{step}} / {{total}}",
+    "back": "Geri",
+    "next": "İleri",
+    "later": "Bunu sonra yap",
+    "skip": "Kurulumu atla",
+    "finish": "İlk dersimi başlat",
+    "ai": {
+      "title": "Bir yapay zekâ bağla",
+      "lead": "Harmony’nin düşünmek için bir yapay zekâya ihtiyacı var. En kolay yol OpenRouter: giriş yap, ücretsiz modeller sana her gün yanıt versin. Ya da bu bilgisayarda çalışan bir yapay zekâ kullan.",
+      "ready": "Hazır. Harmony’nin kullanacağı model: {{model}}."
+    },
+    "voice": {
+      "title": "Harmony’ye sesini ver",
+      "lead": "Bunları indirince onunla konuşabilirsin. İndirme sürerken devam edebilir ya da konuşmak yerine yazabilirsin."
+    },
+    "microphone": {
+      "title": "Mikrofonunu dene",
+      "lead": "İki dilden birinde birkaç kelime söyle ve Harmony’nin ne duyduğunu gör. Sesin hiçbir zaman kaydedilmez.",
+      "start": "Mikrofonumu dene",
+      "heard": "Harmony şunu duydu: “{{text}}”",
+      "unclear": "Harmony hiçbir kelimeyi seçemedi. Mikrofona biraz daha yaklaşıp tekrar dene.",
+      "downloading": "Harmony’nin dinleme modeli hâlâ iniyor. Şimdi başlayabilir, hazır olunca onunla konuşabilirsin.",
+      "missing": "Harmony’yle konuşmak için dinleme modelini indir. İstersen her zaman yazabilirsin."
+    }
+  },
+  "legal": {
+    "gateTitle": "Başlamadan önce",
+    "gateLead": "Harmony ücretsizdir ve derslerin bilgisayarında kalır. Lütfen nasıl çalıştığını ve neyi kabul ettiğini oku.",
+    "changedTitle": "Bir şey değişti",
+    "changedLead": "Bu metinlerin yeni bir sürümü var. Değişenler:",
+    "terms": "Kullanıcı Sözleşmesi",
+    "privacy": "Gizlilik Politikası",
+    "read": "Oku: {{name}}",
+    "back": "Geri",
+    "accept": "En az 16 yaşındayım; Kullanıcı Sözleşmesi’ni ve Gizlilik Politikası’nı kabul ediyorum.",
+    "changes": "İkisinin de her an değişebileceğini, bu durumda Harmony’nin bana haber verip yeniden onayımı isteyeceğini biliyorum.",
+    "continue": "Devam et",
+    "binding": "Geçerli olan İngilizce metindir.",
+    "version": "{{date}} tarihli sürüm",
+    "draft": "Taslak: Bu metni henüz bir avukat incelemedi."
+  },
+  "about": {
+    "open": "Hakkında",
+    "title": "Harmony hakkında",
+    "version": "Sürüm {{version}}",
+    "lead": "Harmony, Quanhex LLC’nin yapay zekâ öğretmenidir. Ücretsiz ve açık kaynaklıdır.",
+    "source": "Kaynak kodu",
+    "licenses": "Açık kaynak lisansları",
+    "licensesLead": "Harmony’nin yapımında kullanılan her şey ve lisansları.",
+    "licensesFailed": "Liste gösterilemiyor. Yalnızca yüklü uygulamada bulunur.",
+    "delete": "Her şeyi sil",
+    "deleteLead": "Derslerini, kelimelerini, ayarlarını, anahtarlarını ve indirilen konuşma modellerini bu bilgisayardan siler. Ardından Harmony kapanır ve yeniden başlar.",
+    "deleteSure": "Her şey silinsin mi? Geri alınamaz.",
+    "deleteYes": "Her şeyi şimdi sil",
+    "deleteNo": "Kalsın"
+  },
+  "updates": {
+    "title": "Güncellemeler",
+    "automatic": "Günde bir kez yeni sürüm ara",
+    "check": "Şimdi ara",
+    "restart": "Şimdi yeniden başlat",
+    "page": "İndirme sayfasını aç",
+    "later": "Daha sonra",
+    "state": {
+      "not_installed": "Bu kopya kaynak kodundan çalışıyor, bu yüzden güncelleme aramıyor.",
+      "idle": "",
+      "checking": "Yeni sürüm aranıyor…",
+      "latest": "En yeni sürümü kullanıyorsun.",
+      "available": "Sürüm {{version}} çıktı.",
+      "downloading": "Sürüm {{version}} indiriliyor…",
+      "ready": "Sürüm {{version}} hazır. Harmony’yi yeniden açtığında başlar.",
+      "failed": "Olmadı. İnternet bağlantını kontrol edip tekrar dene."
+    }
+  },
+  "system": {
+    "microphone": "Harmony, sen onunla konuşurken dinler. Ses bu bilgisayarda kalır ve hiçbir zaman kaydedilmez.",
+    "couldNotOpen": "Harmony açılamadı. Lütfen yeniden yükle.",
+    "notDeleted": "Bazı dosyalar silinemedi. Onları kendin sil:"
+  },
+  "email": {
+    "title": "E-postan",
+    "lead": "Harmony’yi kimlerin kullandığını bilmemiz için e-postanı paylaşabilirsin. Zorunlu değil.",
+    "label": "E-postan",
+    "consent": "E-postamı Quanhex LLC ile paylaş; böylece Harmony’yi kimlerin kullandığını bilsinler. Önemli güncellemeler hakkında bana ara sıra e-posta gönderebilirler. İstediğim zaman vazgeçebilirim.",
+    "share": "E-postamı paylaş",
+    "shared": "E-postanı bu bilgisayardan paylaştın.",
+    "remove": "E-postamı geri al",
+    "removed": "E-postan listemizden silindi.",
+    "problem": {
+      "invalid": "E-posta adresini kontrol et.",
+      "consent": "Kabul ettiğini bilmemiz için önce kutuyu işaretle.",
+      "offline": "E-posta hizmetine ulaşılamıyor. İnternet bağlantını kontrol et.",
+      "rate_limited": "Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar dene.",
+      "failed": "Olmadı. Daha sonra tekrar dene.",
+      "no_token": "Bu bilgisayar onu artık silemiyor. carlos@quanhex.com adresine yaz, biz silelim."
+    }
+  }
+}

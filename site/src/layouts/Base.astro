@@ -1,0 +1,125 @@
+---
+/** Every page: language and direction, links to the page in the other languages, header, footer. */
+import '@fontsource-variable/figtree';
+import '@fontsource/gloock';
+import '../styles/site.css';
+import { TAUGHT_LANGUAGES } from '@shared/languages';
+import { ownName } from '@/lib/languages';
+import { localePath } from '../i18n/paths';
+import type { Translator } from '../i18n';
+import { CONTACT } from '../lib/config';
+
+interface Props {
+  i18n: Translator;
+  /** The page's address without its language, such as `/download`. */
+  path: string;
+  /** The page's own title. The home page leaves it out. */
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { i18n, path, title, description, noindex = false } = Astro.props;
+const { t, code, dir } = i18n;
+const at = (address: string) => new URL(address, Astro.site).href;
+const pageTitle = title ? t('meta.title', { page: title }) : t('meta.home');
+const about = description ?? t('meta.description');
+const menu = [
+  { href: '/download', text: t('nav.download') },
+  { href: '/support', text: t('nav.support') },
+];
+const languages = TAUGHT_LANGUAGES.map((one) => ({
+  code: one,
+  name: ownName(one),
+  href: localePath(one, noindex ? '/' : path),
+}));
+---
+
+<!doctype html>
+<html lang={code} dir={dir} data-language={code} data-home={path === '/' ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={about} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={at(localePath(code, path))} />}
+    {
+      !noindex &&
+        languages.map((one) => <link rel="alternate" hreflang={one.code} href={at(one.href)} />)
+    }
+    {!noindex && <link rel="alternate" hreflang="x-default" href={at(localePath('en', path))} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#3b0f16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Harmony" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={about} />
+    <meta property="og:image" content={at('/og.jpg')} />
+    <meta property="og:image:alt" content={t('home.face')} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('nav.skip')}</a>
+    <header class="wrap site-header">
+      <a class="brand" href={localePath(code)}>Harmony</a>
+      <nav aria-label={t('nav.main')}>
+        <ul>
+          {
+            menu.map(({ href, text }) => (
+              <li>
+                <a href={localePath(code, href)} aria-current={path === href ? 'page' : undefined}>
+                  {text}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <details class="picker">
+        <summary>{t('nav.language')}: <span lang={code}>{ownName(code)}</span></summary>
+        <ul>
+          {
+            languages.map((one) => (
+              <li>
+                <a
+                  href={one.href}
+                  lang={one.code}
+                  hreflang={one.code}
+                  dir="auto"
+                  data-pick-language={one.code}
+                  aria-current={one.code === code ? 'page' : undefined}
+                >
+                  {one.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap site-footer">
+        <nav aria-label={t('footer.label')}>
+          <ul>
+            <li><a href={localePath(code, '/privacy')}>{t('legal.privacy')}</a></li>
+            <li><a href={localePath(code, '/terms')}>{t('legal.terms')}</a></li>
+            <li>
+              <a href="https://github.com/carlosmorales125/SpeakWithHarmony">{t('footer.code')}</a>
+            </li>
+            <li><a href={`mailto:${CONTACT}`}>{t('footer.contact')}</a></li>
+          </ul>
+        </nav>
+        <p>{t('footer.by')}</p>
+      </div>
+    </footer>
+    <script>
+      import { rememberLanguage } from '../components/language-memory';
+      rememberLanguage();
+    </script>
+  </body>
+</html>

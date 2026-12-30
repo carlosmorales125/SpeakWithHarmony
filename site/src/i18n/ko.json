@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, 말로 대화하는 무료 언어 선생님",
+    "description": "Harmony는 Windows, macOS, Linux에서 쓰는 무료 AI 언어 선생님이에요. 31개 언어로 말하거나 글로 대화하세요. 수업은 내 컴퓨터에 남아요."
+  },
+  "nav": {
+    "skip": "본문으로 건너뛰기",
+    "main": "주 메뉴",
+    "download": "다운로드",
+    "support": "Harmony 후원",
+    "language": "언어"
+  },
+  "home": {
+    "title": "얼굴을 보며 대화하는 무료 언어 선생님.",
+    "lead": "Harmony는 내 컴퓨터에 사는 AI 선생님이에요. 말이나 글로 대화하면 배우는 언어로 답하고, 내 언어로 번역도 보여 줘요.",
+    "download": "Harmony 다운로드",
+    "systems": "Windows, macOS, Linux용. 무료이고 Harmony 계정이 필요 없어요.",
+    "face": "Harmony. 갈색 머리에 장미 화관과 자두색 베일을 쓰고 금빛 후광이 비치는 여성의 그림",
+    "helpTitle": "Harmony가 돕는 방법",
+    "talk": {
+      "title": "진짜 대화",
+      "text": "Harmony는 입술을 움직이며 말하고, 내 말을 들어요. 들은 내용은 전송되기 전에 항상 볼 수 있고, 대신 글자로 입력해도 돼요."
+    },
+    "correct": {
+      "title": "부드러운 교정",
+      "text": "틀린 부분이 있으면 올바른 표현을 말해 주고 대화를 계속 이어 가게 해 줘요."
+    },
+    "remember": {
+      "title": "다시 만나는 단어",
+      "text": "수업이 끝나면 새로 만난 단어를 적어 두었다가, 잊어버릴 때쯤 다시 꺼내요."
+    },
+    "vary": {
+      "title": "모든 실력을 위한 활동",
+      "text": "대화, 실생활 상황, 이야기, 글쓰기, 그리고 약간의 문법. 더 하고 싶은 것을 Harmony에게 알려 주세요."
+    },
+    "stepsTitle": "첫인사부터 첫 수업까지",
+    "steps": {
+      "pick": "사용하는 언어와 배우고 싶은 언어를 고르세요.",
+      "connect": "AI를 연결하세요. 무료 OpenRouter 계정이나 내 컴퓨터에서 실행되는 모델을 쓸 수 있어요.",
+      "voice": "목소리와 듣기 기능을 다운로드하거나, 글자로만 입력하세요.",
+      "talk": "인사해 보세요. 다음에는 지난번에 멈춘 곳부터 이어 가요."
+    },
+    "freeTitle": "무료, AI도 무료로 쓸 수 있어요",
+    "freeText": "가격도, 구독도, 광고도 없어요. OpenRouter의 무료 모델은 하루에 약 50번 답변할 수 있고, 내 컴퓨터에 있는 모델은 제한이 없어요. 유료 모델을 고르면 저희가 아니라 OpenRouter에 돈을 내요.",
+    "privateTitle": "수업은 온전히 내 것",
+    "privateText": "수업, 단어, 설정은 내 컴퓨터에 저장돼요. 목소리는 저장되거나 어디로도 전송되지 않아요. 말한 내용은 글자로 바뀌어 내가 고른 AI로 전송돼요. 내 컴퓨터에 있는 모델을 쓰면 컴퓨터 밖으로 나가지 않아요.",
+    "privateLink": "개인정보 처리방침 읽기",
+    "languagesTitle": "31개 언어",
+    "languagesText": "어떤 언어든 배울 수 있고, 어떤 언어로든 설명을 들을 수 있어요.",
+    "honestTitle": "Harmony가 할 수 없는 것",
+    "honestText": "Harmony는 AI이고, AI는 실수해요. 작은 모델일수록 실수가 더 많아요. 특히 억양이 있으면 잘못 들을 수 있어요. Harmony가 추정한 수준은 인증서가 아니며, 유창해지려면 수백 시간이 걸려요.",
+    "questionsTitle": "자주 묻는 질문",
+    "questions": {
+      "human": {
+        "q": "Harmony는 실제 사람인가요?",
+        "a": "아니요. 말은 AI 모델이 쓰고, 목소리는 컴퓨터가 만들며, 얼굴은 그림이에요."
+      },
+      "offline": {
+        "q": "인터넷 없이도 작동하나요?",
+        "a": "네, 내 컴퓨터에 있는 모델을 쓰면 돼요. 목소리와 듣기 기능은 다운로드한 뒤에는 항상 내 컴퓨터에서 작동해요."
+      },
+      "computer": {
+        "q": "어떤 컴퓨터가 필요한가요?",
+        "a": "Windows 10 이상, macOS 13 이상 또는 최신 64비트 Linux가 필요해요. AI를 내 컴퓨터에서 실행하려면 더 높은 사양이 필요해요. 메모리는 16GB 이상이면 시작하기 좋아요."
+      },
+      "topics": {
+        "q": "어떤 이야기를 할 수 있나요?",
+        "a": "일상, 여행, 일, 취미 등 다양한 이야기를 할 수 있어요. Harmony는 언어 학습에 집중하며, 성이나 마약에 관해 이야기하지 않고 폭력이나 범죄를 돕지 않아요. 종교와 정치에서는 어느 편도 들지 않아요."
+      },
+      "age": {
+        "q": "몇 살부터 사용할 수 있나요?",
+        "a": "만 16세 이상이어야 해요."
+      },
+      "code": {
+        "q": "코드를 볼 수 있나요?",
+        "a": "네. Harmony는 AGPL-3.0 라이선스로 공개된 오픈 소스예요."
+      }
+    }
+  },
+  "download": {
+    "title": "Harmony 다운로드",
+    "lead": "Windows, macOS, Linux에서 무료예요.",
+    "none": "아직 첫 버전이 나오지 않았어요. 나오면 여기에 표시돼요.",
+    "version": "버전 {{version}}, {{date}}",
+    "yours": "내 컴퓨터용",
+    "windows": "Windows",
+    "macArm": "Apple Silicon Mac(M1 이상)",
+    "macIntel": "Intel 프로세서 Mac",
+    "deb": "Linux: Debian, Ubuntu 등",
+    "appImage": "Linux: AppImage",
+    "whichMac": "어떤 Mac인지 모르겠다면 Apple 메뉴에서 ‘이 Mac에 관하여’를 여세요.",
+    "warningTitle": "컴퓨터에 경고가 표시되면",
+    "warningText": "Harmony는 아직 유료 인증서로 디지털 서명되지 않아서 Windows와 macOS가 알아보지 못해요. 반드시 이 페이지에서만 다운로드하세요.",
+    "warningWindows": "Windows: “추가 정보”를 클릭한 다음 “실행”을 클릭하세요.",
+    "warningMac": "Mac: 먼저 Harmony를 한 번 열어 보세요. 그런 다음 시스템 설정의 ‘개인정보 보호 및 보안’에서 “확인 없이 열기”를 클릭하세요.",
+    "checkTitle": "다운로드한 파일 확인",
+    "checkText": "릴리스 페이지에 파일별 체크섬(SHA-256)이 있어요. 다운로드한 파일의 체크섬과 일치해야 해요.",
+    "releases": "GitHub에서 모든 버전 보기"
+  },
+  "support": {
+    "title": "Harmony 후원",
+    "lead": "Harmony는 무료이고, 모든 기능은 계속 무료예요. 도움이 되었다면 감사의 뜻으로 팁을 남길 수 있어요.",
+    "custom": "금액 선택",
+    "note": "결제는 Stripe 페이지에서 해요. 팁은 자발적으로 내는 것이고, 기능을 구매하는 것이 아니며, 세법상 기부금이 아니에요. 법에서 정한 경우가 아니면 환불되지 않아요.",
+    "emailTitle": "이메일로 인사하기",
+    "emailLead": "누가 Harmony를 사용하는지 저희가 알 수 있도록 이메일을 공유할 수 있어요. 꼭 하지 않아도 돼요.",
+    "email": "내 이메일",
+    "consent": "누가 Harmony를 사용하는지 알 수 있도록 Quanhex LLC에 제 이메일을 공유합니다. 중요한 소식을 가끔 이메일로 받을 수 있습니다. 언제든지 수신을 거부할 수 있습니다.",
+    "share": "이메일 공유",
+    "robot": "Cloudflare Turnstile이 사람인지 확인해요.",
+    "status": {
+      "sending": "보내는 중…",
+      "shared": "고마워요! 이메일이 공유되었어요.",
+      "invalid": "이메일 주소를 확인하세요.",
+      "consent": "동의하는지 알 수 있도록 먼저 확인란을 선택하세요.",
+      "robot": "사람인지 확인하는 과정이 끝나지 않았어요. 다시 시도하세요.",
+      "failed": "잘되지 않았어요. 나중에 다시 시도하세요.",
+      "closed": "아직은 이메일을 공유할 수 없어요."
+    },
+    "undo": "이메일을 삭제하려면 다음 주소로 메일을 보내세요: {{email}}"
+  },
+  "legal": {
+    "terms": "이용약관",
+    "privacy": "개인정보 처리방침",
+    "binding": "영어 원문이 우선해요.",
+    "version": "{{date}} 버전",
+    "draft": "초안: 아직 변호사가 검토하지 않은 문서예요."
+  },
+  "footer": {
+    "label": "Harmony 더 알아보기",
+    "code": "소스 코드",
+    "contact": "문의",
+    "by": "Harmony는 Quanhex LLC가 만들어요."
+  },
+  "notFound": {
+    "title": "존재하지 않는 페이지예요",
+    "home": "홈페이지로 가기"
+  }
+}

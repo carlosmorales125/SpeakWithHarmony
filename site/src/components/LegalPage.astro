@@ -1,0 +1,24 @@
+---
+/** The agreement or the privacy policy: the page in the reader's language, the text in English. */
+import { LEGAL, renderLegal, type LegalName } from '@shared/legal';
+import Base from '../layouts/Base.astro';
+import type { Translator } from '../i18n';
+
+interface Props {
+  i18n: Translator;
+  name: LegalName;
+}
+const { i18n, name } = Astro.props;
+const { version, draft, body } = LEGAL[name];
+const title = i18n.t(`legal.${name}`);
+---
+
+<Base i18n={i18n} path={`/${name}`} title={title}>
+  <article class="wrap page">
+    <h1>{title}</h1>
+    <p class="soft">{i18n.t('legal.version', { date: i18n.date(version) })}</p>
+    {i18n.code !== 'en' && <p class="soft">{i18n.t('legal.binding')}</p>}
+    {draft && <p class="note">{i18n.t('legal.draft')}</p>}
+    <div class="legal" lang="en" dir="ltr" set:html={renderLegal(body)} />
+  </article>
+</Base>

@@ -1,0 +1,385 @@
+{
+  "face": {
+    "label": "Harmony, maalattu nainen, jolla on ruskeat hiukset, ruususeppele, luumunvärinen huntu ja kultainen sädekehä",
+    "failed": "Harmonyn kasvoja ei voi näyttää tällä tietokoneella."
+  },
+  "storage": {
+    "locked": "Harmony ei voi juuri nyt avata tallennettujen oppituntiesi lukitusta. Mitään ei poistettu, mutta tätä keskustelua ei tallenneta. Avaa avainnippusi lukitus ja avaa sitten Harmony uudelleen.",
+    "error": "Harmony ei voi avata tallennettuja oppituntejasi. Mitään ei poistettu, mutta tätä keskustelua ei tallenneta."
+  },
+  "home": {
+    "title": "Harmony",
+    "error": "Jokin meni pieleen. Sulje Harmony ja avaa sovellus uudelleen."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony on yhdistetty",
+      "message": "Voit sulkea tämän sivun ja palata Harmonyn luo."
+    },
+    "denied": {
+      "title": "Harmonyn yhdistäminen ei onnistunut",
+      "message": "Mitään ei muutettu. Voit sulkea tämän sivun ja palata Harmonyn luo."
+    }
+  },
+  "ai": {
+    "open": "Yhdistä tekoäly",
+    "title": "Harmonyn tekoäly",
+    "close": "Sulje",
+    "lead": "Harmony ajattelee valitsemallasi tekoälyllä. Käytä ilmaista verkossa toimivaa tekoälyä tai sellaista, joka toimii omalla tietokoneellasi.",
+    "loadError": "Jokin meni pieleen. Sulje tämä ja yritä uudelleen.",
+    "using": "Käytössä: {{model}}",
+    "none": "Tekoälyä ei ole vielä yhdistetty.",
+    "localOnly": "Omalla palvelimellasi ei ole mallia valmiina. Harmony käyttää verkkoa vain, jos valitset verkossa toimivan mallin.",
+    "runs": {
+      "this_computer": "Se, mitä kirjoitat, pysyy tällä tietokoneella.",
+      "elsewhere": "Se, mitä kirjoitat, lähetetään internetin kautta mallia ylläpitävälle yritykselle.",
+      "unknown": "Se, mitä kirjoitat, menee määrittämällesi palvelimelle. Harmony ei tiedä, lähteekö se sieltä eteenpäin."
+    },
+    "openRouter": {
+      "title": "Verkossa: OpenRouter",
+      "lead": "Kirjaudu ilmaisella tilillä. Ilmaisilla malleilla saa noin 50 vastausta päivässä.",
+      "connect": "Kirjaudu OpenRouteriin",
+      "waiting": "Viimeistele kirjautuminen selaimessa.",
+      "cancel": "Peruuta",
+      "connected": "Yhdistetty. Avaimen loppu: {{ending}}.",
+      "left": "Ilmaisia vastauksia jäljellä tänään: {{remaining}}/{{limit}}.",
+      "notSaved": "Avain unohdetaan, kun Harmony suljetaan.",
+      "remove": "Katkaise yhteys",
+      "rememberWeak": "Tallenna avain silti. Tämä tietokone ei pysty suojaamaan sitä hyvin.",
+      "noProtection": "Tämä tietokone ei pysty suojaamaan tallennettua avainta, joten kirjaudut ensi kerralla uudelleen.",
+      "paste": "Käytä sen sijaan avainta",
+      "key": "OpenRouter-avain",
+      "save": "Tallenna avain",
+      "getKey": "Hanki avain",
+      "privacy": "OpenRouterin tietosuoja-asetukset",
+      "problem": {
+        "bad_key": "OpenRouter ei hyväksy tätä avainta.",
+        "offline": "OpenRouteriin ei saada yhteyttä. Tarkista internetyhteytesi.",
+        "service": "OpenRouterissa on juuri nyt ongelma. Yritä myöhemmin uudelleen.",
+        "denied": "OpenRouter ei saanut lupaa. Mitään ei muutettu.",
+        "timeout": "Kirjautuminen kesti liian kauan. Yritä uudelleen.",
+        "cancelled": "Kirjautuminen peruttiin.",
+        "browser": "Selainta ei voitu avata. Käytä sen sijaan avainta."
+      }
+    },
+    "local": {
+      "title": "Tällä tietokoneella",
+      "lead": "Yksityinen, ei päivärajaa. Tarvitset ohjelman Ollama tai LM Studio ja siihen mallin.",
+      "other": "Määritä itse",
+      "found": "{{name}} on käynnissä tällä tietokoneella.",
+      "use": "Valitse {{name}}",
+      "kind": "Ohjelma",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Muu palvelin"
+      },
+      "address": "Osoite",
+      "key": "Avain, jos tarvitaan",
+      "keySaved": "Avain on tallennettu. Säilytä se jättämällä tämä tyhjäksi.",
+      "save": "Yhdistä",
+      "off": "Lopeta käyttö",
+      "get": "Hanki {{name}}",
+      "state": {
+        "running": "Yhdistetty.",
+        "empty": "Ohjelma on käynnissä, mutta siinä ei ole vielä mallia. Lataa malli siellä ja yhdistä sitten uudelleen.",
+        "not_running": "Tästä osoitteesta ei vastata. Avaa ohjelma ja yritä uudelleen.",
+        "needs_key": "Tämä palvelin tarvitsee avaimen.",
+        "not_recognized": "Tästä osoitteesta vastataan, mutta vastaaja ei ole valitsemasi ohjelma."
+      },
+      "problem": {
+        "invalid": "Harmony ei voi käyttää tätä osoitetta.",
+        "needs_https": "Internetissä olevan palvelimen osoitteen alussa on oltava https."
+      }
+    },
+    "model": {
+      "title": "Malli",
+      "search": "Hae malleja",
+      "automatic": "Anna Harmonyn valita",
+      "shown": "Näkyvissä {{shown}}/{{total}}. Hae nähdäksesi muita.",
+      "offline": "OpenRouterin luetteloa ei voi ladata juuri nyt.",
+      "free": "Ilmainen",
+      "local": "Omalla palvelimellasi, maksuton",
+      "cost": "100 vastauksen hinta: noin {{cost}}",
+      "problem": {
+        "small_context": "Se ei pysty muistamaan kokonaista keskustelua.",
+        "too_big": "Se voi olla liian suuri tämän tietokoneen muistille.",
+        "sends_out": "Se lähettää kirjoittamasi tekstin internetiin."
+      }
+    },
+    "settings": "Tekoälyasetukset"
+  },
+  "languages": {
+    "back": "Takaisin",
+    "speak": "Puhun",
+    "learning": "Opettelen"
+  },
+  "chat": {
+    "label": "Keskustelu",
+    "new": "Uusi oppitunti",
+    "message": "Viestisi",
+    "placeholder": "Kirjoita Harmonylle",
+    "send": "Lähetä",
+    "stop": "Pysäytä",
+    "thinking": "Harmony miettii…",
+    "retry": "Yritä uudelleen",
+    "error": "Se ei onnistunut. Yritä uudelleen.",
+    "connect": "Harmony tarvitsee tekoälyn vastatakseen sinulle. Yhdistä ilmainen tekoäly tai sellainen, joka toimii omalla tietokoneellasi.",
+    "noLocal": "Omalla palvelimellasi ei ole mallia valmiina. Avaa ohjelma tai valitse toinen tekoäly.",
+    "problem": {
+      "no_model": "Harmonylla ei ole tekoälyä, jolla vastata. Viestisi on tallennettu.",
+      "bad_key": "OpenRouter tai palvelimesi ei hyväksy avainta. Yhdistä uudelleen tekoälyasetuksissa.",
+      "no_credits": "OpenRouter-tililläsi ei ole saldoa tälle mallille. Valitse ilmainen malli tekoälyasetuksissa.",
+      "model_missing": "Tämä malli ei ole enää saatavilla. Valitse toinen tekoälyasetuksissa.",
+      "data_policy": "OpenRouterin tietosuoja-asetuksesi eivät salli tätä mallia. Muuta niitä tai valitse toinen malli.",
+      "timeout": "Tekoälyn vastaus kesti liian kauan.",
+      "rate_limited": "Liian monta viestiä kerralla. Odota minuutti ja yritä sitten uudelleen.",
+      "daily_limit": "Tämän päivän ilmaiset vastaukset on käytetty. Yritä huomenna uudelleen tai valitse tietokoneellasi toimiva malli.",
+      "prompt_too_long": "Viesti on liian pitkä mallille. Lähetä se pienemmissä osissa.",
+      "service": "Tekoälypalvelussa on juuri nyt ongelma. Yritä myöhemmin uudelleen.",
+      "refused": "Tekoäly ei suostunut vastaamaan tähän viestiin. Jos olet vaarassa, soita paikalliseen hätänumeroon.",
+      "offline": "Tekoälyyn ei saada yhteyttä. Tarkista internetyhteytesi.",
+      "local_offline": "Omalla palvelimellasi oleva tekoäly ei vastaa. Avaa ohjelma ja yritä sitten uudelleen.",
+      "bad_answer": "Tekoälyn vastausta ei voitu käyttää.",
+      "stopped": "Pysäytit Harmonyn tähän.",
+      "interrupted": "Harmony keskeytettiin ennen kuin hän ehti loppuun.",
+      "unknown": "Jokin meni pieleen Harmonyn vastatessa."
+    }
+  },
+  "voice": {
+    "settings": "Ääniasetukset",
+    "title": "Harmonyn ääni",
+    "lead": "Harmony puhuu ja kuuntelee omalla tietokoneellasi. Se toimii ilman internetiä, eikä ääntäsi koskaan tallenneta tai lähetetä minnekään.",
+    "talk": "Puhu",
+    "stopListening": "Lopeta kuuntelu",
+    "starting": "Valmistaudutaan kuuntelemaan…",
+    "listening": "Harmony kuuntelee. Sano jotain.",
+    "hearing": {
+      "title": "Kuuntelu",
+      "lead": "Tarvitaan, jotta voit puhua Harmonylle. Hän voi kuulla väärin, varsinkin jos puheessa on korostusta, joten näet aina, mitä hän kuuli."
+    },
+    "heard": "Harmony kuuli tämän. Muuta sitä napsauttamalla tai odota, niin se lähetetään.",
+    "level": "Puheesi voimakkuus",
+    "offer": {
+      "text": "Harmony osaa puhua ääneen. Hänen äänensä voi ladata ilmaiseksi.",
+      "open": "Hanki ääni",
+      "no": "Vain teksti"
+    },
+    "speaking": {
+      "title": "Puhuminen",
+      "lead": "Yksi ääni kaikille 31 kielelle.",
+      "on": "Puhu ääneen",
+      "slow": "Puhu hitaasti",
+      "which": "Mikä ääni?",
+      "name": "Ääni {{number}}",
+      "listen": "Toista",
+      "play": "Toista: {{name}}"
+    },
+    "download": {
+      "start": "Lataa ({{size}})",
+      "continue": "Jatka latausta ({{size}})",
+      "stop": "Keskeytä",
+      "remove": "Poista tältä tietokoneelta ({{size}})",
+      "progress": "{{received}} / {{size}}",
+      "problem": {
+        "failed": "Lataus pysähtyi. Tarkista internetyhteytesi ja jatka sitten.",
+        "damaged": "Tiedosto vioittui latauksessa ja poistettiin. Yritä uudelleen.",
+        "no_space": "Tällä tietokoneella ei ole tarpeeksi vapaata tilaa."
+      }
+    },
+    "problem": {
+      "denied": "Harmonylla ei ole lupaa käyttää mikrofonia. Salli se sovellukselle SpeakWithHarmony tietokoneesi tietosuoja-asetuksissa ja yritä sitten uudelleen.",
+      "no_device": "Mikrofonia ei löytynyt. Liitä mikrofoni ja yritä sitten uudelleen.",
+      "failed": "Harmony ei voi kuunnella juuri nyt. Yritä uudelleen tai kirjoita."
+    },
+    "hears": "Harmony kuulee sinut…",
+    "microphone": {
+      "which": "Mikrofoni",
+      "system": "Tietokoneesi käyttämä mikrofoni"
+    }
+  },
+  "teaching": {
+    "change": "Tehdään jotain muuta",
+    "goal": {
+      "speaking": "Puhuminen",
+      "reading": "Lukeminen",
+      "writing": "Kirjoittaminen",
+      "words_and_grammar": "Sanat ja kielioppi"
+    },
+    "reason": {
+      "start": "jotta opin tuntemaan sinut",
+      "balance": "jotta puhuminen, lukeminen ja kirjoittaminen pysyvät tasapainossa",
+      "due": "koska aiempia sanoja on aika kerrata",
+      "liked": "koska pidät siitä",
+      "works": "koska muistit sen jälkeen enemmän",
+      "variety": "vaihtelun vuoksi",
+      "asked": "koska halusit jotain muuta"
+    },
+    "method": {
+      "conversation": {
+        "name": "Keskustelu",
+        "about": "Puhu jostakin sinulle tärkeästä."
+      },
+      "tasks": {
+        "name": "Arjen tilanne",
+        "about": "Näyttele tilanne, esimerkiksi illallisen tilaaminen."
+      },
+      "shadowing": {
+        "name": "Puhu mukana",
+        "about": "Sano lauseita yhdessä Harmonyn kanssa. Tarvitset mikrofonin."
+      },
+      "retelling": {
+        "name": "Uudelleen kertominen",
+        "about": "Kerro sama tarina kolme kertaa, joka kerta nopeammin. Tarvitset mikrofonin."
+      },
+      "stories": {
+        "name": "Helppo tarina",
+        "about": "Lue ja kuuntele lyhyt tarina ja vastaa sitä koskeviin kysymyksiin."
+      },
+      "writing": {
+        "name": "Kirjoittaminen",
+        "about": "Kirjoita jotain lyhyttä ja paranna sitä sitten."
+      },
+      "recall": {
+        "name": "Muistaminen",
+        "about": "Palauta sanat mieleesi juuri ennen kuin unohdat ne."
+      },
+      "explanation": {
+        "name": "Vähän kielioppia",
+        "about": "Yksi sääntö, kaksi esimerkkiä, ja sitten käytät sitä itse."
+      }
+    }
+  },
+  "progress": {
+    "open": "Edistyminen",
+    "title": "Kielesi: {{language}}",
+    "lead": "Harmony säilyttää nämä tiedot tietokoneellasi ja suunnittelee oppituntisi niiden avulla. Tekoälysi näkee tasosi ja harjoittelemasi sanat.",
+    "levels": "Tasot",
+    "skill": {
+      "speaking": "Puhuminen",
+      "listening": "Kuunteleminen",
+      "reading": "Lukeminen",
+      "writing": "Kirjoittaminen"
+    },
+    "unknown": "Ei vielä",
+    "estimate": "Nämä ovat Harmonyn arvioita asteikolla A1 (alkeet) – C2 (lähes äidinkielen taso). Hän voi olla väärässä. Vain virallinen koe voi todistaa tason.",
+    "time": "Tunteja oppitunneilla: noin {{hours}}.",
+    "path": "Englantia äidinkielenään puhuva tarvitsee kokopäiväistä opetusta noin {{hours}} tuntia, ennen kuin voi käyttää tätä kieltä työssä ({{language}}).",
+    "pathAny": "Sujuvan kielitaidon saavuttaminen vie satoja tunteja.",
+    "words": "Sanat ja ilmaukset",
+    "noWords": "Ei vielä yhtään. Oppitunnin jälkeen Harmony merkitsee muistiin, mitä opit, ja palaa siihen seuraavana päivänä.",
+    "counts": "Opittu: {{total}}. Harjoiteltavana nyt: {{due}}. Pysyy luultavasti mielessä viikkoja: {{lasting}}.",
+    "due": "Harjoiteltavana nyt",
+    "forget": "Poista",
+    "forgetWord": "Poista {{word}}",
+    "methods": "Harjoitukset",
+    "methodsLead": "Valitse, mitä haluat enemmän tai vähemmän. Kaikkea jää vähän, koska puhuminen, lukeminen ja kirjoittaminen vaativat kaikki harjoitusta.",
+    "prefer": {
+      "more": "Enemmän",
+      "usual": "Tavallisesti",
+      "less": "Vähemmän"
+    },
+    "forgetAll": "Unohda edistymiseni",
+    "sure": "Tämä poistaa sanasi ja tasosi. Kieli: {{language}}. Poistoa ei voi kumota. Oppituntisi säilyvät.",
+    "yes": "Poista",
+    "no": "Säilytä"
+  },
+  "setup": {
+    "step": "Vaihe {{step}}/{{total}}",
+    "back": "Takaisin",
+    "next": "Seuraava",
+    "later": "Tee tämä myöhemmin",
+    "skip": "Ohita käyttöönotto",
+    "finish": "Aloita ensimmäinen oppitunti",
+    "ai": {
+      "title": "Yhdistä tekoäly",
+      "lead": "Harmony tarvitsee tekoälyn ajatteluun. OpenRouter on helpoin tapa: kirjaudu, niin ilmaiset mallit vastaavat sinulle joka päivä. Voit myös käyttää tällä tietokoneella toimivaa tekoälyä.",
+      "ready": "Valmista. Harmonyn malli: {{model}}."
+    },
+    "voice": {
+      "title": "Anna Harmonylle ääni",
+      "lead": "Kun lataat nämä, voit puhua hänelle. Voit jatkaa latauksen aikana tai kirjoittaa puhumisen sijaan."
+    },
+    "microphone": {
+      "title": "Testaa mikrofonisi",
+      "lead": "Sano muutama sana kummalla tahansa kielellä ja katso, mitä Harmony kuulee. Ääntäsi ei koskaan tallenneta.",
+      "start": "Testaa mikrofoni",
+      "heard": "Harmony kuuli: ”{{text}}”",
+      "unclear": "Harmony ei saanut sanoista selvää. Yritä uudelleen hieman lähempänä mikrofonia.",
+      "downloading": "Harmonyn kuuloa ladataan vielä. Voit aloittaa nyt ja puhua hänelle, kun se on valmis.",
+      "missing": "Lataa Harmonyn kuulo, jotta voit puhua hänelle. Voit aina myös kirjoittaa."
+    }
+  },
+  "legal": {
+    "gateTitle": "Ennen kuin aloitat",
+    "gateLead": "Harmony on ilmainen, ja oppituntisi pysyvät tietokoneellasi. Lue, miten hän toimii ja mihin suostut.",
+    "changedTitle": "Jokin on muuttunut",
+    "changedLead": "Näistä teksteistä on uusi versio. Mikä muuttui:",
+    "terms": "Käyttösopimus",
+    "privacy": "Tietosuojakäytäntö",
+    "read": "Lue: {{name}}",
+    "back": "Takaisin",
+    "accept": "Olen vähintään 16-vuotias ja hyväksyn käyttösopimuksen ja tietosuojakäytännön.",
+    "changes": "Ymmärrän, että molemmat voivat muuttua milloin tahansa ja että Harmony kertoo siitä minulle ja pyytää minua hyväksymään ne uudelleen.",
+    "continue": "Jatka",
+    "binding": "Englanninkielinen teksti on sitova.",
+    "version": "Versio: {{date}}",
+    "draft": "Luonnos: juristi ei ole vielä tarkistanut tätä tekstiä."
+  },
+  "about": {
+    "open": "Tietoja",
+    "title": "Tietoja Harmonysta",
+    "version": "Versio {{version}}",
+    "lead": "Harmony on tekoälyyn perustuva kieltenopettaja, jonka on tehnyt Quanhex LLC. Hän on ilmainen, ja lähdekoodi on avoin.",
+    "source": "Lähdekoodi",
+    "licenses": "Avoimen lähdekoodin lisenssit",
+    "licensesLead": "Kaikki, mistä Harmony on tehty, ja niiden lisenssit.",
+    "licensesFailed": "Luetteloa ei voi näyttää. Se on vain asennetussa sovelluksessa.",
+    "delete": "Poista kaikki",
+    "deleteLead": "Poistaa oppituntisi, sanasi, asetuksesi, avaimesi ja ladatut puhemallit tältä tietokoneelta. Sen jälkeen Harmony sulkeutuu ja käynnistyy uudelleen.",
+    "deleteSure": "Poistetaanko kaikki? Poistoa ei voi kumota.",
+    "deleteYes": "Poista kaikki nyt",
+    "deleteNo": "Säilytä"
+  },
+  "updates": {
+    "title": "Päivitykset",
+    "automatic": "Etsi uusia versioita kerran päivässä",
+    "check": "Etsi nyt",
+    "restart": "Käynnistä uudelleen nyt",
+    "page": "Avaa lataussivu",
+    "later": "Myöhemmin",
+    "state": {
+      "not_installed": "Tämä kopio toimii suoraan lähdekoodista, joten se ei etsi päivityksiä.",
+      "idle": "",
+      "checking": "Etsitään uutta versiota…",
+      "latest": "Sinulla on uusin versio.",
+      "available": "Versio {{version}} on julkaistu.",
+      "downloading": "Ladataan versiota {{version}}…",
+      "ready": "Versio {{version}} on valmis. Se käynnistyy, kun avaat Harmonyn uudelleen.",
+      "failed": "Se ei onnistunut. Tarkista internetyhteytesi ja yritä uudelleen."
+    }
+  },
+  "system": {
+    "microphone": "Harmony kuuntelee, kun puhut hänelle. Ääni pysyy tällä tietokoneella, eikä sitä koskaan tallenneta.",
+    "couldNotOpen": "Harmonyn avaaminen ei onnistunut. Asenna sovellus uudelleen.",
+    "notDeleted": "Joitakin tiedostoja ei voitu poistaa. Poista ne itse:"
+  },
+  "email": {
+    "title": "Sähköpostiosoitteesi",
+    "lead": "Voit jakaa sähköpostiosoitteesi, jotta tiedämme, ketkä käyttävät Harmonya. Se on vapaaehtoista.",
+    "label": "Sähköpostiosoitteesi",
+    "consent": "Jaan sähköpostiosoitteeni yritykselle Quanhex LLC, jotta se tietää, ketkä käyttävät Harmonya. Se voi silloin tällöin lähettää minulle sähköpostia tärkeistä päivityksistä. Voin perua tämän milloin tahansa.",
+    "share": "Jaa sähköpostiosoitteeni",
+    "shared": "Jaoit sähköpostiosoitteesi tältä tietokoneelta.",
+    "remove": "Peru osoitteen jakaminen",
+    "removed": "Sähköpostiosoitteesi poistettiin luettelostamme.",
+    "problem": {
+      "invalid": "Tarkista sähköpostiosoite.",
+      "consent": "Merkitse ensin valintaruutu, jotta tiedämme sinun suostuvan.",
+      "offline": "Sähköpostipalveluun ei saada yhteyttä. Tarkista internetyhteytesi.",
+      "rate_limited": "Liian monta yritystä. Odota minuutti ja yritä sitten uudelleen.",
+      "failed": "Se ei onnistunut. Yritä myöhemmin uudelleen.",
+      "no_token": "Tämä tietokone ei voi enää poistaa sitä. Kirjoita osoitteeseen carlos@quanhex.com, niin me poistamme sen."
+    }
+  }
+}

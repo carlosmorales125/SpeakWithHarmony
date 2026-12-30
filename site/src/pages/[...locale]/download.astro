@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import { translator } from '../../i18n';
+import { languagePaths } from '../../i18n/paths';
+import { releases } from '../../lib/releases';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(Astro.props.code);
+const { t, code } = i18n;
+const [latest] = await releases();
+const size = (bytes: number) =>
+  new Intl.NumberFormat(code, {
+    style: 'unit',
+    unit: 'megabyte',
+    maximumFractionDigits: 0,
+  }).format(bytes / 1_000_000);
+---
+
+<Base i18n={i18n} path="/download" title={t('download.title')} description={t('download.lead')}>
+  <article class="wrap page">
+    <h1>{t('download.title')}</h1>
+    <p class="lead">{t('download.lead')}</p>
+    {!latest && <p class="note">{t('download.none')}</p>}
+    {
+      latest && (
+        <>
+          <p>{t('download.version', { version: latest.version, date: i18n.date(latest.date) })}</p>
+          <ul class="downloads" data-downloads>
+            {latest.downloads.map(({ platform, url, size: bytes }) => (
+              <li data-platform={platform}>
+                <a href={url}>{t(`download.${platform}`)}</a> <span>{size(bytes)}</span>
+                <strong class="for-you" hidden>
+                  {t('download.yours')}
+                </strong>
+              </li>
+            ))}
+          </ul>
+          <p class="soft">{t('download.whichMac')}</p>
+          <h2>{t('download.warningTitle')}</h2>
+          <p>{t('download.warningText')}</p>
+          <ul>
+            <li>{t('download.warningWindows')}</li>
+            <li>{t('download.warningMac')}</li>
+          </ul>
+          <h2>{t('download.checkTitle')}</h2>
+          <p>{t('download.checkText')}</p>
+          <p>
+            <a href="https://github.com/carlosmorales125/SpeakWithHarmony/releases">
+              {t('download.releases')}
+            </a>
+          </p>
+        </>
+      )
+    }
+  </article>
+  <script>
+    import { markYourSystem } from '../../components/download-system';
+    markYourSystem();
+  </script>
+</Base>

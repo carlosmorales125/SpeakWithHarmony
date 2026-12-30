@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, gia sư ngôn ngữ miễn phí mà bạn có thể trò chuyện",
+    "description": "Harmony là gia sư ngôn ngữ AI miễn phí cho Windows, macOS và Linux. Nói hoặc nhắn với cô ấy bằng 31 ngôn ngữ. Các bài học ở lại trên máy tính của bạn."
+  },
+  "nav": {
+    "skip": "Chuyển đến nội dung",
+    "main": "Menu chính",
+    "download": "Tải xuống",
+    "support": "Ủng hộ Harmony",
+    "language": "Ngôn ngữ"
+  },
+  "home": {
+    "title": "Gia sư ngôn ngữ miễn phí để bạn trò chuyện, mặt đối mặt.",
+    "lead": "Harmony là gia sư AI sống trên máy tính của bạn. Hãy nói hoặc nhắn với cô ấy, cô ấy sẽ trả lời bằng ngôn ngữ bạn đang học, kèm bản dịch sang ngôn ngữ của bạn.",
+    "download": "Tải Harmony xuống",
+    "systems": "Cho Windows, macOS và Linux. Miễn phí, không cần tài khoản Harmony.",
+    "face": "Harmony, tranh vẽ người phụ nữ tóc nâu, đội vòng hoa hồng, khăn voan màu mận và có vầng hào quang vàng",
+    "helpTitle": "Harmony giúp bạn thế nào",
+    "talk": {
+      "title": "Trò chuyện thật sự",
+      "text": "Cô ấy nói, môi cử động, và cô ấy lắng nghe. Bạn luôn thấy những gì cô ấy nghe được trước khi gửi, và bạn cũng có thể nhập văn bản."
+    },
+    "correct": {
+      "title": "Sửa lỗi nhẹ nhàng",
+      "text": "Khi có chỗ chưa đúng, cô ấy nói lại cho đúng rồi để bạn tiếp tục."
+    },
+    "remember": {
+      "title": "Những từ quay trở lại",
+      "text": "Sau mỗi bài học, cô ấy ghi lại những từ bạn đã gặp và ôn lại khi bạn sắp quên chúng."
+    },
+    "vary": {
+      "title": "Hoạt động cho mọi kỹ năng",
+      "text": "Trò chuyện, tình huống thực tế, truyện, viết và một chút ngữ pháp. Hãy cho cô ấy biết bạn muốn làm gì nhiều hơn."
+    },
+    "stepsTitle": "Từ lời chào đến bài học đầu tiên",
+    "steps": {
+      "pick": "Chọn ngôn ngữ bạn nói và ngôn ngữ bạn muốn học.",
+      "connect": "Kết nối AI: một tài khoản OpenRouter miễn phí, hoặc một mô hình chạy trên máy tính của bạn.",
+      "voice": "Tải xuống giọng nói và phần nghe của cô ấy, hoặc chỉ nhập văn bản.",
+      "talk": "Hãy chào cô ấy. Lần sau, cô ấy sẽ tiếp tục từ chỗ bạn dừng lại."
+    },
+    "freeTitle": "Miễn phí, và AI cũng có thể miễn phí",
+    "freeText": "Không mất tiền, không thuê bao, không quảng cáo. Các mô hình miễn phí của OpenRouter cho khoảng 50 câu trả lời mỗi ngày, còn mô hình trên máy tính của bạn thì không giới hạn. Nếu chọn mô hình trả phí, bạn trả tiền cho OpenRouter, không phải cho chúng tôi.",
+    "privateTitle": "Bài học vẫn là của riêng bạn",
+    "privateText": "Bài học, từ vựng và cài đặt được lưu trên máy tính của bạn. Giọng nói của bạn không bao giờ được lưu hay gửi đi đâu. Những gì bạn nói được gửi dưới dạng văn bản đến AI bạn chọn. Với mô hình trên máy tính của bạn, nội dung đó không bao giờ rời khỏi máy.",
+    "privateLink": "Đọc chính sách quyền riêng tư",
+    "languagesTitle": "31 ngôn ngữ",
+    "languagesText": "Bạn có thể học bất kỳ ngôn ngữ nào trong số đó, và cô ấy có thể giải thích bằng bất kỳ ngôn ngữ nào trong số đó.",
+    "honestTitle": "Những điều cô ấy không làm được",
+    "honestText": "Harmony là AI, và AI có thể sai. Các mô hình nhỏ sai nhiều hơn. Cô ấy có thể nghe nhầm, nhất là khi bạn nói có giọng. Ước tính trình độ của cô ấy không phải là chứng chỉ, và để nói trôi chảy cần hàng trăm giờ.",
+    "questionsTitle": "Câu hỏi",
+    "questions": {
+      "human": {
+        "q": "Harmony có phải người thật không?",
+        "a": "Không. Một mô hình AI viết lời của cô ấy, máy tính tạo ra giọng nói, và khuôn mặt là tranh vẽ."
+      },
+      "offline": {
+        "q": "Cô ấy có hoạt động khi không có internet không?",
+        "a": "Có, nếu bạn dùng mô hình trên máy tính của mình. Giọng nói và phần nghe của cô ấy luôn hoạt động trên máy tính của bạn sau khi tải xuống."
+      },
+      "computer": {
+        "q": "Tôi cần máy tính như thế nào?",
+        "a": "Windows 10 trở lên, macOS 13 trở lên, hoặc một bản Linux 64-bit gần đây. Để chạy AI trên máy tính của bạn thì cần máy mạnh hơn: bộ nhớ từ 16 GB trở lên là khởi đầu tốt."
+      },
+      "topics": {
+        "q": "Tôi có thể nói về những gì?",
+        "a": "Cuộc sống hằng ngày, du lịch, công việc, sở thích và nhiều điều khác. Cô ấy chỉ tập trung vào việc học ngôn ngữ, không nói về tình dục hay ma túy, không giúp việc bạo lực hay tội phạm. Cô ấy không đứng về phía nào trong tôn giáo hay chính trị."
+      },
+      "age": {
+        "q": "Tôi phải bao nhiêu tuổi?",
+        "a": "Từ 16 tuổi trở lên."
+      },
+      "code": {
+        "q": "Tôi có thể xem mã nguồn không?",
+        "a": "Có. Harmony là phần mềm nguồn mở, theo giấy phép AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Tải Harmony xuống",
+    "lead": "Miễn phí cho Windows, macOS và Linux.",
+    "none": "Chưa có phiên bản đầu tiên. Phiên bản đó sẽ xuất hiện ở đây.",
+    "version": "Phiên bản {{version}}, {{date}}",
+    "yours": "Cho máy tính của bạn",
+    "windows": "Windows",
+    "macArm": "Mac dùng chip Apple (M1 trở lên)",
+    "macIntel": "Mac dùng bộ xử lý Intel",
+    "deb": "Linux: Debian, Ubuntu và tương tự",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Không chắc mình có loại Mac nào? Hãy mở menu Apple, rồi chọn “Giới thiệu về máy Mac này”.",
+    "warningTitle": "Nếu máy tính cảnh báo bạn",
+    "warningText": "Harmony chưa được ký số bằng chứng chỉ trả phí, nên Windows và macOS chưa nhận ra ứng dụng này. Chỉ tải Harmony từ trang này.",
+    "warningWindows": "Windows: nhấp vào “Thông tin thêm”, rồi “Vẫn chạy”.",
+    "warningMac": "Mac: thử mở Harmony một lần. Sau đó mở Cài đặt hệ thống, Quyền riêng tư & Bảo mật, rồi nhấp vào “Vẫn mở”.",
+    "checkTitle": "Kiểm tra tệp đã tải",
+    "checkText": "Trang phát hành có mã kiểm tra (SHA-256) cho từng tệp. Mã này phải khớp với tệp bạn đã tải xuống.",
+    "releases": "Tất cả phiên bản trên GitHub"
+  },
+  "support": {
+    "title": "Ủng hộ Harmony",
+    "lead": "Harmony miễn phí, và mọi tính năng sẽ luôn miễn phí. Nếu cô ấy giúp ích cho bạn, bạn có thể gửi tiền tip.",
+    "custom": "Chọn số tiền",
+    "note": "Bạn thanh toán trên trang của Stripe. Tiền tip là tự nguyện, không mua thêm tính năng, không phải khoản quyên góp cho mục đích thuế, và không được hoàn lại trừ khi pháp luật quy định.",
+    "emailTitle": "Gửi lời chào qua email",
+    "emailLead": "Bạn có thể chia sẻ email để chúng tôi biết ai đang dùng Harmony. Điều này không bắt buộc.",
+    "email": "Email của bạn",
+    "consent": "Chia sẻ email của tôi với Quanhex LLC để họ biết ai đang dùng Harmony. Thỉnh thoảng họ có thể gửi email cho tôi về các cập nhật quan trọng. Tôi có thể ngừng nhận bất cứ lúc nào.",
+    "share": "Chia sẻ email của tôi",
+    "robot": "Cloudflare Turnstile kiểm tra xem bạn có phải là người thật không.",
+    "status": {
+      "sending": "Đang gửi…",
+      "shared": "Cảm ơn bạn! Email của bạn đã được chia sẻ.",
+      "invalid": "Hãy kiểm tra địa chỉ email.",
+      "consent": "Hãy đánh dấu vào ô trước, để chúng tôi biết bạn đồng ý.",
+      "robot": "Chưa hoàn tất kiểm tra xem bạn có phải là người thật không. Hãy thử lại.",
+      "failed": "Không thành công. Hãy thử lại sau.",
+      "closed": "Hiện chưa thể chia sẻ email."
+    },
+    "undo": "Để xóa email của bạn, hãy viết cho {{email}}."
+  },
+  "legal": {
+    "terms": "Thỏa thuận người dùng",
+    "privacy": "Chính sách quyền riêng tư",
+    "binding": "Bản tiếng Anh là bản có giá trị.",
+    "version": "Phiên bản ngày {{date}}",
+    "draft": "Bản nháp: luật sư chưa xem xét văn bản này."
+  },
+  "footer": {
+    "label": "Thêm về Harmony",
+    "code": "Mã nguồn",
+    "contact": "Liên hệ",
+    "by": "Harmony do Quanhex LLC tạo ra."
+  },
+  "notFound": {
+    "title": "Trang này không tồn tại",
+    "home": "Về trang chủ"
+  }
+}

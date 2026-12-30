@@ -3,11 +3,383 @@
     "label": "Harmony, a painted woman with brown hair, a crown of roses, a plum veil and a gold halo",
     "failed": "Harmony's face can't be drawn on this computer."
   },
+  "storage": {
+    "locked": "Harmony can't unlock your saved lessons right now. Nothing was deleted, but this conversation won't be saved. Unlock your keychain or keyring, then open Harmony again.",
+    "error": "Harmony can't open your saved lessons. Nothing was deleted, but this conversation won't be saved."
+  },
   "home": {
     "title": "Harmony",
-    "lead": "Your language tutor, face to face.",
-    "hello": "Say hello",
-    "greeting": "Hello! My name is Harmony. It's lovely to meet you.",
-    "soon": "This is an early version. Harmony can't speak out loud or teach yet."
+    "error": "Something went wrong. Close Harmony and open her again."
+  },
+  "callback": {
+    "approved": {
+      "title": "Harmony is connected",
+      "message": "You can close this page and go back to Harmony."
+    },
+    "denied": {
+      "title": "Harmony was not connected",
+      "message": "Nothing was changed. You can close this page and go back to Harmony."
+    }
+  },
+  "ai": {
+    "open": "Connect an AI",
+    "title": "Harmony’s AI",
+    "close": "Close",
+    "lead": "Harmony thinks with an AI you choose. Use a free online one, or one that runs on your computer.",
+    "loadError": "Something went wrong. Close this and try again.",
+    "using": "Using {{model}}",
+    "none": "No AI is connected yet.",
+    "localOnly": "No model on your own server is ready. Harmony won’t go online unless you pick an online model.",
+    "runs": {
+      "this_computer": "What you type stays on this computer.",
+      "elsewhere": "What you type is sent over the internet to the company that runs this model.",
+      "unknown": "What you type goes to the server you set up. Harmony can’t tell whether it leaves that server."
+    },
+    "openRouter": {
+      "title": "Online, with OpenRouter",
+      "lead": "Sign in with a free account. Free models allow about 50 replies a day.",
+      "connect": "Sign in to OpenRouter",
+      "waiting": "Finish signing in in your browser.",
+      "cancel": "Cancel",
+      "connected": "Connected, with the key ending in {{ending}}.",
+      "left": "{{remaining}} of {{limit}} free replies left today.",
+      "notSaved": "The key is forgotten when Harmony closes.",
+      "remove": "Disconnect",
+      "rememberWeak": "Save the key anyway. This computer can’t protect it well.",
+      "noProtection": "This computer can’t protect a saved key, so you’ll sign in again next time.",
+      "paste": "Use a key instead",
+      "key": "OpenRouter key",
+      "save": "Save key",
+      "getKey": "Get a key",
+      "privacy": "OpenRouter’s privacy settings",
+      "problem": {
+        "bad_key": "OpenRouter doesn’t accept this key.",
+        "offline": "OpenRouter can’t be reached. Check your internet connection.",
+        "service": "OpenRouter has a problem right now. Try again later.",
+        "denied": "OpenRouter wasn’t given permission. Nothing was changed.",
+        "timeout": "Signing in took too long. Try again.",
+        "cancelled": "Signing in was cancelled.",
+        "browser": "Your browser could not be opened. Use a key instead."
+      }
+    },
+    "local": {
+      "title": "On this computer",
+      "lead": "Private, with no daily limit. You need Ollama or LM Studio with a model in it.",
+      "other": "Set it up yourself",
+      "found": "{{name}} is running on this computer.",
+      "use": "Use {{name}}",
+      "kind": "Program",
+      "kinds": {
+        "ollama": "Ollama",
+        "lmstudio": "LM Studio",
+        "custom": "Another server"
+      },
+      "address": "Address",
+      "key": "Key, if it needs one",
+      "keySaved": "A key is saved. Leave this empty to keep it.",
+      "save": "Connect",
+      "off": "Stop using it",
+      "get": "Get {{name}}",
+      "state": {
+        "running": "Connected.",
+        "empty": "It’s running, but has no model yet. Download one there, then connect again.",
+        "not_running": "Nothing answers at this address. Open the program and try again.",
+        "needs_key": "This server needs a key.",
+        "not_recognized": "Something answers at this address, but it isn’t the program you chose."
+      },
+      "problem": {
+        "invalid": "This isn’t an address Harmony can use.",
+        "needs_https": "A server on the internet needs an address that starts with https."
+      }
+    },
+    "model": {
+      "title": "Model",
+      "search": "Search models",
+      "automatic": "Let Harmony choose",
+      "shown": "Showing {{shown}} of {{total}}. Search to see others.",
+      "offline": "OpenRouter’s list can’t be loaded right now.",
+      "free": "Free",
+      "local": "On your own server, no cost",
+      "cost": "About {{cost}} for 100 replies",
+      "problem": {
+        "small_context": "It can’t hold a whole conversation.",
+        "too_big": "It may be too big for this computer’s memory.",
+        "sends_out": "It sends what you type to the internet."
+      }
+    },
+    "settings": "AI settings"
+  },
+  "languages": {
+    "back": "Back",
+    "speak": "I speak",
+    "learning": "Learning"
+  },
+  "chat": {
+    "label": "Conversation",
+    "new": "New lesson",
+    "message": "Your message",
+    "placeholder": "Type to Harmony",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Harmony is thinking…",
+    "retry": "Try again",
+    "error": "That didn’t work. Please try again.",
+    "connect": "Harmony needs an AI to answer you. Connect a free one, or one that runs on your computer.",
+    "noLocal": "No model on your own server is ready. Open that program, or choose another AI.",
+    "problem": {
+      "no_model": "Harmony has no AI to answer with. Your message is saved.",
+      "bad_key": "OpenRouter or your server doesn’t accept the key. Connect again in the AI settings.",
+      "no_credits": "Your OpenRouter account has no credits for this model. Choose a free one in the AI settings.",
+      "model_missing": "This model isn’t available any more. Choose another in the AI settings.",
+      "data_policy": "Your OpenRouter privacy settings don’t allow this model. Change them, or choose another model.",
+      "timeout": "The AI took too long to answer.",
+      "rate_limited": "Too many messages at once. Wait a minute, then try again.",
+      "daily_limit": "Today’s free replies are used up. Try again tomorrow, or choose a model on your computer.",
+      "prompt_too_long": "This message is too long for the model. Send it in smaller parts.",
+      "service": "The AI service has a problem right now. Try again later.",
+      "refused": "The AI wouldn’t answer this message. If you’re in danger, contact your local emergency services.",
+      "offline": "The AI can’t be reached. Check your internet connection.",
+      "local_offline": "The AI on your own server doesn’t answer. Open that program, then try again.",
+      "bad_answer": "The AI’s answer couldn’t be used.",
+      "stopped": "You stopped Harmony here.",
+      "interrupted": "Harmony was interrupted before she finished.",
+      "unknown": "Something went wrong while Harmony was answering."
+    }
+  },
+  "voice": {
+    "settings": "Voice settings",
+    "title": "Harmony’s voice",
+    "lead": "Harmony speaks and listens on your computer. It works without the internet, and the sound of your voice is never saved or sent anywhere.",
+    "talk": "Talk",
+    "stopListening": "Stop listening",
+    "starting": "Getting ready to listen…",
+    "listening": "Harmony is listening. Say something.",
+    "hearing": {
+      "title": "Listening",
+      "lead": "Needed to talk to Harmony. She can mishear, above all with an accent, so you always see what she heard."
+    },
+    "heard": "This is what Harmony heard. Click it to change it, or wait and it’s sent.",
+    "level": "How loud you are",
+    "offer": {
+      "text": "Harmony can speak aloud. Her voice is a free download.",
+      "open": "Get her voice",
+      "no": "Text only"
+    },
+    "speaking": {
+      "title": "Speaking",
+      "lead": "One voice for all 31 languages.",
+      "on": "Speak aloud",
+      "slow": "Speak slowly",
+      "which": "Which voice?",
+      "name": "Voice {{number}}",
+      "listen": "Play",
+      "play": "Play {{name}}"
+    },
+    "download": {
+      "start": "Download ({{size}})",
+      "continue": "Continue the download ({{size}})",
+      "stop": "Pause",
+      "remove": "Remove from this computer ({{size}})",
+      "progress": "{{received}} of {{size}}",
+      "problem": {
+        "failed": "The download stopped. Check your internet connection, then continue.",
+        "damaged": "A file arrived damaged and was deleted. Try again.",
+        "no_space": "There isn’t enough free space on this computer."
+      }
+    },
+    "problem": {
+      "denied": "Harmony may not use the microphone. Allow it for SpeakWithHarmony in your computer’s privacy settings, then try again.",
+      "no_device": "No microphone was found. Connect one, then try again.",
+      "failed": "Harmony can’t listen right now. Try again, or type."
+    },
+    "hears": "Harmony hears you…",
+    "microphone": {
+      "which": "Microphone",
+      "system": "The one your computer uses"
+    }
+  },
+  "teaching": {
+    "change": "Do something else",
+    "goal": {
+      "speaking": "Speaking",
+      "reading": "Reading",
+      "writing": "Writing",
+      "words_and_grammar": "Words and grammar"
+    },
+    "reason": {
+      "start": "to get to know you",
+      "balance": "to keep speaking, reading and writing in balance",
+      "due": "because words from earlier are due",
+      "liked": "because you like it",
+      "works": "because you remembered more after it",
+      "variety": "to try something different",
+      "asked": "because you wanted something else"
+    },
+    "method": {
+      "conversation": {
+        "name": "Conversation",
+        "about": "Talk about something you care about."
+      },
+      "tasks": {
+        "name": "Real-life task",
+        "about": "Play a scene, such as ordering dinner."
+      },
+      "shadowing": {
+        "name": "Speaking along",
+        "about": "Say phrases together with Harmony. Needs a microphone."
+      },
+      "retelling": {
+        "name": "Retelling",
+        "about": "Tell the same story three times, faster each time. Needs a microphone."
+      },
+      "stories": {
+        "name": "Easy story",
+        "about": "Read and hear a short story, and answer questions about it."
+      },
+      "writing": {
+        "name": "Writing",
+        "about": "Write something short, then make it better."
+      },
+      "recall": {
+        "name": "Remembering",
+        "about": "Bring back words just before you forget them."
+      },
+      "explanation": {
+        "name": "A bit of grammar",
+        "about": "One rule, two examples, then you use it."
+      }
+    }
+  },
+  "progress": {
+    "open": "Progress",
+    "title": "Your {{language}}",
+    "lead": "Harmony keeps this on your computer and uses it to plan your lessons. Your AI sees your level and the words you’re practising.",
+    "levels": "Levels",
+    "skill": {
+      "speaking": "Speaking",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing"
+    },
+    "unknown": "Not yet",
+    "estimate": "These are Harmony’s estimates, from A1 (beginner) to C2 (mastery). She can be wrong. Only an official exam can certify a level.",
+    "time": "You’ve spent about {{hours}} hours in lessons.",
+    "path": "English speakers in full-time classes need about {{hours}} hours to work in {{language}}.",
+    "pathAny": "Becoming fluent takes hundreds of hours.",
+    "words": "Words and phrases",
+    "noWords": "None yet. After a lesson, Harmony notes what you learned and brings it back the next day.",
+    "counts": "Learned: {{total}}. To practise now: {{due}}. Likely to stay for weeks: {{lasting}}.",
+    "due": "To practise now",
+    "forget": "Remove",
+    "forgetWord": "Remove {{word}}",
+    "methods": "Activities",
+    "methodsLead": "Choose what you’d like more or less of. A little of everything stays, because speaking, reading and writing all need practice.",
+    "prefer": {
+      "more": "More",
+      "usual": "Usual",
+      "less": "Less"
+    },
+    "forgetAll": "Forget my progress",
+    "sure": "This deletes your words and levels in {{language}}. It can’t be undone. Your lessons stay.",
+    "yes": "Delete",
+    "no": "Keep"
+  },
+  "setup": {
+    "step": "Step {{step}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "later": "Do this later",
+    "skip": "Skip setup",
+    "finish": "Start my first lesson",
+    "ai": {
+      "title": "Connect an AI",
+      "lead": "Harmony needs an AI to think with. OpenRouter is the easiest way: sign in, and free models answer you every day. Or use an AI that runs on this computer.",
+      "ready": "Ready. Harmony will use {{model}}."
+    },
+    "voice": {
+      "title": "Give Harmony her voice",
+      "lead": "With these downloads you can talk to her. You can go on while they download, or type instead."
+    },
+    "microphone": {
+      "title": "Test your microphone",
+      "lead": "Say a few words in either language and see what Harmony hears. Your voice is never saved.",
+      "start": "Test my microphone",
+      "heard": "Harmony heard: “{{text}}”",
+      "unclear": "Harmony couldn’t make out any words. Try again, a little closer to the microphone.",
+      "downloading": "Harmony’s hearing is still downloading. You can start now and talk to her when it’s ready.",
+      "missing": "To talk to Harmony, download her hearing. You can always type instead."
+    }
+  },
+  "legal": {
+    "gateTitle": "Before you start",
+    "gateLead": "Harmony is free, and your lessons stay on your computer. Please read how she works and what you agree to.",
+    "changedTitle": "Something changed",
+    "changedLead": "There is a new version of these texts. What changed:",
+    "terms": "User Agreement",
+    "privacy": "Privacy Policy",
+    "read": "Read the {{name}}",
+    "back": "Back",
+    "accept": "I’m at least 16 years old, and I accept the User Agreement and the Privacy Policy.",
+    "changes": "I understand that both can change at any time, and that Harmony will then tell me and ask me to accept them again.",
+    "continue": "Continue",
+    "binding": "The English text is the one that counts.",
+    "version": "Version of {{date}}",
+    "draft": "Draft: a lawyer hasn’t reviewed this text yet."
+  },
+  "about": {
+    "open": "About",
+    "title": "About Harmony",
+    "version": "Version {{version}}",
+    "lead": "Harmony is an AI tutor by Quanhex LLC. She is free and open source.",
+    "source": "Source code",
+    "licenses": "Open-source licenses",
+    "licensesLead": "Everything Harmony is made with, and its license.",
+    "licensesFailed": "The list can’t be shown. It is only in the installed app.",
+    "delete": "Delete everything",
+    "deleteLead": "Deletes your lessons, words, settings, keys and the downloaded speech models from this computer. Harmony then closes and starts again.",
+    "deleteSure": "Delete everything? It can’t be undone.",
+    "deleteYes": "Delete everything now",
+    "deleteNo": "Keep"
+  },
+  "updates": {
+    "title": "Updates",
+    "automatic": "Look for new versions once a day",
+    "check": "Look now",
+    "restart": "Restart now",
+    "page": "Open the download page",
+    "later": "Later",
+    "state": {
+      "not_installed": "This copy runs from the source code, so it doesn’t look for updates.",
+      "idle": "",
+      "checking": "Looking for a new version…",
+      "latest": "You have the newest version.",
+      "available": "Version {{version}} is out.",
+      "downloading": "Downloading version {{version}}…",
+      "ready": "Version {{version}} is ready. It starts when you open Harmony again.",
+      "failed": "That didn’t work. Check your internet connection and try again."
+    }
+  },
+  "system": {
+    "microphone": "Harmony listens while you talk to her. The sound stays on this computer and is never saved.",
+    "couldNotOpen": "Harmony could not open. Please install her again.",
+    "notDeleted": "Some files could not be deleted. Delete them yourself:"
+  },
+  "email": {
+    "title": "Your email",
+    "lead": "You can share your email so we know who uses Harmony. You don’t need to.",
+    "label": "Your email",
+    "consent": "Share my email with Quanhex LLC, so they know who’s using Harmony. They may occasionally email me about important updates. I can opt out anytime.",
+    "share": "Share my email",
+    "shared": "You shared your email from this computer.",
+    "remove": "Take my email back",
+    "removed": "Your email was deleted from our list.",
+    "problem": {
+      "invalid": "Check the email address.",
+      "consent": "Tick the box first, so we know you agree.",
+      "offline": "The email service can’t be reached. Check your internet connection.",
+      "rate_limited": "Too many tries. Wait a minute, then try again.",
+      "failed": "That didn’t work. Try again later.",
+      "no_token": "This computer can’t delete it any more. Write to carlos@quanhex.com and we will."
+    }
   }
 }

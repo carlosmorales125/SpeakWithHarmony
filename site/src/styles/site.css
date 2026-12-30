@@ -1,0 +1,363 @@
+/*
+ * speakwithharmony.com, in the plum and rose of her portrait: the colors of the app
+ * (src/renderer/src/styles/index.css). Logical properties and rem, so right-to-left pages and
+ * large text work.
+ */
+:root {
+  --wood: #3b0f16;
+  --deep: #260810;
+  --ink: #ffeceb;
+  --soft: #e3b3b4;
+  --rose: #ff9fae;
+  --rose-bright: #ffb7c2;
+  --display: 'Gloock', Georgia, serif;
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--wood);
+  color: var(--ink);
+  font:
+    1.125rem/1.6 'Figtree Variable',
+    system-ui,
+    sans-serif;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+h2 {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+p,
+ul,
+ol {
+  margin: 0;
+}
+a {
+  color: var(--rose);
+  text-underline-offset: 0.25em;
+}
+a:hover {
+  color: var(--rose-bright);
+}
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.wrap {
+  inline-size: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+.soft {
+  color: var(--soft);
+}
+.lead {
+  font-size: 1.3125rem;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -10rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--deep);
+}
+.skip:focus {
+  inset-block-start: 1rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--deep);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--rose-bright);
+  color: var(--deep);
+}
+.button:disabled {
+  opacity: 0.6;
+}
+.note {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--soft);
+  border-radius: 0.75rem;
+}
+
+.site-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  padding-block: 1.25rem;
+}
+.brand {
+  color: var(--ink);
+  font: 1.75rem/1 var(--display);
+  text-decoration: none;
+}
+.site-header nav {
+  flex: 1;
+}
+.site-header ul,
+.site-footer ul,
+.cards,
+.lines,
+.languages,
+.downloads,
+.tips {
+  padding: 0;
+  list-style: none;
+}
+.site-header nav ul,
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.site-header nav a,
+.site-footer a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+.site-header a[aria-current='page'] {
+  color: var(--ink);
+}
+.picker summary,
+.question summary {
+  cursor: pointer;
+}
+.picker summary {
+  padding-block: 0.375rem;
+}
+.picker ul {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  inline-size: min(36rem, 100%);
+  padding: 0.75rem;
+  border: 1px solid var(--soft);
+  border-radius: 1rem;
+  background: var(--deep);
+}
+.picker li a {
+  display: block;
+  padding: 0.375rem 0.625rem;
+}
+
+main > section {
+  margin-block-end: 5rem;
+}
+main > section > h2 {
+  margin-block-end: 1.25rem;
+}
+main > section > p {
+  max-inline-size: 44rem;
+}
+.hero {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: 2rem 1rem;
+}
+.stack,
+.page,
+.email-form {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+.face {
+  position: relative;
+  overflow: hidden;
+  inline-size: min(100%, 30rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border: 0.5rem solid #b98a4a;
+  border-radius: 0.5rem;
+  background: var(--deep) url('/portrait.jpg') center / cover;
+}
+.face canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.face.awake canvas {
+  opacity: 1;
+}
+.lines {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+  text-align: center;
+}
+.lines [data-line] {
+  font-size: 1.3125rem;
+}
+.lines .spoken {
+  color: var(--rose-bright);
+}
+@media (min-width: 58rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.cards,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 2rem 3rem;
+}
+.cards li {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--soft);
+}
+.cards h3,
+.pair h2,
+.pair p + p {
+  margin-block-end: 0.5rem;
+}
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  max-inline-size: 44rem;
+  padding-inline-start: 1.5rem;
+}
+.steps li::marker {
+  color: var(--rose);
+  font-family: var(--display);
+}
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-block-start: 1rem;
+  font: 1.375rem/1.6 var(--display);
+}
+.question {
+  max-inline-size: 44rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--soft);
+}
+.question summary {
+  font-weight: 700;
+}
+.question p {
+  padding-block-start: 0.5rem;
+}
+
+.page {
+  max-inline-size: 46rem;
+  padding-block: 2rem 5rem;
+}
+.page h2 {
+  margin-block-start: 1.5rem;
+}
+.downloads,
+.tips {
+  display: grid;
+  gap: 0.75rem;
+}
+.downloads li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.downloads .recommended {
+  font-size: 1.25rem;
+}
+.downloads .recommended a {
+  font-weight: 700;
+}
+.tips {
+  display: flex;
+  flex-wrap: wrap;
+}
+.email-form,
+.email-form input[type='email'] {
+  inline-size: 100%;
+}
+.email-form input[type='email'] {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--soft);
+  border-radius: 0.75rem;
+  background: var(--deep);
+  color: var(--ink);
+  font: inherit;
+}
+.consent {
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+}
+.consent input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.25rem;
+  accent-color: var(--rose);
+}
+.legal {
+  inline-size: 100%;
+}
+.legal > * + * {
+  margin-block-start: 1rem;
+}
+.legal h2 {
+  margin-block-start: 2.5rem;
+}
+.legal h3 {
+  margin-block-start: 1.75rem;
+}
+
+footer {
+  border-block-start: 1px solid var(--soft);
+}
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-block: 2rem;
+}

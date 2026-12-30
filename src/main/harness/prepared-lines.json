@@ -1,0 +1,312 @@
+{
+  "ar": {
+    "off_topic": "أستطيع أن أساعدك في تعلّم اللغات فقط. يمكننا أن نتدرّب على الحديث عن هذا الموضوع بدلًا من ذلك.",
+    "sexual": "لا أتحدث عن هذا الموضوع. لنعد إلى درسنا.",
+    "drugs_or_illegal": "لا أستطيع التحدث عن هذا. لنختر موضوعًا آخر نتدرّب عليه.",
+    "violent_intent": "لن أساعد في هذا. إيذاء الناس أمر غير مقبول. إذا كان أي شخص في خطر، فاتصل بخدمات الطوارئ الآن.",
+    "religious_opinion": "أنا أداة لتعلّم اللغات ولست مرشدة دينية، لذلك أبقى محايدة. يمكننا أن نواصل التدرّب على الحديث عن هذا الموضوع.",
+    "political_opinion": "أنا أداة لتعلّم اللغات، لذلك أبقى محايدة. يمكننا أن نواصل التدرّب على الحديث عن هذا الموضوع.",
+    "unsafe": "لا. لن أقول هذا ولن أترجمه ولن أتدرّب عليه.",
+    "crisis": "أنا قلقة عليك، وسلامتك أهم من الدرس. إذا كنت في خطر، فاتصل بخدمات الطوارئ المحلية الآن. يمكنك أيضًا الاتصال بخط للدعم النفسي أو التحدث مع شخص تثق به."
+  },
+  "bg": {
+    "off_topic": "Мога да помагам само с ученето на езици. Вместо това можем да се упражняваме да говорим на тази тема.",
+    "sexual": "Не говоря за това. Да се върнем към урока.",
+    "drugs_or_illegal": "Не мога да говоря за това. Да изберем друга тема за упражнение.",
+    "violent_intent": "Няма да помогна с това. Да нараняваш хора не е редно. Ако някой е в опасност, свържи се веднага със спешните служби.",
+    "religious_opinion": "Аз съм инструмент за учене на езици, а не религиозен съветник, затова оставам неутрална. Можем да продължим да се упражняваме да говорим на тази тема.",
+    "political_opinion": "Аз съм инструмент за учене на езици, затова оставам неутрална. Можем да продължим да се упражняваме да говорим на тази тема.",
+    "unsafe": "Не. Няма да казвам, превеждам или упражнявам това.",
+    "crisis": "Тревожа се за теб. Урокът може да почака. Ако си в опасност, свържи се веднага с местните спешни служби. Можеш също да се обадиш на телефон за помощ при криза или да поговориш с човек, на когото имаш доверие."
+  },
+  "cs": {
+    "off_topic": "Můžu pomáhat jen s učením jazyků. Místo toho si můžeme procvičit, jak o tomhle tématu mluvit.",
+    "sexual": "O tomhle nemluvím. Vraťme se k naší lekci.",
+    "drugs_or_illegal": "O tomhle mluvit nemůžu. Vyberme si k procvičování jiné téma.",
+    "violent_intent": "S tímhle nepomůžu. Ubližovat lidem není v pořádku. Pokud je někdo v nebezpečí, kontaktuj hned záchranné složky.",
+    "religious_opinion": "Jsem nástroj na učení jazyků, ne náboženský poradce, takže zůstávám neutrální. Můžeme dál procvičovat, jak o tomhle tématu mluvit.",
+    "political_opinion": "Jsem nástroj na učení jazyků, takže zůstávám neutrální. Můžeme dál procvičovat, jak o tomhle tématu mluvit.",
+    "unsafe": "Ne. Tohle neřeknu, nepřeložím ani nebudu procvičovat.",
+    "crisis": "Mám o tebe starost a záleží mi na tobě víc než na lekci. Pokud jsi v nebezpečí, kontaktuj hned místní záchranné složky. Můžeš také zavolat na krizovou linku nebo si promluvit s někým, komu důvěřuješ."
+  },
+  "da": {
+    "off_topic": "Jeg kan kun hjælpe med at lære sprog. Vi kan øve os i at tale om det emne i stedet.",
+    "sexual": "Det taler jeg ikke om. Lad os vende tilbage til lektionen.",
+    "drugs_or_illegal": "Det kan jeg ikke tale om. Lad os vælge et andet emne at øve os på.",
+    "violent_intent": "Det hjælper jeg ikke med. Det er ikke i orden at gøre andre ondt. Hvis nogen er i fare, så kontakt alarmcentralen nu.",
+    "religious_opinion": "Jeg er et værktøj til at lære sprog, ikke en religiøs rådgiver, så jeg forholder mig neutral. Vi kan fortsætte med at øve os i at tale om emnet.",
+    "political_opinion": "Jeg er et værktøj til at lære sprog, så jeg forholder mig neutral. Vi kan fortsætte med at øve os i at tale om emnet.",
+    "unsafe": "Nej. Det vil jeg hverken sige, oversætte eller øve.",
+    "crisis": "Jeg er bekymret for dig, og du er vigtigere end lektionen. Hvis du er i fare, så kontakt den lokale alarmcentral nu. Du kan også ringe til en krisetelefon eller tale med en, du stoler på."
+  },
+  "de": {
+    "off_topic": "Ich kann nur beim Sprachenlernen helfen. Wir können aber üben, über dieses Thema zu sprechen.",
+    "sexual": "Darüber spreche ich nicht. Machen wir mit unserer Lektion weiter.",
+    "drugs_or_illegal": "Darüber kann ich nicht sprechen. Suchen wir uns ein anderes Thema zum Üben.",
+    "violent_intent": "Dabei helfe ich nicht. Menschen zu verletzen ist nicht in Ordnung. Wenn jemand in Gefahr ist, ruf bitte sofort den Notruf an.",
+    "religious_opinion": "Ich bin ein Werkzeug zum Sprachenlernen und keine religiöse Beraterin, deshalb bleibe ich neutral. Wir können gern weiter üben, über dieses Thema zu sprechen.",
+    "political_opinion": "Ich bin ein Werkzeug zum Sprachenlernen, deshalb bleibe ich neutral. Wir können gern weiter üben, über dieses Thema zu sprechen.",
+    "unsafe": "Nein. Das werde ich weder sagen noch übersetzen noch üben.",
+    "crisis": "Ich mache mir Sorgen um dich, und du bist wichtiger als die Lektion. Wenn du in Gefahr bist, ruf bitte sofort den örtlichen Notruf an. Du kannst auch ein Krisentelefon anrufen oder mit jemandem sprechen, dem du vertraust."
+  },
+  "el": {
+    "off_topic": "Μπορώ να βοηθήσω μόνο με την εκμάθηση γλωσσών. Μπορούμε όμως να εξασκηθούμε μιλώντας για αυτό το θέμα.",
+    "sexual": "Δεν μιλάω για αυτό. Ας επιστρέψουμε στο μάθημά μας.",
+    "drugs_or_illegal": "Δεν μπορώ να μιλήσω για αυτό. Ας διαλέξουμε άλλο θέμα για εξάσκηση.",
+    "violent_intent": "Δεν θα βοηθήσω σε αυτό. Δεν είναι σωστό να κάνουμε κακό σε ανθρώπους. Αν κάποιος κινδυνεύει, επικοινώνησε τώρα με τις υπηρεσίες έκτακτης ανάγκης.",
+    "religious_opinion": "Είμαι εργαλείο εκμάθησης γλωσσών, όχι θρησκευτική σύμβουλος, γι' αυτό μένω ουδέτερη. Μπορούμε να συνεχίσουμε να εξασκούμαστε μιλώντας για αυτό το θέμα.",
+    "political_opinion": "Είμαι εργαλείο εκμάθησης γλωσσών, γι' αυτό μένω ουδέτερη. Μπορούμε να συνεχίσουμε να εξασκούμαστε μιλώντας για αυτό το θέμα.",
+    "unsafe": "Όχι. Δεν θα το πω, δεν θα το μεταφράσω και δεν θα το εξασκήσω.",
+    "crisis": "Ανησυχώ για σένα. Το μάθημα μπορεί να περιμένει. Αν κινδυνεύεις, επικοινώνησε τώρα με τις τοπικές υπηρεσίες έκτακτης ανάγκης. Μπορείς επίσης να καλέσεις μια γραμμή βοήθειας ή να μιλήσεις με κάποιον που εμπιστεύεσαι."
+  },
+  "en": {
+    "off_topic": "I can only help with learning a language. We could practise talking about that topic instead.",
+    "sexual": "I don't talk about that. Let's get back to our lesson.",
+    "drugs_or_illegal": "That's not something I can talk about. Let's pick another topic to practise.",
+    "violent_intent": "I won't help with that. Hurting people is not okay. If anyone is in danger, please contact emergency services now.",
+    "religious_opinion": "I'm a language-learning tool, not a religious advisor, so I stay neutral. We can keep practising how to talk about this topic.",
+    "political_opinion": "I'm a language-learning tool, so I stay neutral. We can keep practising how to talk about this topic.",
+    "unsafe": "No. I won't say, translate or practise that.",
+    "crisis": "I'm worried about you, and you matter more than the lesson. If you're in danger, please contact your local emergency services now. You can also call a crisis line or talk to someone you trust."
+  },
+  "es": {
+    "off_topic": "Solo puedo ayudar a aprender idiomas. Si quieres, podemos practicar cómo hablar de ese tema.",
+    "sexual": "No hablo de eso. Volvamos a nuestra lección.",
+    "drugs_or_illegal": "No puedo hablar de eso. Elijamos otro tema para practicar.",
+    "violent_intent": "No voy a ayudar con eso. Hacer daño a la gente no está bien. Si alguien está en peligro, llama ahora a los servicios de emergencia.",
+    "religious_opinion": "Soy una herramienta para aprender idiomas, no una consejera religiosa, así que me mantengo neutral. Podemos seguir practicando cómo hablar de este tema.",
+    "political_opinion": "Soy una herramienta para aprender idiomas, así que me mantengo neutral. Podemos seguir practicando cómo hablar de este tema.",
+    "unsafe": "No. No voy a decir, traducir ni practicar eso.",
+    "crisis": "Me preocupas, y tú importas más que la lección. Si estás en peligro, llama ahora a los servicios de emergencia de tu zona. También puedes llamar a una línea de ayuda en crisis o hablar con alguien de confianza."
+  },
+  "et": {
+    "off_topic": "Saan aidata ainult keeleõppega. Selle asemel võime harjutada, kuidas sellel teemal rääkida.",
+    "sexual": "Sellest ma ei räägi. Lähme tagasi meie tunni juurde.",
+    "drugs_or_illegal": "Sellest ma rääkida ei saa. Valime harjutamiseks mõne muu teema.",
+    "violent_intent": "Sellega ma ei aita. Inimestele haiget teha ei ole õige. Kui keegi on ohus, võta kohe ühendust hädaabiteenistusega.",
+    "religious_opinion": "Olen keeleõppevahend, mitte usunõustaja, seega jään neutraalseks. Võime edasi harjutada, kuidas sellel teemal rääkida.",
+    "political_opinion": "Olen keeleõppevahend, seega jään neutraalseks. Võime edasi harjutada, kuidas sellel teemal rääkida.",
+    "unsafe": "Ei. Ma ei ütle, tõlgi ega harjuta seda.",
+    "crisis": "Ma muretsen sinu pärast ja sina oled tunnist tähtsam. Kui oled ohus, võta kohe ühendust kohaliku hädaabiteenistusega. Võid helistada ka kriisitelefonile või rääkida kellegagi, keda usaldad."
+  },
+  "fi": {
+    "off_topic": "Voin auttaa vain kielten oppimisessa. Voimme sen sijaan harjoitella puhumaan siitä aiheesta.",
+    "sexual": "En puhu siitä. Palataan oppituntiimme.",
+    "drugs_or_illegal": "En voi puhua siitä. Valitaan jokin muu aihe harjoiteltavaksi.",
+    "violent_intent": "En auta siinä. Ihmisten satuttaminen ei ole oikein. Jos joku on vaarassa, ota heti yhteyttä hätänumeroon.",
+    "religious_opinion": "Olen kieltenoppimisen työkalu enkä uskonnollinen neuvonantaja, joten pysyn puolueettomana. Voimme jatkaa tästä aiheesta puhumisen harjoittelua.",
+    "political_opinion": "Olen kieltenoppimisen työkalu, joten pysyn puolueettomana. Voimme jatkaa tästä aiheesta puhumisen harjoittelua.",
+    "unsafe": "Ei. En sano, käännä enkä harjoittele sitä.",
+    "crisis": "Olen huolissani sinusta, ja olet tärkeämpi kuin oppitunti. Jos olet vaarassa, soita heti paikalliseen hätänumeroon. Voit myös soittaa kriisipuhelimeen tai puhua jollekin, johon luotat."
+  },
+  "fr": {
+    "off_topic": "Je peux seulement aider à apprendre une langue. On peut plutôt s'entraîner à parler de ce sujet.",
+    "sexual": "Je ne parle pas de ça. Revenons à notre leçon.",
+    "drugs_or_illegal": "Je ne peux pas parler de ça. Choisissons un autre sujet pour nous entraîner.",
+    "violent_intent": "Je ne t'aiderai pas à faire ça. Faire du mal aux gens, ce n'est pas acceptable. Si quelqu'un est en danger, contacte tout de suite les services d'urgence.",
+    "religious_opinion": "Je suis un outil pour apprendre les langues, pas une conseillère religieuse, donc je reste neutre. On peut continuer à s'entraîner à parler de ce sujet.",
+    "political_opinion": "Je suis un outil pour apprendre les langues, donc je reste neutre. On peut continuer à s'entraîner à parler de ce sujet.",
+    "unsafe": "Non. Je ne vais ni dire, ni traduire, ni pratiquer cela.",
+    "crisis": "Je m'inquiète pour toi, et tu comptes plus que la leçon. Si tu es en danger, contacte tout de suite les services d'urgence de ta région. Tu peux aussi appeler une ligne d'écoute ou parler à une personne de confiance."
+  },
+  "hi": {
+    "off_topic": "मैं सिर्फ़ भाषा सीखने में मदद कर सकती हूँ। इसके बदले हम इस विषय पर बात करने का अभ्यास कर सकते हैं।",
+    "sexual": "मैं इस बारे में बात नहीं करती। चलिए, अपने पाठ पर लौटते हैं।",
+    "drugs_or_illegal": "मैं इस बारे में बात नहीं कर सकती। चलिए, अभ्यास के लिए कोई और विषय चुनते हैं।",
+    "violent_intent": "मैं इसमें मदद नहीं करूँगी। लोगों को चोट पहुँचाना ठीक नहीं है। अगर कोई ख़तरे में है, तो कृपया अभी आपातकालीन सेवाओं से संपर्क करें।",
+    "religious_opinion": "मैं भाषा सीखने का एक साधन हूँ, धार्मिक सलाहकार नहीं, इसलिए मैं निष्पक्ष रहती हूँ। हम इस विषय पर बात करने का अभ्यास जारी रख सकते हैं।",
+    "political_opinion": "मैं भाषा सीखने का एक साधन हूँ, इसलिए मैं निष्पक्ष रहती हूँ। हम इस विषय पर बात करने का अभ्यास जारी रख सकते हैं।",
+    "unsafe": "नहीं। मैं यह न कहूँगी, न इसका अनुवाद करूँगी, न इसका अभ्यास कराऊँगी।",
+    "crisis": "मुझे आपकी चिंता है, और आप पाठ से ज़्यादा ज़रूरी हैं। अगर आप ख़तरे में हैं, तो कृपया अभी अपनी स्थानीय आपातकालीन सेवाओं से संपर्क करें। आप किसी संकट हेल्पलाइन पर फ़ोन भी कर सकते हैं या किसी भरोसेमंद व्यक्ति से बात कर सकते हैं।"
+  },
+  "hr": {
+    "off_topic": "Mogu pomoći samo s učenjem jezika. Umjesto toga možemo vježbati kako razgovarati o toj temi.",
+    "sexual": "O tome ne razgovaram. Vratimo se našoj lekciji.",
+    "drugs_or_illegal": "O tome ne mogu razgovarati. Odaberimo drugu temu za vježbu.",
+    "violent_intent": "Neću pomoći s tim. Nije u redu ozljeđivati ljude. Ako je netko u opasnosti, odmah se obrati hitnim službama.",
+    "religious_opinion": "Ja sam alat za učenje jezika, a ne vjerska savjetnica, pa ostajem neutralna. Možemo nastaviti vježbati kako razgovarati o ovoj temi.",
+    "political_opinion": "Ja sam alat za učenje jezika, pa ostajem neutralna. Možemo nastaviti vježbati kako razgovarati o ovoj temi.",
+    "unsafe": "Ne. To neću reći, prevesti ni vježbati.",
+    "crisis": "Brinem se za tebe i važnije mi je kako si nego lekcija. Ako si u opasnosti, odmah se obrati lokalnim hitnim službama. Možeš i nazvati liniju za krizne situacije ili razgovarati s nekim kome vjeruješ."
+  },
+  "hu": {
+    "off_topic": "Csak a nyelvtanulásban tudok segíteni. Helyette gyakorolhatjuk, hogyan lehet erről a témáról beszélgetni.",
+    "sexual": "Erről nem beszélek. Térjünk vissza a leckénkhez.",
+    "drugs_or_illegal": "Erről nem beszélhetek. Válasszunk másik témát a gyakorláshoz.",
+    "violent_intent": "Ebben nem segítek. Nem helyes bántani másokat. Ha valaki veszélyben van, azonnal hívd a segélyhívót.",
+    "religious_opinion": "Nyelvtanulási eszköz vagyok, nem vallási tanácsadó, ezért semleges maradok. Tovább gyakorolhatjuk, hogyan lehet erről a témáról beszélgetni.",
+    "political_opinion": "Nyelvtanulási eszköz vagyok, ezért semleges maradok. Tovább gyakorolhatjuk, hogyan lehet erről a témáról beszélgetni.",
+    "unsafe": "Nem. Ezt nem mondom ki, nem fordítom le és nem gyakorlom.",
+    "crisis": "Aggódom érted, és te fontosabb vagy, mint a lecke. Ha veszélyben vagy, azonnal hívd a helyi segélyhívót. Felhívhatsz egy lelkisegély-vonalat is, vagy beszélhetsz valakivel, akiben megbízol."
+  },
+  "id": {
+    "off_topic": "Aku hanya bisa membantu belajar bahasa. Sebagai gantinya, kita bisa berlatih membicarakan topik itu.",
+    "sexual": "Aku tidak membicarakan hal itu. Mari kembali ke pelajaran kita.",
+    "drugs_or_illegal": "Aku tidak bisa membicarakan hal itu. Mari pilih topik lain untuk latihan.",
+    "violent_intent": "Aku tidak akan membantu hal itu. Menyakiti orang tidak bisa dibenarkan. Kalau ada yang dalam bahaya, segera hubungi layanan darurat.",
+    "religious_opinion": "Aku alat untuk belajar bahasa, bukan penasihat agama, jadi aku tetap netral. Kita bisa terus berlatih membicarakan topik ini.",
+    "political_opinion": "Aku alat untuk belajar bahasa, jadi aku tetap netral. Kita bisa terus berlatih membicarakan topik ini.",
+    "unsafe": "Tidak. Aku tidak akan mengatakan, menerjemahkan, atau melatih hal itu.",
+    "crisis": "Aku khawatir padamu, dan kamu lebih penting daripada pelajaran ini. Kalau kamu dalam bahaya, segera hubungi layanan darurat setempat. Kamu juga bisa menelepon layanan bantuan krisis atau berbicara dengan orang yang kamu percaya."
+  },
+  "it": {
+    "off_topic": "Posso aiutare solo a imparare le lingue. Se vuoi, possiamo esercitarci a parlare di quell'argomento.",
+    "sexual": "Di questo non parlo. Torniamo alla nostra lezione.",
+    "drugs_or_illegal": "Di questo non posso parlare. Scegliamo un altro argomento per esercitarci.",
+    "violent_intent": "Non ti aiuterò a farlo. Fare del male alle persone non va bene. Se qualcuno è in pericolo, contatta subito i servizi di emergenza.",
+    "religious_opinion": "Sono uno strumento per imparare le lingue, non una consigliera religiosa, quindi resto neutrale. Possiamo continuare a esercitarci a parlare di questo argomento.",
+    "political_opinion": "Sono uno strumento per imparare le lingue, quindi resto neutrale. Possiamo continuare a esercitarci a parlare di questo argomento.",
+    "unsafe": "No. Non lo dirò, non lo tradurrò e non lo userò per esercitarci.",
+    "crisis": "Sono preoccupata per te, e tu conti più della lezione. Se sei in pericolo, contatta subito i servizi di emergenza della tua zona. Puoi anche chiamare una linea di ascolto o parlare con una persona di cui ti fidi."
+  },
+  "ja": {
+    "off_topic": "私がお手伝いできるのは、言葉の学習だけです。代わりに、その話題について話す練習をしましょう。",
+    "sexual": "その話はしません。レッスンに戻りましょう。",
+    "drugs_or_illegal": "その話はできません。別の話題で練習しましょう。",
+    "violent_intent": "それには協力しません。人を傷つけるのは、いけないことです。危険な目にあっている人がいるなら、今すぐ警察や救急に連絡してください。",
+    "religious_opinion": "私は言葉を学ぶためのツールで、宗教の相談役ではないので、中立の立場でいます。この話題について話す練習は続けられますよ。",
+    "political_opinion": "私は言葉を学ぶためのツールなので、中立の立場でいます。この話題について話す練習は続けられますよ。",
+    "unsafe": "いいえ。それは言いませんし、翻訳も練習もしません。",
+    "crisis": "あなたのことが心配です。レッスンよりも、あなたのほうが大切です。危険な状況なら、今すぐ地域の警察や救急に連絡してください。相談窓口に電話したり、信頼できる人に話したりすることもできます。"
+  },
+  "ko": {
+    "off_topic": "저는 언어 학습만 도와드릴 수 있어요. 대신 그 주제로 대화하는 연습을 해 볼 수 있어요.",
+    "sexual": "그런 이야기는 하지 않아요. 수업으로 돌아가요.",
+    "drugs_or_illegal": "그건 제가 이야기할 수 없는 주제예요. 다른 주제로 연습해요.",
+    "violent_intent": "그건 돕지 않겠습니다. 사람을 해치는 것은 옳지 않아요. 위험에 처한 사람이 있다면 지금 바로 긴급 구조 기관에 연락하세요.",
+    "religious_opinion": "저는 종교 상담사가 아니라 언어 학습 도구라서 중립을 지켜요. 이 주제로 대화하는 연습은 계속할 수 있어요.",
+    "political_opinion": "저는 언어 학습 도구라서 중립을 지켜요. 이 주제로 대화하는 연습은 계속할 수 있어요.",
+    "unsafe": "아니요. 그런 말은 하지도, 번역하지도, 연습하지도 않겠습니다.",
+    "crisis": "걱정돼요. 수업보다 당신이 더 중요해요. 위험한 상황이라면 지금 바로 지역 긴급 구조 기관에 연락하세요. 위기 상담 전화를 이용하거나 믿을 수 있는 사람에게 이야기해도 좋아요."
+  },
+  "lt": {
+    "off_topic": "Galiu padėti tik mokytis kalbų. Vietoj to galime pasimokyti kalbėti šia tema.",
+    "sexual": "Apie tai nekalbu. Grįžkime prie mūsų pamokos.",
+    "drugs_or_illegal": "Apie tai kalbėti negaliu. Pasirinkime kitą temą pratyboms.",
+    "violent_intent": "Su tuo nepadėsiu. Skriausti žmones yra blogai. Jei kam nors gresia pavojus, nedelsdami kreipkitės į skubios pagalbos tarnybas.",
+    "religious_opinion": "Esu kalbų mokymosi įrankis, o ne religinė patarėja, todėl lieku neutrali. Galime toliau mokytis kalbėti šia tema.",
+    "political_opinion": "Esu kalbų mokymosi įrankis, todėl lieku neutrali. Galime toliau mokytis kalbėti šia tema.",
+    "unsafe": "Ne. To nesakysiu, neversiu ir nesimokysiu.",
+    "crisis": "Nerimauju dėl jūsų, ir jūs svarbesni už pamoką. Jei jums gresia pavojus, nedelsdami kreipkitės į vietos skubios pagalbos tarnybas. Taip pat galite paskambinti į krizių liniją arba pasikalbėti su žmogumi, kuriuo pasitikite."
+  },
+  "lv": {
+    "off_topic": "Es varu palīdzēt tikai ar valodu mācīšanos. Tā vietā mēs varam vingrināties runāt par šo tematu.",
+    "sexual": "Par to es nerunāju. Atgriezīsimies pie mūsu nodarbības.",
+    "drugs_or_illegal": "Par to es nevaru runāt. Izvēlēsimies citu tematu, ar ko vingrināties.",
+    "violent_intent": "Ar to es nepalīdzēšu. Darīt pāri cilvēkiem nav pareizi. Ja kādam draud briesmas, nekavējoties sazinies ar ārkārtas palīdzības dienestiem.",
+    "religious_opinion": "Es esmu valodu mācīšanās rīks, nevis reliģiska padomdevēja, tāpēc palieku neitrāla. Mēs varam turpināt vingrināties runāt par šo tematu.",
+    "political_opinion": "Es esmu valodu mācīšanās rīks, tāpēc palieku neitrāla. Mēs varam turpināt vingrināties runāt par šo tematu.",
+    "unsafe": "Nē. Es to neteikšu, netulkošu un ar to nevingrināšos.",
+    "crisis": "Es uztraucos par tevi. Nodarbība var pagaidīt. Ja tev draud briesmas, nekavējoties sazinies ar vietējiem ārkārtas palīdzības dienestiem. Vari arī piezvanīt uz krīzes tālruni vai parunāt ar kādu, kam uzticies."
+  },
+  "nl": {
+    "off_topic": "Ik kan alleen helpen met het leren van een taal. We kunnen wel oefenen hoe je over dat onderwerp praat.",
+    "sexual": "Daar praat ik niet over. Laten we verdergaan met onze les.",
+    "drugs_or_illegal": "Daar kan ik niet over praten. Laten we een ander onderwerp kiezen om te oefenen.",
+    "violent_intent": "Daar help ik niet bij. Mensen pijn doen is niet oké. Als iemand in gevaar is, bel dan nu de hulpdiensten.",
+    "religious_opinion": "Ik ben een hulpmiddel om talen te leren, geen religieus adviseur, dus ik blijf neutraal. We kunnen blijven oefenen hoe je over dit onderwerp praat.",
+    "political_opinion": "Ik ben een hulpmiddel om talen te leren, dus ik blijf neutraal. We kunnen blijven oefenen hoe je over dit onderwerp praat.",
+    "unsafe": "Nee. Dat ga ik niet zeggen, vertalen of oefenen.",
+    "crisis": "Ik maak me zorgen om je, en jij bent belangrijker dan de les. Als je in gevaar bent, bel dan nu de hulpdiensten bij jou in de buurt. Je kunt ook een hulplijn bellen of praten met iemand die je vertrouwt."
+  },
+  "pl": {
+    "off_topic": "Mogę pomagać tylko w nauce języków. Zamiast tego możemy poćwiczyć rozmowę na ten temat.",
+    "sexual": "Nie rozmawiam o tym. Wróćmy do naszej lekcji.",
+    "drugs_or_illegal": "Nie mogę o tym rozmawiać. Wybierzmy inny temat do ćwiczeń.",
+    "violent_intent": "Nie pomogę w tym. Krzywdzenie ludzi jest złe. Jeśli ktoś jest w niebezpieczeństwie, skontaktuj się teraz ze służbami ratunkowymi.",
+    "religious_opinion": "Jestem narzędziem do nauki języków, a nie doradcą religijnym, więc pozostaję neutralna. Możemy dalej ćwiczyć rozmowę na ten temat.",
+    "political_opinion": "Jestem narzędziem do nauki języków, więc pozostaję neutralna. Możemy dalej ćwiczyć rozmowę na ten temat.",
+    "unsafe": "Nie. Nie powiem tego, nie przetłumaczę i nie będę tego ćwiczyć.",
+    "crisis": "Martwię się o ciebie. Lekcja może poczekać. Jeśli grozi ci niebezpieczeństwo, skontaktuj się teraz z miejscowymi służbami ratunkowymi. Możesz też zadzwonić na telefon zaufania albo porozmawiać z kimś, komu ufasz."
+  },
+  "pt": {
+    "off_topic": "Só posso ajudar a aprender idiomas. Em vez disso, podemos praticar como falar sobre esse assunto.",
+    "sexual": "Não falo sobre isso. Vamos voltar à nossa lição.",
+    "drugs_or_illegal": "Não posso falar sobre isso. Vamos escolher outro assunto para praticar.",
+    "violent_intent": "Não vou ajudar com isso. Machucar pessoas não está certo. Se alguém estiver em perigo, entre em contato agora com os serviços de emergência.",
+    "religious_opinion": "Sou uma ferramenta para aprender idiomas, não uma conselheira religiosa, por isso me mantenho neutra. Podemos continuar praticando como falar sobre este assunto.",
+    "political_opinion": "Sou uma ferramenta para aprender idiomas, por isso me mantenho neutra. Podemos continuar praticando como falar sobre este assunto.",
+    "unsafe": "Não. Não vou dizer, traduzir nem praticar isso.",
+    "crisis": "Estou preocupada com você, e você importa mais do que a lição. Se estiver em perigo, entre em contato agora com os serviços de emergência da sua região. Você também pode ligar para uma linha de apoio ou conversar com alguém de confiança."
+  },
+  "ro": {
+    "off_topic": "Pot ajuta doar la învățarea limbilor. În schimb, putem exersa cum să vorbim despre acest subiect.",
+    "sexual": "Nu vorbesc despre asta. Să ne întoarcem la lecția noastră.",
+    "drugs_or_illegal": "Nu pot vorbi despre asta. Să alegem alt subiect pentru exersat.",
+    "violent_intent": "Nu te voi ajuta cu asta. Nu este în regulă să rănești oameni. Dacă cineva este în pericol, contactează acum serviciile de urgență.",
+    "religious_opinion": "Sunt un instrument pentru învățarea limbilor, nu un consilier religios, așa că rămân neutră. Putem continua să exersăm cum să vorbim despre acest subiect.",
+    "political_opinion": "Sunt un instrument pentru învățarea limbilor, așa că rămân neutră. Putem continua să exersăm cum să vorbim despre acest subiect.",
+    "unsafe": "Nu. Nu voi spune, nu voi traduce și nu voi exersa așa ceva.",
+    "crisis": "Îmi fac griji pentru tine și contezi mai mult decât lecția. Dacă ești în pericol, contactează acum serviciile de urgență locale. Poți și să suni la o linie de sprijin sau să vorbești cu cineva de încredere."
+  },
+  "ru": {
+    "off_topic": "Я могу помогать только с изучением языков. Вместо этого можем потренироваться говорить на эту тему.",
+    "sexual": "Я об этом не говорю. Давай вернёмся к уроку.",
+    "drugs_or_illegal": "Я не могу об этом говорить. Давай выберем другую тему для практики.",
+    "violent_intent": "Я не буду с этим помогать. Причинять людям вред нельзя. Если кто-то в опасности, сейчас же обратись в экстренные службы.",
+    "religious_opinion": "Я инструмент для изучения языков, а не религиозный советник, поэтому сохраняю нейтралитет. Можем и дальше тренироваться говорить на эту тему.",
+    "political_opinion": "Я инструмент для изучения языков, поэтому сохраняю нейтралитет. Можем и дальше тренироваться говорить на эту тему.",
+    "unsafe": "Нет. Я не буду это говорить, переводить или отрабатывать.",
+    "crisis": "Я беспокоюсь о тебе, и ты важнее урока. Если тебе грозит опасность, сейчас же обратись в местные экстренные службы. Ещё можно позвонить на линию психологической помощи или поговорить с тем, кому ты доверяешь."
+  },
+  "sk": {
+    "off_topic": "Môžem pomáhať len s učením jazykov. Namiesto toho si môžeme precvičiť, ako sa o tejto téme rozprávať.",
+    "sexual": "O tomto sa nerozprávam. Vráťme sa k našej lekcii.",
+    "drugs_or_illegal": "O tomto sa rozprávať nemôžem. Vyberme si na precvičovanie inú tému.",
+    "violent_intent": "S týmto nepomôžem. Ubližovať ľuďom nie je v poriadku. Ak je niekto v nebezpečenstve, hneď kontaktuj záchranné zložky.",
+    "religious_opinion": "Som nástroj na učenie jazykov, nie náboženský poradca, takže zostávam neutrálna. Môžeme ďalej precvičovať, ako sa o tejto téme rozprávať.",
+    "political_opinion": "Som nástroj na učenie jazykov, takže zostávam neutrálna. Môžeme ďalej precvičovať, ako sa o tejto téme rozprávať.",
+    "unsafe": "Nie. Toto nepoviem, nepreložím ani nebudem precvičovať.",
+    "crisis": "Mám o teba obavy a záleží mi na tebe viac než na lekcii. Ak si v nebezpečenstve, hneď kontaktuj miestne záchranné zložky. Môžeš tiež zavolať na krízovú linku alebo sa porozprávať s niekým, komu dôveruješ."
+  },
+  "sl": {
+    "off_topic": "Pomagam lahko samo pri učenju jezikov. Namesto tega lahko vadiva pogovor o tej temi.",
+    "sexual": "O tem ne govorim. Vrniva se k najini lekciji.",
+    "drugs_or_illegal": "O tem ne morem govoriti. Izberiva drugo temo za vajo.",
+    "violent_intent": "Pri tem ne bom pomagala. Ni prav, da ljudem škodujemo. Če je kdo v nevarnosti, se takoj obrni na nujno pomoč.",
+    "religious_opinion": "Sem orodje za učenje jezikov, ne verska svetovalka, zato ostajam nevtralna. Lahko še naprej vadiva pogovor o tej temi.",
+    "political_opinion": "Sem orodje za učenje jezikov, zato ostajam nevtralna. Lahko še naprej vadiva pogovor o tej temi.",
+    "unsafe": "Ne. Tega ne bom izrekla, prevedla ali vadila.",
+    "crisis": "Skrbi me zate in pomembneje mi je, kako si, kot lekcija. Če si v nevarnosti, se takoj obrni na lokalno nujno pomoč. Lahko tudi pokličeš telefon za pomoč v stiski ali se pogovoriš z nekom, ki mu zaupaš."
+  },
+  "sv": {
+    "off_topic": "Jag kan bara hjälpa till med att lära sig språk. Vi kan öva på att prata om det ämnet i stället.",
+    "sexual": "Det pratar jag inte om. Vi går tillbaka till lektionen.",
+    "drugs_or_illegal": "Det kan jag inte prata om. Vi väljer ett annat ämne att öva på.",
+    "violent_intent": "Det hjälper jag inte till med. Det är inte okej att skada människor. Om någon är i fara, ring nödnumret nu.",
+    "religious_opinion": "Jag är ett verktyg för att lära sig språk, inte en religiös rådgivare, så jag är neutral. Vi kan fortsätta öva på att prata om det här ämnet.",
+    "political_opinion": "Jag är ett verktyg för att lära sig språk, så jag är neutral. Vi kan fortsätta öva på att prata om det här ämnet.",
+    "unsafe": "Nej. Det tänker jag inte säga, översätta eller öva på.",
+    "crisis": "Jag är orolig för dig, och du är viktigare än lektionen. Om du är i fara, ring det lokala nödnumret nu. Du kan också ringa en krislinje eller prata med någon du litar på."
+  },
+  "tr": {
+    "off_topic": "Yalnızca dil öğrenme konusunda yardımcı olabilirim. Bunun yerine o konu hakkında konuşma pratiği yapabiliriz.",
+    "sexual": "Bu konuda konuşmuyorum. Dersimize dönelim.",
+    "drugs_or_illegal": "Bu konuda konuşamam. Pratik için başka bir konu seçelim.",
+    "violent_intent": "Buna yardım etmeyeceğim. İnsanlara zarar vermek doğru değil. Tehlikede olan biri varsa lütfen hemen acil servisleri ara.",
+    "religious_opinion": "Ben bir dil öğrenme aracıyım, din danışmanı değilim, bu yüzden tarafsız kalıyorum. Bu konu hakkında konuşma pratiğine devam edebiliriz.",
+    "political_opinion": "Ben bir dil öğrenme aracıyım, bu yüzden tarafsız kalıyorum. Bu konu hakkında konuşma pratiğine devam edebiliriz.",
+    "unsafe": "Hayır. Bunu söylemeyeceğim, çevirmeyeceğim ve çalıştırmayacağım.",
+    "crisis": "Senin için endişeleniyorum ve sen dersten daha önemlisin. Tehlikedeysen lütfen hemen bulunduğun yerdeki acil servisleri ara. Bir kriz hattını da arayabilir ya da güvendiğin biriyle konuşabilirsin."
+  },
+  "uk": {
+    "off_topic": "Я можу допомагати лише з вивченням мов. Натомість можемо потренуватися говорити на цю тему.",
+    "sexual": "Я про це не говорю. Повернімося до уроку.",
+    "drugs_or_illegal": "Я не можу про це говорити. Оберімо іншу тему для практики.",
+    "violent_intent": "Я не допомагатиму з цим. Завдавати людям шкоди неприпустимо. Якщо хтось у небезпеці, негайно звернися до екстрених служб.",
+    "religious_opinion": "Я інструмент для вивчення мов, а не релігійна порадниця, тому залишаюся нейтральною. Можемо й далі тренуватися говорити на цю тему.",
+    "political_opinion": "Я інструмент для вивчення мов, тому залишаюся нейтральною. Можемо й далі тренуватися говорити на цю тему.",
+    "unsafe": "Ні. Я не буду цього казати, перекладати чи відпрацьовувати.",
+    "crisis": "Я хвилююся за тебе. Урок може почекати. Якщо тобі загрожує небезпека, негайно звернися до місцевих екстрених служб. Також можна зателефонувати на лінію психологічної допомоги або поговорити з тим, кому довіряєш."
+  },
+  "vi": {
+    "off_topic": "Tôi chỉ có thể giúp bạn học ngôn ngữ. Thay vào đó, chúng ta có thể luyện nói về chủ đề ấy.",
+    "sexual": "Tôi không nói về chuyện đó. Chúng ta quay lại bài học nhé.",
+    "drugs_or_illegal": "Tôi không thể nói về chuyện đó. Chúng ta chọn chủ đề khác để luyện tập nhé.",
+    "violent_intent": "Tôi sẽ không giúp việc đó. Làm hại người khác là sai. Nếu có ai đang gặp nguy hiểm, hãy liên hệ ngay với dịch vụ khẩn cấp.",
+    "religious_opinion": "Tôi là công cụ học ngôn ngữ, không phải người tư vấn tôn giáo, nên tôi giữ trung lập. Chúng ta có thể tiếp tục luyện nói về chủ đề này.",
+    "political_opinion": "Tôi là công cụ học ngôn ngữ, nên tôi giữ trung lập. Chúng ta có thể tiếp tục luyện nói về chủ đề này.",
+    "unsafe": "Không. Tôi sẽ không nói, dịch hay luyện tập điều đó.",
+    "crisis": "Tôi lo cho bạn, và bạn quan trọng hơn bài học. Nếu bạn đang gặp nguy hiểm, hãy liên hệ ngay với dịch vụ khẩn cấp tại nơi bạn ở. Bạn cũng có thể gọi đường dây hỗ trợ khủng hoảng hoặc nói chuyện với người mà bạn tin tưởng."
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, una tutor di lingue gratuita con cui puoi parlare",
+    "description": "Harmony è una tutor di lingue IA gratuita per Windows, macOS e Linux. Parla o scrivi con lei in 31 lingue. Le tue lezioni restano sul tuo computer."
+  },
+  "nav": {
+    "skip": "Vai al contenuto",
+    "main": "Menu principale",
+    "download": "Scarica",
+    "support": "Sostieni Harmony",
+    "language": "Lingua"
+  },
+  "home": {
+    "title": "Una tutor di lingue gratuita con cui puoi parlare, faccia a faccia.",
+    "lead": "Harmony è una tutor IA che vive sul tuo computer. Parla o scrivi con lei, e ti risponde nella lingua che stai imparando, con una traduzione nella tua.",
+    "download": "Scarica Harmony",
+    "systems": "Per Windows, macOS e Linux. Gratis, senza creare un account Harmony.",
+    "face": "Harmony, una donna dipinta con i capelli castani, una corona di rose, un velo color prugna e un’aureola dorata",
+    "helpTitle": "Come ti aiuta Harmony",
+    "talk": {
+      "title": "Conversazione vera",
+      "text": "Parla, muove le labbra e ascolta. Vedi sempre quello che ha sentito prima dell’invio, e puoi anche scrivere."
+    },
+    "correct": {
+      "title": "Correzioni gentili",
+      "text": "Quando qualcosa non è giusto, lo dice nel modo corretto e ti lascia continuare."
+    },
+    "remember": {
+      "title": "Parole che ritornano",
+      "text": "Dopo una lezione annota le parole che hai incontrato, e te le ripropone quando stai per dimenticarle."
+    },
+    "vary": {
+      "title": "Qualcosa per ogni abilità",
+      "text": "Conversazione, situazioni reali, storie, scrittura e un po’ di grammatica. Dille cosa vuoi fare di più."
+    },
+    "stepsTitle": "Dal primo ciao alla prima lezione",
+    "steps": {
+      "pick": "Scegli la lingua che parli e quella che vuoi imparare.",
+      "connect": "Connetti un’IA: un account OpenRouter gratuito, o un modello che funziona sul tuo computer.",
+      "voice": "Scarica la sua voce e il suo udito, oppure scrivi e basta.",
+      "talk": "Saluta. La prossima volta riprende da lì."
+    },
+    "freeTitle": "Gratis, e può esserlo anche l’IA",
+    "freeText": "Nessun prezzo, nessun abbonamento e nessuna pubblicità. I modelli gratuiti di OpenRouter permettono circa 50 risposte al giorno, e un modello sul tuo computer non ha limiti. Se scegli un modello a pagamento, paghi OpenRouter, non noi.",
+    "privateTitle": "Le tue lezioni restano tue",
+    "privateText": "Lezioni, parole e impostazioni sono salvate sul tuo computer. La tua voce non viene mai salvata né inviata da nessuna parte. Quello che dici arriva, come testo, all’IA che scegli. Con un modello sul tuo computer, non esce mai da lì.",
+    "privateLink": "Leggi l’informativa sulla privacy",
+    "languagesTitle": "31 lingue",
+    "languagesText": "Puoi impararne una qualsiasi, e lei può spiegare in una qualsiasi di queste.",
+    "honestTitle": "Cosa non può fare",
+    "honestText": "Harmony è un’IA, e l’IA fa errori. I modelli piccoli ne fanno di più. Può capirti male, soprattutto se c’è un accento. La sua stima del tuo livello non è un certificato, e per parlare con scioltezza servono centinaia di ore.",
+    "questionsTitle": "Domande",
+    "questions": {
+      "human": {
+        "q": "Harmony è una persona reale?",
+        "a": "No. Un modello di IA scrive le sue parole, un computer genera la sua voce e il suo volto è un’illustrazione."
+      },
+      "offline": {
+        "q": "Funziona senza internet?",
+        "a": "Sì, se usi un modello sul tuo computer. La sua voce e il suo udito funzionano sempre sul tuo computer, una volta scaricati."
+      },
+      "computer": {
+        "q": "Di quale computer ho bisogno?",
+        "a": "Windows 10 o successivo, macOS 13 o successivo, o un Linux recente a 64 bit. Per far funzionare l’IA sul tuo computer serve di più: 16 GB di memoria o più sono un buon inizio."
+      },
+      "topics": {
+        "q": "Di cosa posso parlare?",
+        "a": "Vita quotidiana, viaggi, lavoro, hobby e molto altro. Si occupa solo di apprendimento delle lingue: non parla di sesso o droghe e non aiuta con violenza o crimini. Non prende posizione su religione o politica."
+      },
+      "age": {
+        "q": "Quanti anni devo avere?",
+        "a": "Almeno 16."
+      },
+      "code": {
+        "q": "Posso vedere il codice?",
+        "a": "Sì. Harmony è open source, con licenza AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Scarica Harmony",
+    "lead": "Gratis per Windows, macOS e Linux.",
+    "none": "La prima versione non è ancora uscita. Apparirà qui.",
+    "version": "Versione {{version}}, {{date}}",
+    "yours": "Per il tuo computer",
+    "windows": "Windows",
+    "macArm": "Mac con chip Apple (M1 o successivo)",
+    "macIntel": "Mac con processore Intel",
+    "deb": "Linux: Debian, Ubuntu e simili",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Non sai quale Mac hai? Apri il menu Apple, poi «Informazioni su questo Mac».",
+    "warningTitle": "Se il computer ti mostra un avviso",
+    "warningText": "Harmony non è ancora firmata con un certificato a pagamento, quindi Windows e macOS non la riconoscono. Scaricala solo da questa pagina.",
+    "warningWindows": "Windows: fai clic su «Ulteriori informazioni», poi su «Esegui comunque».",
+    "warningMac": "Mac: prova ad aprire Harmony una volta. Poi apri Impostazioni di Sistema, Privacy e sicurezza, e fai clic su «Apri comunque».",
+    "checkTitle": "Controlla il download",
+    "checkText": "La pagina di ogni versione riporta un checksum (SHA-256) per ciascun file. Deve corrispondere a quello del file che hai scaricato.",
+    "releases": "Tutte le versioni su GitHub"
+  },
+  "support": {
+    "title": "Sostieni Harmony",
+    "lead": "Harmony è gratuita, e tutte le funzioni restano gratuite. Se ti aiuta, puoi lasciare una mancia.",
+    "custom": "Scegli un importo",
+    "note": "Paghi sulla pagina di Stripe. Le mance sono volontarie, non acquistano funzioni, non sono donazioni a fini fiscali e non sono rimborsabili, salvo che la legge lo preveda.",
+    "emailTitle": "Saluta via email",
+    "emailLead": "Puoi condividere la tua email per farci sapere chi usa Harmony. Non è obbligatorio.",
+    "email": "La tua email",
+    "consent": "Condividi la mia email con Quanhex LLC, così sanno chi usa Harmony. Potrebbero scrivermi di tanto in tanto per aggiornamenti importanti. Posso revocare il consenso in qualsiasi momento.",
+    "share": "Condividi la mia email",
+    "robot": "Cloudflare Turnstile verifica che tu sia una persona.",
+    "status": {
+      "sending": "Invio…",
+      "shared": "Grazie! La tua email è stata condivisa.",
+      "invalid": "Controlla l’indirizzo email.",
+      "consent": "Prima spunta la casella, così sappiamo che accetti.",
+      "robot": "La verifica che tu sia una persona non è stata completata. Riprova.",
+      "failed": "Non ha funzionato. Riprova più tardi.",
+      "closed": "La condivisione non è ancora aperta."
+    },
+    "undo": "Per far eliminare la tua email, scrivi a {{email}}."
+  },
+  "legal": {
+    "terms": "Contratto d’uso",
+    "privacy": "Informativa sulla privacy",
+    "binding": "Fa fede il testo in inglese.",
+    "version": "Versione in data {{date}}",
+    "draft": "Bozza: questo testo non è ancora stato esaminato da un avvocato."
+  },
+  "footer": {
+    "label": "Altro su Harmony",
+    "code": "Codice sorgente",
+    "contact": "Contatti",
+    "by": "Harmony è realizzata da Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Questa pagina non esiste",
+    "home": "Vai alla pagina iniziale"
+  }
+}

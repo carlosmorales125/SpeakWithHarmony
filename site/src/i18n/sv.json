@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, en gratis språklärare som du kan prata med",
+    "description": "Harmony är en gratis AI-språklärare för Windows, macOS och Linux. Prata eller skriv med henne på 31 språk. Dina lektioner stannar på din dator."
+  },
+  "nav": {
+    "skip": "Hoppa till innehållet",
+    "main": "Huvudmeny",
+    "download": "Ladda ner",
+    "support": "Stöd Harmony",
+    "language": "Språk"
+  },
+  "home": {
+    "title": "En gratis språklärare som du kan prata med, ansikte mot ansikte.",
+    "lead": "Harmony är en AI-språklärare som bor på din dator. Prata eller skriv med henne, så svarar hon på språket du lär dig, med en översättning till ditt.",
+    "download": "Ladda ner Harmony",
+    "systems": "För Windows, macOS och Linux. Gratis och utan konto hos Harmony.",
+    "face": "Harmony, en målad kvinna med brunt hår, en krans av rosor, plommonfärgad slöja och gyllene gloria",
+    "helpTitle": "Så hjälper Harmony dig",
+    "talk": {
+      "title": "Riktiga samtal",
+      "text": "Hon pratar, läpparna rör sig och hon lyssnar. Du ser alltid vad hon hörde innan det skickas, och du kan skriva i stället."
+    },
+    "correct": {
+      "title": "Varsamma rättelser",
+      "text": "När något inte stämmer säger hon det på rätt sätt och låter dig fortsätta."
+    },
+    "remember": {
+      "title": "Ord som kommer tillbaka",
+      "text": "Efter en lektion antecknar hon orden du har mött och tar upp dem igen när du är på väg att glömma dem."
+    },
+    "vary": {
+      "title": "Något för varje färdighet",
+      "text": "Samtal, situationer ur vardagen, berättelser, skrivande och lite grammatik. Berätta för henne vad du vill ha mer av."
+    },
+    "stepsTitle": "Från hej till din första lektion",
+    "steps": {
+      "pick": "Välj språket du talar och språket du vill lära dig.",
+      "connect": "Anslut en AI: ett gratis OpenRouter-konto eller en modell som körs på din dator.",
+      "voice": "Ladda ner hennes röst och hörsel, eller skriv bara.",
+      "talk": "Säg hej. Nästa gång fortsätter hon där ni slutade."
+    },
+    "freeTitle": "Gratis, och AI:n kan också vara det",
+    "freeText": "Ingen kostnad, ingen prenumeration och ingen reklam. OpenRouters gratismodeller ger ungefär 50 svar om dagen, och en modell på din egen dator har ingen gräns. Om du väljer en betalmodell betalar du OpenRouter, inte oss.",
+    "privateTitle": "Dina lektioner förblir dina",
+    "privateText": "Lektioner, ord och inställningar sparas på din dator. Din röst sparas aldrig och skickas aldrig någonstans. Det du säger går som text till den AI du väljer. Med en modell på din egen dator lämnar det aldrig datorn.",
+    "privateLink": "Läs integritetspolicyn",
+    "languagesTitle": "31 språk",
+    "languagesText": "Du kan lära dig vilket som helst av dem, och hon kan förklara på vilket som helst av dem.",
+    "honestTitle": "Vad hon inte kan",
+    "honestText": "Harmony är en AI, och AI gör misstag. Små modeller gör fler. Hon kan höra fel, särskilt om man har en brytning. Hennes uppskattning av din nivå är inget intyg, och det tar hundratals timmar att lära sig tala flytande.",
+    "questionsTitle": "Frågor",
+    "questions": {
+      "human": {
+        "q": "Är Harmony en riktig människa?",
+        "a": "Nej. En AI-modell skriver hennes ord, en dator skapar hennes röst och hennes ansikte är ett konstverk."
+      },
+      "offline": {
+        "q": "Fungerar hon utan internet?",
+        "a": "Ja, om du använder en modell på din egen dator. Hennes röst och hörsel fungerar alltid på din dator när de väl är nedladdade."
+      },
+      "computer": {
+        "q": "Vilken dator behöver jag?",
+        "a": "Windows 10 eller senare, macOS 13 eller senare eller en ny 64-bitars Linux. Att köra AI:n på din egen dator kräver mer: 16 GB minne eller mer är en bra början."
+      },
+      "topics": {
+        "q": "Vad kan jag prata om?",
+        "a": "Vardagen, resor, jobb, hobbyer och mycket mer. Hon håller sig till språkinlärning, pratar inte om sex eller droger och hjälper inte till med våld eller brott. Hon tar inte ställning i religion eller politik."
+      },
+      "age": {
+        "q": "Hur gammal måste jag vara?",
+        "a": "Minst 16 år."
+      },
+      "code": {
+        "q": "Kan jag se koden?",
+        "a": "Ja. Harmony har öppen källkod, under licensen AGPL-3.0."
+      }
+    }
+  },
+  "download": {
+    "title": "Ladda ner Harmony",
+    "lead": "Gratis för Windows, macOS och Linux.",
+    "none": "Den första versionen är inte ute än. Den kommer att finnas här.",
+    "version": "Version {{version}} från {{date}}",
+    "yours": "För din dator",
+    "windows": "Windows",
+    "macArm": "Mac med Apple-chip (M1 eller senare)",
+    "macIntel": "Mac med Intel-processor",
+    "deb": "Linux: Debian, Ubuntu och liknande",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Osäker på vilken Mac du har? Öppna Apple-menyn och välj ”Om den här datorn”.",
+    "warningTitle": "Om datorn varnar dig",
+    "warningText": "Harmony är inte signerad med ett betalt certifikat än, så Windows och macOS känner inte igen henne. Ladda bara ner henne från den här sidan.",
+    "warningWindows": "Windows: klicka på ”Mer information” och sedan på ”Kör ändå”.",
+    "warningMac": "Mac: försök öppna Harmony en gång. Öppna sedan Systeminställningar, ”Integritet och säkerhet”, och klicka på ”Öppna ändå”.",
+    "checkTitle": "Kontrollera nedladdningen",
+    "checkText": "På versionens sida finns en kontrollsumma (SHA-256) för varje fil. Den måste stämma med filen du laddade ner.",
+    "releases": "Alla versioner på GitHub"
+  },
+  "support": {
+    "title": "Stöd Harmony",
+    "lead": "Harmony är gratis, och alla funktioner förblir gratis. Om hon hjälper dig kan du ge dricks.",
+    "custom": "Välj ett belopp",
+    "note": "Du betalar på Stripes sida. Dricks är frivillig, ger inga extra funktioner, räknas inte som en gåva skattemässigt och kan inte återbetalas om inte lagen kräver det.",
+    "emailTitle": "Säg hej via e-post",
+    "emailLead": "Du kan dela din e-postadress så att vi vet vilka som använder Harmony. Du måste inte.",
+    "email": "Din e-postadress",
+    "consent": "Jag delar min e-postadress med Quanhex LLC, så att företaget vet vilka som använder Harmony. Det kan ibland mejla mig om viktiga uppdateringar. Jag kan avregistrera mig när som helst.",
+    "share": "Dela min e-postadress",
+    "robot": "Cloudflare Turnstile kontrollerar att du är en människa.",
+    "status": {
+      "sending": "Skickar…",
+      "shared": "Tack! Din e-postadress har delats.",
+      "invalid": "Kontrollera e-postadressen.",
+      "consent": "Kryssa i rutan först, så att vi vet att du samtycker.",
+      "robot": "Kontrollen av att du är en människa blev inte klar. Försök igen.",
+      "failed": "Det gick inte. Försök igen senare.",
+      "closed": "Det går inte att dela än."
+    },
+    "undo": "Skriv till {{email}} om du vill få din e-postadress raderad."
+  },
+  "legal": {
+    "terms": "Användaravtal",
+    "privacy": "Integritetspolicy",
+    "binding": "Det är den engelska texten som gäller.",
+    "version": "Version från {{date}}",
+    "draft": "Utkast: texten har inte granskats av en jurist än."
+  },
+  "footer": {
+    "label": "Mer om Harmony",
+    "code": "Källkod",
+    "contact": "Kontakt",
+    "by": "Harmony görs av Quanhex LLC."
+  },
+  "notFound": {
+    "title": "Den här sidan finns inte",
+    "home": "Gå till startsidan"
+  }
+}

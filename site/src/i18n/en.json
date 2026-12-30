@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "{{page}} · Harmony",
+    "home": "Harmony, a free language tutor you can talk to",
+    "description": "Harmony is a free AI language tutor for Windows, macOS and Linux. Talk or type with her in 31 languages. Your lessons stay on your computer."
+  },
+  "nav": {
+    "skip": "Skip to the content",
+    "main": "Main menu",
+    "download": "Download",
+    "support": "Support Harmony",
+    "language": "Language"
+  },
+  "home": {
+    "title": "A free language tutor you can talk to, face to face.",
+    "lead": "Harmony is an AI tutor who lives on your computer. Talk or type with her, and she answers in the language you’re learning, with a translation in yours.",
+    "download": "Download Harmony",
+    "systems": "For Windows, macOS and Linux. Free, with no account at Harmony.",
+    "face": "Harmony, a painted woman with brown hair, a crown of roses, a plum veil and a gold halo",
+    "helpTitle": "How Harmony helps",
+    "talk": {
+      "title": "Real conversation",
+      "text": "She speaks, her lips move, and she listens. You always see what she heard before it’s sent, and you can type instead."
+    },
+    "correct": {
+      "title": "Gentle corrections",
+      "text": "When something isn’t right, she says it the right way and lets you go on."
+    },
+    "remember": {
+      "title": "Words that come back",
+      "text": "After a lesson she notes the words you met, and brings them back when you’re about to forget them."
+    },
+    "vary": {
+      "title": "Something for every skill",
+      "text": "Conversation, scenes from real life, stories, writing and a little grammar. Tell her what you’d like more of."
+    },
+    "stepsTitle": "From hello to your first lesson",
+    "steps": {
+      "pick": "Choose the language you speak and the one you want to learn.",
+      "connect": "Connect an AI: a free OpenRouter account, or a model that runs on your computer.",
+      "voice": "Download her voice and hearing, or just type.",
+      "talk": "Say hello. Next time, she picks up where you left off."
+    },
+    "freeTitle": "Free, and the AI can be free too",
+    "freeText": "No price, no subscription and no ads. OpenRouter’s free models allow about 50 replies a day, and a model on your own computer has no limit. If you choose a paid model, you pay OpenRouter, not us.",
+    "privateTitle": "Your lessons stay yours",
+    "privateText": "Lessons, words and settings are saved on your computer. Your voice is never saved or sent anywhere. What you say goes, as text, to the AI you choose. With a model on your own computer, it never leaves it.",
+    "privateLink": "Read the privacy policy",
+    "languagesTitle": "31 languages",
+    "languagesText": "You can learn any of them, and she can explain in any of them.",
+    "honestTitle": "What she can’t do",
+    "honestText": "Harmony is an AI, and AI makes mistakes. Small models make more of them. She can mishear you, above all with an accent. Her estimate of your level isn’t a certificate, and becoming fluent takes hundreds of hours.",
+    "questionsTitle": "Questions",
+    "questions": {
+      "human": {
+        "q": "Is Harmony a real person?",
+        "a": "No. An AI model writes her words, a computer makes her voice, and her face is artwork."
+      },
+      "offline": {
+        "q": "Does she work without the internet?",
+        "a": "Yes, if you use a model on your own computer. Her voice and hearing always work on your computer once they’re downloaded."
+      },
+      "computer": {
+        "q": "What computer do I need?",
+        "a": "Windows 10 or later, macOS 13 or later, or a recent 64-bit Linux. Running the AI on your own computer needs more: 16 GB of memory or more is a good start."
+      },
+      "topics": {
+        "q": "What can I talk about?",
+        "a": "Everyday life, travel, work, hobbies and much more. She stays with language learning, and doesn’t discuss sex or drugs or help with violence or crime. She takes no side in religion or politics."
+      },
+      "age": {
+        "q": "How old must I be?",
+        "a": "At least 16."
+      },
+      "code": {
+        "q": "Can I see the code?",
+        "a": "Yes. Harmony is open source, under the AGPL-3.0 license."
+      }
+    }
+  },
+  "download": {
+    "title": "Download Harmony",
+    "lead": "Free for Windows, macOS and Linux.",
+    "none": "The first version isn’t out yet. It will appear here.",
+    "version": "Version {{version}}, {{date}}",
+    "yours": "For your computer",
+    "windows": "Windows",
+    "macArm": "Mac with Apple silicon (M1 or later)",
+    "macIntel": "Mac with an Intel processor",
+    "deb": "Linux: Debian, Ubuntu and similar",
+    "appImage": "Linux: AppImage",
+    "whichMac": "Not sure which Mac you have? Open the Apple menu, then About This Mac.",
+    "warningTitle": "If your computer warns you",
+    "warningText": "Harmony isn’t signed with a paid certificate yet, so Windows and macOS don’t recognize her. Only download her from this page.",
+    "warningWindows": "Windows: click “More info”, then “Run anyway”.",
+    "warningMac": "Mac: try to open Harmony once. Then open System Settings, Privacy & Security, and click “Open Anyway”.",
+    "checkTitle": "Check your download",
+    "checkText": "The release page lists a checksum (SHA-256) for each file. It must match the file you downloaded.",
+    "releases": "All versions on GitHub"
+  },
+  "support": {
+    "title": "Support Harmony",
+    "lead": "Harmony is free, and every feature stays free. If she helps you, you can leave a tip.",
+    "custom": "Choose an amount",
+    "note": "You pay on Stripe’s page. Tips are voluntary, buy no features, aren’t donations for tax purposes, and can’t be refunded unless the law says so.",
+    "emailTitle": "Say hello by email",
+    "emailLead": "You can share your email so we know who uses Harmony. You don’t need to.",
+    "email": "Your email",
+    "consent": "Share my email with Quanhex LLC, so they know who’s using Harmony. They may occasionally email me about important updates. I can opt out anytime.",
+    "share": "Share my email",
+    "robot": "Cloudflare Turnstile checks that you’re a person.",
+    "status": {
+      "sending": "Sending…",
+      "shared": "Thank you! Your email was shared.",
+      "invalid": "Check the email address.",
+      "consent": "Tick the box first, so we know you agree.",
+      "robot": "The check that you’re a person didn’t finish. Try again.",
+      "failed": "That didn’t work. Try again later.",
+      "closed": "Sharing isn’t open yet."
+    },
+    "undo": "To have your email deleted, write to {{email}}."
+  },
+  "legal": {
+    "terms": "User Agreement",
+    "privacy": "Privacy Policy",
+    "binding": "The English text is the one that counts.",
+    "version": "Version of {{date}}",
+    "draft": "Draft: a lawyer hasn’t reviewed this text yet."
+  },
+  "footer": {
+    "label": "More about Harmony",
+    "code": "Source code",
+    "contact": "Contact",
+    "by": "Harmony is made by Quanhex LLC."
+  },
+  "notFound": {
+    "title": "This page doesn’t exist",
+    "home": "Go to the home page"
+  }
+}
