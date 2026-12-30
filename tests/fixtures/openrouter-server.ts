@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { createServer, type IncomingMessage } from 'node:http';
+import { createServer, request as forward, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 
@@ -16,7 +16,10 @@ async function readJson(request: IncomingMessage): Promise<Record<string, string
 }
 
 /** A small stand-in for openrouter.ai, with the replies described in its public API reference. */
-export async function startOpenRouterStub() {
+export async function startOpenRouterStub(
+  /** Where chat requests go: a stand-in that can answer them. */
+  chats?: string,
+) {
   const codes = new Map<string, string>();
   const requests: string[] = [];
   const state = {
@@ -61,6 +64,15 @@ export async function startOpenRouterStub() {
   }
 
   const server = createServer((request, response) => {
+    if (chats && request.url === '/api/v1/chat/completions') {
+      const options = { method: 'POST', headers: request.headers };
+      const onward = forward(chats + request.url, options, (answer) => {
+        response.writeHead(answer.statusCode!, answer.headers);
+        answer.pipe(response);
+      });
+      request.pipe(onward);
+      return;
+    }
     void reply(request).then(([status, body]) => {
       response.writeHead(status, { 'content-type': 'application/json', connection: 'close' });
       response.end(JSON.stringify(body));

@@ -39,6 +39,13 @@ class FakeProcess implements WorkerProcess {
         emits: workerEvents,
         hears: {},
         handlers: {
+          'tutor:ask': () => ({
+            label: null,
+            mood: null,
+            problem: 'unknown' as const,
+            usage: null,
+          }),
+          'tutor:stop': () => {},
           ping: () => ({ pid: 1 }),
           'secrets:set': (secrets) => {
             this.secrets.push(secrets);

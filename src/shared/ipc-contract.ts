@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { lessonSchema, messageSchema, turnSchema } from './conversation';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
 import {
@@ -60,7 +61,22 @@ export const ipcContract = {
     }),
     output: z.enum(['ok', 'invalid', 'needs_https']),
   },
+  /** The last lesson in the chosen languages. Null until both are chosen. */
+  'conversation:open': { input: z.void(), output: lessonSchema.nullable() },
+  'conversation:new': { input: z.void(), output: lessonSchema.nullable() },
+  /** Returns once the message is saved. Her answer comes as `conversation:turn` events. */
+  'conversation:send': { input: messageSchema, output: turnSchema },
+  'conversation:retry': { input: z.void(), output: turnSchema },
+  'conversation:stop': { input: z.void(), output: z.void() },
 };
+
+/** What main tells the window. */
+export const ipcEvents = {
+  /** A turn as it is now. Sent for every line, and once more when she is done. */
+  'conversation:turn': turnSchema,
+};
+export type IpcEvent = keyof typeof ipcEvents;
+export type IpcPayload<E extends IpcEvent> = z.infer<(typeof ipcEvents)[E]>;
 export type IpcChannel = keyof typeof ipcContract;
 export type IpcInput<C extends IpcChannel> = z.infer<(typeof ipcContract)[C]['input']>;
 export type IpcOutput<C extends IpcChannel> = z.infer<(typeof ipcContract)[C]['output']>;

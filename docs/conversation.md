@@ -1,6 +1,6 @@
 # Milestone 2: typed conversation
 
-Status: approved by Carlos on 2026-12-29. Steps 1 and 2 are built, the rest is not.
+Status: approved by Carlos on 2026-12-29. Steps 1 to 3 are built, the rest is not.
 
 **Goal:** someone picks the language they speak and the one they want to learn, connects an AI and types with Harmony. Her replies arrive line by line with translations, and her lips and mood follow. After closing and reopening the app, the lesson continues.
 
@@ -26,6 +26,15 @@ Status: approved by Carlos on 2026-12-29. Steps 1 and 2 are built, the rest is n
 6. The lines are saved with the turn. Stop, a crash or a lost connection keeps the learner's message, so they can try again.
 
 The model judges the learner's level from the chat. Words due for review come with milestone 4.
+
+Until step 4 brings the prepared lines, the seven other labels show nothing.
+
+Where it is: `src/main/harness/` runs in the worker (prompt, model calls, `answer.ts` reads the reply while it arrives). `conversation-service.ts` and `lesson-store.ts` in `src/main/services/` keep the lesson and save it. To change her instructions, add a new prompt file with the next version.
+
+- Up to 24 earlier turns are sent, fewer when the model has little room. Turns she never answered are left out.
+- A line is dropped if it isn't in one of the two languages, is over 600 characters or is damaged.
+- A turn counts as interrupted from the moment it is saved until her answer ends, so a crash needs no repair.
+- If the saved lessons can't be opened, the lesson works but lasts only until the app closes.
 
 ## First open: two questions
 

@@ -1,14 +1,17 @@
 import { join } from 'node:path';
 import { totalmem } from 'node:os';
 import { app, BrowserWindow, dialog, ipcMain, net, shell } from 'electron';
-import { EXTERNAL_LINKS } from '@shared/ipc-contract';
+import { EXTERNAL_LINKS, ipcEvents, type IpcEvent, type IpcPayload } from '@shared/ipc-contract';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
+import { openDatabase } from './db';
 import { looksEncrypted } from './db/encryption';
 import { createIpcRegistrar } from './ipc/register';
 import { isAppUrl, isSafeExternalUrl } from './security';
 import { callbackPage } from './services/callback-page';
+import { ConversationService } from './services/conversation-service';
 import { electronVault } from './services/electron-vault';
+import { LessonStore } from './services/lesson-store';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
 import { ModelService } from './services/model-service';
@@ -25,6 +28,19 @@ const devServerUrl = app.isPackaged ? undefined : process.env.ELECTRON_RENDERER_
 
 /** Tests use stand-ins on this computer, so they never reach the real ones. */
 const testAddress = (name: string) => (app.isPackaged ? undefined : process.env[name]);
+
+/** LangChain can report every request to its makers' servers. Never here. */
+const TRACING_OFF = {
+  LANGSMITH_TRACING_V2: 'false',
+  LANGSMITH_TRACING: 'false',
+  LANGCHAIN_TRACING_V2: 'false',
+  LANGCHAIN_TRACING: 'false',
+};
+
+function tellWindow<E extends IpcEvent>(event: E, payload: IpcPayload<E>): void {
+  const checked = ipcEvents[event].parse(payload);
+  for (const window of BrowserWindow.getAllWindows()) window.webContents.send(event, checked);
+}
 
 function focusWindow(): void {
   const window = BrowserWindow.getAllWindows()[0];
@@ -60,16 +76,18 @@ async function start(): Promise<void> {
   const databaseFile = join(userData, 'harmony.db');
 
   const secrets = await SecretsService.open(join(userData, 'secrets.bin'), electronVault);
+  const migrationsFolder = app.isPackaged
+    ? join(process.resourcesPath, 'migrations')
+    : join(root, 'src/main/db/migrations');
   const storage = openStorage({
     file: databaseFile,
-    migrationsFolder: app.isPackaged
-      ? join(process.resourcesPath, 'migrations')
-      : join(root, 'src/main/db/migrations'),
+    migrationsFolder,
     key: await secrets.databaseKey({ canMake: !looksEncrypted(databaseFile) }),
   });
   const settings = new SettingsService(storage.database);
   const worker = new WorkerHost({
-    spawn: () => spawnWorker(join(root, 'out/main/worker.js'), process.env),
+    spawn: () => spawnWorker(join(root, 'out/main/worker.js'), { ...process.env, ...TRACING_OFF }),
+    onSaid: (said) => conversation.said(said),
     secrets: () => ({
       openRouterKey: secrets.openRouterKey,
       localServerKey: secrets.localServerKey,
@@ -106,6 +124,18 @@ async function start(): Promise<void> {
     onSecretsChange: refreshSecrets,
   });
 
+  const conversation = new ConversationService({
+    // If the saved lessons can't be opened, this one lasts until the app closes.
+    store: new LessonStore(
+      storage.database ?? openDatabase({ file: ':memory:', migrationsFolder }),
+    ),
+    settings: () => settings.get(),
+    target: () => models.target(),
+    ask: (input) => worker.callWhenReady('tutor:ask', input),
+    stopAsking: (askId) => void worker.call('tutor:stop', { askId }).catch(() => {}),
+    onTurn: (turn) => tellWindow('conversation:turn', turn),
+  });
+
   // Only the app's own page, in its main frame, may ask for anything.
   const handle = createIpcRegistrar(
     ipcMain,
@@ -138,10 +168,17 @@ async function start(): Promise<void> {
   handle('models:detectLocal', () => local.detect());
   handle('models:setLocalServer', (input) => models.setLocalServer(input));
 
+  handle('conversation:open', () => conversation.open());
+  handle('conversation:new', () => conversation.startNew());
+  handle('conversation:send', (text) => conversation.send(text));
+  handle('conversation:retry', () => conversation.retry());
+  handle('conversation:stop', () => conversation.stop());
+
   let stopped = false;
   app.on('will-quit', (event) => {
     if (stopped) return;
     event.preventDefault();
+    conversation.stop();
     void worker.stop().finally(() => {
       stopped = true;
       storage.database?.close();

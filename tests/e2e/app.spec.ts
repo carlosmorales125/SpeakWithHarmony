@@ -278,3 +278,70 @@ test('connects LM Studio by address, and says what is wrong with a bad one', asy
     await server.close();
   }
 });
+
+const reply = (text: string) =>
+  JSON.stringify({
+    label: 'lesson',
+    mood: 'delighted',
+    lines: [
+      { lang: 'es', text, translation: 'A translation' },
+      { lang: 'en', text: 'Now you try.', translation: '' },
+    ],
+  });
+
+/** Sends a message and waits for the whole answer, as the chat will. */
+const say = (page: Page, text: string) =>
+  page.evaluate(
+    (message) =>
+      new Promise<unknown>((resolve, reject) => {
+        const { conversation } = window.api;
+        const off = conversation.onTurn((turn) => {
+          if (turn.answering) return;
+          off();
+          resolve(turn);
+        });
+        conversation.send(message).catch(reject);
+      }),
+    text,
+  );
+
+for (const kind of ['openrouter', 'ollama', 'lmstudio'] as const) {
+  test(`holds a lesson through ${kind}, and continues it after a restart`, async ({ launch }) => {
+    const server = await startModelServer();
+    const openRouter = await startOpenRouterStub(server.url);
+    server.state.answers = [reply('¡Hola!'), reply('¡Muy bien!')];
+    if (kind === 'lmstudio') server.state.speaks.ollama = false;
+    const servers = { HARMONY_OPENROUTER_URL: openRouter.url };
+    try {
+      const first = await launch(servers);
+      await first.page.evaluate(
+        async ({ kind, address, key }) => {
+          const { settings, models, openRouter } = window.api;
+          await settings.set({ known_language: 'en', learning_language: 'es' });
+          if (kind === 'openrouter') await openRouter.saveKey({ key, remember: true });
+          else await models.setLocalServer({ kind, address });
+          // Too big for most computers, so Harmony never picks it herself.
+          const model = 'google/gemma-4-26b-a4b';
+          if (kind === 'lmstudio') await settings.set({ model: { provider: 'local', model } });
+        },
+        { kind, address: server.url, key: GOOD_KEY },
+      );
+      expect(await say(first.page, 'Hi')).toMatchObject({
+        label: 'lesson',
+        mood: 'delighted',
+        problem: null,
+        lines: [{ lang: 'es', text: '¡Hola!' }, { lang: 'en' }],
+      });
+      await quit(first.app);
+
+      const { page } = await launch(servers);
+      const lesson = await page.evaluate(() => window.api.conversation.open());
+      expect(lesson!.turns).toMatchObject([{ learnerText: 'Hi', answering: false }]);
+      expect(await say(page, 'Hola')).toMatchObject({ lines: [{ text: '¡Muy bien!' }, {}] });
+      expect(JSON.stringify(server.chats[1]!.body.messages)).toContain('¡Hola!');
+      expect(server.chats).toHaveLength(2);
+    } finally {
+      await Promise.all([server.close(), openRouter.close()]);
+    }
+  });
+}

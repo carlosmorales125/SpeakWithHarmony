@@ -1,3 +1,4 @@
+import type { Said } from '@shared/conversation';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
 import {
   workerEvents,
@@ -16,6 +17,8 @@ interface Options {
   spawn: () => WorkerProcess;
   /** Read again for every new process, so a restarted worker gets the current keys. */
   secrets: () => Secrets;
+  /** Harmony finished a line. */
+  onSaid?: (said: Said) => void;
   /** Wait before each restart in a row. The last value repeats. */
   backoffMs?: number[];
   healthIntervalMs?: number;
@@ -52,6 +55,7 @@ export class WorkerHost {
       healthIntervalMs: 5_000,
       healthTimeoutMs: 30_000,
       stableAfterMs: 60_000,
+      onSaid: () => {},
       ...options,
     };
   }
@@ -159,6 +163,7 @@ export class WorkerHost {
       this.clearTimers();
       if (this.status.state !== 'stopped') this.scheduleRestart();
     });
+    peer.on('tutor:said', this.options.onSaid);
     peer.on('ready', () => void this.welcome(child, peer));
     this.checkHealth(child, peer);
   }
