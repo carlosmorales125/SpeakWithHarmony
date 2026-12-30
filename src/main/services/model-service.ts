@@ -71,6 +71,7 @@ export class ModelService {
       structured: info?.structured ?? ('none' as const),
       contextLength: info?.contextLength ?? null,
       free: info !== null && isFree(info),
+      onThisComputer: info?.runs === 'this_computer',
     };
     if (chosen.provider === 'openrouter') {
       return { provider: 'openrouter', baseUrl: `${this.options.openRouterUrl}/api/v1`, ...common };

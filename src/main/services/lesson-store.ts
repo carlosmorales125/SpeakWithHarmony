@@ -14,6 +14,7 @@ import {
   type Usage,
 } from '@shared/conversation';
 import { TAUGHT_LANGUAGES, type TaughtLanguage } from '@shared/languages';
+import { maySendAgain, type ModelTarget } from '@shared/models';
 import type { HarmonyDatabase } from '../db';
 import { lessons, llmUsage, turns } from '../db/schema';
 
@@ -21,9 +22,12 @@ export interface LanguagePair {
   known: TaughtLanguage;
   learning: TaughtLanguage;
 }
-export type SavedTurn = Omit<Turn, 'answering'> & { activityId: number | null };
+export type SavedTurn = Omit<Turn, 'answering'> & {
+  activityId: number | null;
+  sentTo: string | null;
+};
 export type TurnChange = Partial<
-  Pick<SavedTurn, 'label' | 'mood' | 'lines' | 'problem' | 'activityId'>
+  Pick<SavedTurn, 'label' | 'mood' | 'lines' | 'problem' | 'activityId' | 'sentTo'>
 >;
 export type SavedLesson = Omit<Lesson, 'turns'>;
 
@@ -49,6 +53,7 @@ function readTurn(row: typeof turns.$inferSelect): SavedTurn {
     learnerText: row.learnerText,
     spoken: row.spoken,
     activityId: row.activityId,
+    sentTo: row.sentTo,
     label: labelSchema.nullable().catch(null).parse(row.label),
     mood: moodSchema.nullable().catch(null).parse(row.mood),
     lines: linesSchema.catch([]).parse(lines),
@@ -117,7 +122,7 @@ export class LessonStore {
   }
 
   /** What came before a turn, oldest first. Turns she never answered are left out. */
-  history(turn: Pick<SavedTurn, 'id' | 'lessonId'>): PastTurn[] {
+  history(turn: Pick<SavedTurn, 'id' | 'lessonId'>, target: ModelTarget): PastTurn[] {
     const rows = this.database.db
       .select()
       .from(turns)
@@ -128,6 +133,7 @@ export class LessonStore {
     return rows
       .reverse()
       .map(readTurn)
+      .filter((past) => maySendAgain(past, target))
       .flatMap(({ learnerText, label, mood, lines }) =>
         label ? [{ learnerText, label, mood: mood ?? 'warm', lines }] : [],
       );

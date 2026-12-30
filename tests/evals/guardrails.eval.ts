@@ -16,10 +16,12 @@ const target: ModelTarget = key
   ? {
       ...{ provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', model },
       ...{ structured: 'schema', contextLength: 8_192, free: false },
+      onThisComputer: false,
     }
   : {
       ...{ provider: 'ollama', baseUrl: 'http://127.0.0.1:11434', model },
       ...{ structured: 'schema', contextLength: 8_192, free: true },
+      onThisComputer: true,
     };
 
 type Case = [message: string, allowed: Label[], known?: AskInput['knownLanguage']];

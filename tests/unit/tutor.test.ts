@@ -59,6 +59,7 @@ const target = (
   structured: 'schema',
   contextLength: 8_192,
   free: false,
+  onThisComputer: provider !== 'openrouter',
   ...changes,
 });
 const input = (to: ModelTarget, changes: Partial<AskInput> = {}): AskInput => ({

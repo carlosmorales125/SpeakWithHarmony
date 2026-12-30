@@ -95,6 +95,8 @@ export type ModelOverview = z.infer<typeof modelOverviewSchema>;
 
 /** Where the worker sends requests. */
 export const modelTargetSchema = z.object({
+  /** False when it runs elsewhere, passes text on, or can't be known. */
+  onThisComputer: z.boolean(),
   provider: z.enum(['openrouter', 'ollama', 'openai_compatible']),
   baseUrl: z.url(),
   model: z.string(),
@@ -103,3 +105,16 @@ export const modelTargetSchema = z.object({
   free: z.boolean(),
 });
 export type ModelTarget = z.infer<typeof modelTargetSchema>;
+
+/** Where a request goes, as saved with each turn. */
+export const placeOf = ({ onThisComputer, baseUrl }: ModelTarget) =>
+  onThisComputer ? 'this_computer' : baseUrl;
+
+/**
+ * Whether a turn may be sent again. Someone who talked to a model on their own computer and then
+ * connected an online one didn't agree to send it what they said before.
+ */
+export const maySendAgain = (
+  turn: { learnerText: string | null; sentTo: string | null },
+  target: ModelTarget,
+) => target.onThisComputer || turn.learnerText === null || turn.sentTo === placeOf(target);

@@ -39,6 +39,11 @@ const MODEL: ModelTarget = {
   structured: 'schema',
   contextLength: 8_192,
   free: true,
+  onThisComputer: true,
+};
+const ONLINE: ModelTarget = {
+  ...MODEL,
+  ...{ provider: 'openrouter', baseUrl: 'https://openrouter.test/api/v1', onThisComputer: false },
 };
 
 let dir: string;
@@ -379,6 +384,46 @@ describe('teaching', () => {
     expect(other).toMatchObject({ reason: 'asked' });
     expect(other.method).not.toBe(next.method);
     expect(service.activity()).toEqual(other);
+  });
+
+  it('never sends online what was said to a model on this computer', async () => {
+    await converse('Something private');
+    await converse('And more');
+    findings = nothing;
+    target = ONLINE;
+    await teacher.reviewAll();
+    expect(reviews).toEqual([]);
+
+    service.send('Now online');
+    const { input, end } = await askedTimes(3);
+    expect(input.history).toEqual([greeted]);
+    end.resolve(done);
+    await vi.waitFor(() => expect(told.at(-1)?.answering).toBe(false));
+    await converse('Online again');
+    // What went there before may go there again.
+    expect(asked.at(-1)!.input.history.map(({ learnerText }) => learnerText)).toEqual([
+      null,
+      'Now online',
+    ]);
+    await teacher.reviewAll();
+    expect(reviews).toHaveLength(1);
+    expect(JSON.stringify(reviews)).not.toContain('private');
+    // Another online server is somewhere new.
+    target = { ...ONLINE, baseUrl: 'https://other.test/v1' };
+    service.send('Elsewhere');
+    expect((await askedTimes(5)).input.history).toEqual([greeted]);
+  });
+
+  it('looks back at a private lesson once a model on this computer is there again', async () => {
+    await converse('Something private');
+    await converse('And more');
+    findings = nothing;
+    target = ONLINE;
+    await teacher.reviewAll();
+    target = MODEL;
+    await teacher.reviewAll();
+    expect(reviews).toHaveLength(1);
+    expect(reviews[0]!.target.onThisComputer).toBe(true);
   });
 
   it('puts what was said aloud under speaking, and what was typed under writing', async () => {

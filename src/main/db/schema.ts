@@ -120,6 +120,8 @@ export const turns = sqliteTable(
     mood: text('mood'),
     /** Her lines: language, text and translation. */
     linesJson: text('lines_json').notNull().default('[]'),
+    /** Which AI got it: `this_computer` or an address. Null when it is unknown. */
+    sentTo: text('sent_to'),
     /** Why there is no whole answer. */
     problem: text('problem'),
     createdAt: integer('created_at').notNull(),

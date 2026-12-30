@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { AskInput, Lesson, Outcome, Said, Turn } from '@shared/conversation';
-import type { ModelTarget } from '@shared/models';
+import { placeOf, type ModelTarget } from '@shared/models';
 import { RpcError } from '@shared/rpc';
 import type { Settings } from '@shared/settings';
 import type { SavedActivity } from './learner-store';
@@ -164,12 +164,14 @@ export class ConversationService {
       const target = await this.options.target();
       if (this.active?.askId !== askId) return;
       if (!target) return this.finish({ problem: 'no_model' });
+      // Saved first: from here on, the learner's words may have left.
+      this.active.turn = store.updateTurn(turn.id, { sentTo: placeOf(target) });
       outcome = await this.options.ask({
         askId,
         target,
         knownLanguage: lesson.knownLanguage,
         learningLanguage: lesson.learningLanguage,
-        history: store.history(turn),
+        history: store.history(turn, target),
         message: turn.learnerText!,
         spoken: turn.spoken,
         plan,
@@ -196,7 +198,12 @@ export class ConversationService {
 
   private show(turn: SavedTurn): Turn {
     const answering = this.active?.turn.id === turn.id;
-    return { ...turn, answering, problem: answering ? null : turn.problem };
+    // What only main needs to know stays here.
+    const { id, lessonId, learnerText, spoken, label, mood, lines, problem } = turn;
+    return {
+      ...{ id, lessonId, learnerText, spoken, label, mood, lines, answering },
+      problem: answering ? null : problem,
+    };
   }
 
   private pair(): LanguagePair | null {

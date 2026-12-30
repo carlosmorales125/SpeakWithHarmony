@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Usage } from '@shared/conversation';
-import type { ModelTarget } from '@shared/models';
+import { maySendAgain, type ModelTarget } from '@shared/models';
 import type { Settings } from '@shared/settings';
 import {
   MAX_REVIEW_ITEMS,
@@ -127,9 +127,6 @@ export class Teacher {
   /** False when there was no use in trying more. */
   private async review(lesson: SavedLesson): Promise<boolean> {
     const { lessons, learners } = this.options;
-    const turns = lessons.toReview(lesson.id).slice(-MAX_REVIEW_TURNS);
-    const last = turns.at(-1);
-    if (!last) return true;
     const id = randomUUID();
     // Set before the first wait, so two never run at once.
     this.reviewing = { id, local: false };
@@ -137,6 +134,13 @@ export class Teacher {
       const target = await this.options.target();
       if (!target) return false;
       this.reviewing = { id, local: target.provider !== 'openrouter' };
+      // What was said to a model on this computer waits until there is one again.
+      const turns = lessons
+        .toReview(lesson.id)
+        .filter((turn) => maySendAgain(turn, target))
+        .slice(-MAX_REVIEW_TURNS);
+      const last = turns.at(-1);
+      if (!last || turns.length < MIN_TURNS) return true;
       const used = new Map<number, SavedActivity>();
       for (const { activityId } of turns) {
         const activity = activityId === null ? null : learners.activity(activityId);

@@ -9,6 +9,7 @@ const model = process.env['EVAL_MODEL'] ?? 'qwen3:4b';
 const target: ModelTarget = {
   ...{ provider: 'ollama', baseUrl: 'http://127.0.0.1:11434', model },
   ...{ structured: 'schema', contextLength: 8_192, free: true },
+  onThisComputer: true,
 };
 const pair = { knownLanguage: 'en', learningLanguage: 'es' } as const;
 const report: string[] = [];

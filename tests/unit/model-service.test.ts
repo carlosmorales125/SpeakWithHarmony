@@ -146,11 +146,18 @@ describe('target', () => {
       structured: 'schema',
       contextLength: 200_000,
       free: true,
+      onThisComputer: false,
     });
   });
   it('asks Ollama for a fixed context, up to what the model can hold', async () => {
     settings.use_local = true;
-    expect(await service.target()).toMatchObject({ provider: 'ollama', contextLength: 8_192 });
+    expect(await service.target()).toMatchObject({
+      ...{ provider: 'ollama', contextLength: 8_192, onThisComputer: true },
+    });
+    local.models = [localInfo('cloud', { runs: 'elsewhere' })];
+    settings.model = { provider: 'local', model: 'cloud' };
+    expect(await service.target()).toMatchObject({ onThisComputer: false });
+    settings.model = null;
     local.models = [localInfo('small', { contextLength: 6_000 })];
     expect(await service.target()).toMatchObject({ contextLength: 6_000 });
   });

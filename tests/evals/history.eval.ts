@@ -34,6 +34,7 @@ it.each([1, 2, 3])('keeps up with the learner, conversation %i', async () => {
       target: {
         ...{ provider: 'ollama', baseUrl: 'http://127.0.0.1:11434', model },
         ...{ structured: 'schema', contextLength: 8_192, free: true },
+        onThisComputer: true,
       },
     });
     const text = lines.map((line) => line.text).join(' / ');
