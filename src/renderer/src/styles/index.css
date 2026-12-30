@@ -25,3 +25,30 @@ body {
   outline: 3px solid var(--color-rose);
   outline-offset: 3px;
 }
+
+/* The legal texts, rendered from Markdown. */
+.legal > * + * {
+  margin-top: 0.75rem;
+}
+.legal h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+.legal h3 {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.legal ul {
+  padding-inline-start: 1.5rem;
+  list-style: disc;
+}
+.legal a {
+  color: var(--color-rose);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.legal code {
+  overflow-wrap: anywhere;
+}

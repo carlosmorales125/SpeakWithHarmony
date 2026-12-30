@@ -19,6 +19,7 @@ import {
   voiceEvents,
   voiceStatusSchema,
 } from './voice';
+import { RELEASES_PAGE, updateStatusSchema } from './updates';
 import { workerStatusSchema } from './worker-protocol';
 
 export const appStatusSchema = z.object({
@@ -38,6 +39,8 @@ export const EXTERNAL_LINKS = {
   openRouterPrivacy: 'https://openrouter.ai/settings/privacy',
   ollama: 'https://ollama.com/download',
   lmStudio: 'https://lmstudio.ai/download',
+  releases: RELEASES_PAGE,
+  sourceCode: 'https://github.com/carlosmorales125/SpeakWithHarmony',
 } as const;
 export type ExternalLink = keyof typeof EXTERNAL_LINKS;
 
@@ -50,6 +53,14 @@ export const ipcContract = {
     input: z.enum(Object.keys(EXTERNAL_LINKS) as [ExternalLink, ...ExternalLink[]]),
     output: z.void(),
   },
+  /** Opens a link of the agreement or the privacy policy. Any other address is refused. */
+  'app:openLegalLink': { input: z.string().max(500), output: z.void() },
+  /** Deletes lessons, words, settings, keys and speech models, and starts again. */
+  'app:deleteEverything': { input: z.void(), output: z.void() },
+  'updates:status': { input: z.void(), output: updateStatusSchema },
+  'updates:check': { input: z.void(), output: z.void() },
+  /** Restarts into the downloaded version. */
+  'updates:install': { input: z.void(), output: z.void() },
   'openrouter:status': { input: z.void(), output: openRouterStatusSchema },
   /** Resolves when the user has finished in the browser, which can take minutes. */
   'openrouter:connect': { input: connectInputSchema, output: openRouterResultSchema },
@@ -110,6 +121,7 @@ export const ipcEvents = {
   'conversation:turn': turnSchema,
   /** The next activity began. */
   'teaching:activity': activitySchema.nullable(),
+  'updates:status': updateStatusSchema,
   'voice:status': voiceStatusSchema,
   ...voiceEvents,
 };

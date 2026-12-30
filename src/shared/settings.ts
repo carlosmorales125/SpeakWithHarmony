@@ -30,6 +30,10 @@ export const settingsSchema = z.strictObject({
   microphone: z.string().max(200),
   /** The first-time guide was finished or skipped. */
   setup_done: z.boolean(),
+  /** Which versions of the agreement and the privacy policy the learner accepted. */
+  legal_accepted: z.strictObject({ terms: z.string(), privacy: z.string() }).nullable(),
+  /** Look for new versions at the start and once a day. */
+  update_check: z.boolean(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type SettingKey = keyof Settings;
@@ -47,6 +51,8 @@ export const settingsPatchSchema = z.strictObject({
   method_preferences: settingsSchema.shape.method_preferences.exactOptional(),
   microphone: settingsSchema.shape.microphone.exactOptional(),
   setup_done: settingsSchema.shape.setup_done.exactOptional(),
+  legal_accepted: settingsSchema.shape.legal_accepted.exactOptional(),
+  update_check: settingsSchema.shape.update_check.exactOptional(),
 });
 
 /** What the window may change itself. The server's address goes through `models:setLocalServer`. */
@@ -64,4 +70,6 @@ export const DEFAULT_SETTINGS: Settings = {
   method_preferences: {},
   microphone: '',
   setup_done: false,
+  legal_accepted: null,
+  update_check: true,
 };

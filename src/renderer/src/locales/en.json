@@ -309,5 +309,53 @@
       "downloading": "Harmony’s hearing is still downloading. You can start now and talk to her when it’s ready.",
       "missing": "To talk to Harmony, download her hearing. You can always type instead."
     }
+  },
+  "legal": {
+    "gateTitle": "Before you start",
+    "gateLead": "Harmony is free, and your lessons stay on your computer. Please read how she works and what you agree to.",
+    "changedTitle": "Something changed",
+    "changedLead": "There is a new version of these texts. What changed:",
+    "terms": "User Agreement",
+    "privacy": "Privacy Policy",
+    "read": "Read the {{name}}",
+    "back": "Back",
+    "accept": "I’m at least 16 years old, and I accept the User Agreement and the Privacy Policy.",
+    "continue": "Continue",
+    "binding": "The English text is the one that counts.",
+    "version": "Version of {{date}}",
+    "draft": "Draft: a lawyer hasn’t reviewed this text yet."
+  },
+  "about": {
+    "open": "About",
+    "title": "About Harmony",
+    "version": "Version {{version}}",
+    "lead": "Harmony is an AI tutor by Quanhex LLC. She is free and open source.",
+    "source": "Source code",
+    "licenses": "Open-source licenses",
+    "licensesLead": "Everything Harmony is made with, and its license.",
+    "licensesFailed": "The list can’t be shown. It is only in the installed app.",
+    "delete": "Delete everything",
+    "deleteLead": "Deletes your lessons, words, settings, keys and the downloaded speech models from this computer. Harmony then closes and starts again.",
+    "deleteSure": "Delete everything? It can’t be undone.",
+    "deleteYes": "Delete everything now",
+    "deleteNo": "Keep"
+  },
+  "updates": {
+    "title": "Updates",
+    "automatic": "Look for new versions once a day",
+    "check": "Look now",
+    "restart": "Restart now",
+    "page": "Open the download page",
+    "later": "Later",
+    "state": {
+      "not_installed": "This copy runs from the source code, so it doesn’t look for updates.",
+      "idle": "",
+      "checking": "Looking for a new version…",
+      "latest": "You have the newest version.",
+      "available": "Version {{version}} is out.",
+      "downloading": "Downloading version {{version}}…",
+      "ready": "Version {{version}} is ready. It starts when you open Harmony again.",
+      "failed": "That didn’t work. Check your internet connection and try again."
+    }
   }
 }

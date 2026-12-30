@@ -106,10 +106,21 @@ const test = base.extend<{
   harmony: async ({ launch }, use) => use(await launch()),
 });
 
+/** What a learner who accepted the legal texts has saved. */
+const versionOf = (name: string) =>
+  /^version: '(.*)'$/m.exec(readFileSync(`legal/${name}.md`, 'utf8'))![1]!;
+const legal_accepted = { terms: versionOf('terms'), privacy: versionOf('privacy') };
+
+async function acceptLegal(page: Page): Promise<void> {
+  await page.getByRole('checkbox', { name: /at least 16 years old/ }).check();
+  await page.getByRole('button', { name: 'Continue' }).click();
+}
+
 /** Answers both first questions the way a person does. */
 async function pickLanguages(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'English', exact: true }).click();
   await page.getByRole('button', { name: 'Español', exact: true }).click();
+  await acceptLegal(page);
   await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(page.getByText('¡Hola! Me llamo Harmony.')).toBeVisible();
 }
@@ -334,16 +345,21 @@ for (const kind of ['openrouter', 'ollama', 'lmstudio'] as const) {
     try {
       const first = await launch(servers);
       await first.page.evaluate(
-        async ({ kind, address, key }) => {
+        async ({ kind, address, key, legal_accepted }) => {
           const { settings, models, openRouter } = window.api;
-          await settings.set({ known_language: 'en', learning_language: 'es', setup_done: true });
+          await settings.set({
+            known_language: 'en',
+            learning_language: 'es',
+            setup_done: true,
+            legal_accepted,
+          });
           if (kind === 'openrouter') await openRouter.saveKey({ key, remember: true });
           else await models.setLocalServer({ kind, address });
           // Too big for most computers, so Harmony never picks it herself.
           const model = 'google/gemma-4-26b-a4b';
           if (kind === 'lmstudio') await settings.set({ model: { provider: 'local', model } });
         },
-        { kind, address: server.url, key: GOOD_KEY },
+        { kind, address: server.url, key: GOOD_KEY, legal_accepted },
       );
       // The languages were set behind the screen's back.
       await first.page.reload();
@@ -377,6 +393,7 @@ test('asks both questions once, in the language the learner speaks', async ({ la
   await page.getByRole('button', { name: 'Back' }).click();
   await page.getByRole('button', { name: 'Español', exact: true }).click();
   await page.getByRole('button', { name: 'العربية' }).click();
+  await acceptLegal(page);
   await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(log(page)).toContainText('اسمي هارموني');
   await expect(log(page)).toContainText('Me alegra mucho que estés aquí.');
@@ -588,6 +605,15 @@ test('guides a new person to their first conversation', async ({ launch, userDat
     await page.getByRole('button', { name: 'English', exact: true }).click();
     await page.getByRole('button', { name: 'Español', exact: true }).click();
 
+    await expect(page.getByRole('heading', { name: 'Before you start' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Read the Privacy Policy' }).click();
+    await expect(page.getByRole('heading', { name: 'Your microphone' })).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Back' }).click();
+    await acceptLegal(page);
+
     await expect(page.getByRole('heading', { name: 'Connect an AI' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Do this later' })).toBeVisible();
     expect(await axe(page)).toEqual([]);
@@ -626,4 +652,42 @@ test('guides a new person to their first conversation', async ({ launch, userDat
   }
   const again = await launch();
   await expect(log(again.page)).toContainText('¡Encantada!');
+});
+
+test('shows what she is made with, looks for updates, and forgets everything', async ({
+  launch,
+  userData,
+}) => {
+  const { app, page, problems } = await launch({ HARMONY_FAKE_UPDATE: 'download' });
+  await pickLanguages(page);
+  await page.getByRole('button', { name: 'About', exact: true }).click();
+  const about = page.getByRole('dialog');
+  await about.getByRole('button', { name: 'Look now' }).click();
+  await expect(about.getByText('Version 99.0.0 is out.')).toBeVisible();
+  await expect(about.getByRole('button', { name: 'Open the download page' })).toBeVisible();
+  await about.getByText('Open-source licenses', { exact: true }).click();
+  await about.getByText(/^Supertonic 3 \(Supertone/).click();
+  await expect(about.locator('pre', { hasText: 'BigScience Open RAIL-M License' })).toBeVisible();
+  await expect(about.getByText(/^react 19/)).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  // Only addresses in the legal texts may be opened.
+  const refused = await page.evaluate(() =>
+    window.api.app.openLegalLink('https://example.com').then(
+      () => false,
+      () => true,
+    ),
+  );
+  expect(refused).toBe(true);
+  expect(problems).toEqual([]);
+
+  expect(existsSync(join(userData, 'harmony.db'))).toBe(true);
+  await about.getByRole('button', { name: 'Delete everything' }).click();
+  const ended = new Promise((done) => processes.get(app)!.once('exit', done));
+  await about.getByRole('button', { name: 'Delete everything now' }).click();
+  await ended;
+  for (const file of ['harmony.db', 'harmony.db-wal', 'secrets.bin', 'voice-models']) {
+    expect(existsSync(join(userData, file))).toBe(false);
+  }
+  const again = await launch();
+  await expect(again.page.getByRole('listitem')).toHaveCount(31);
 });

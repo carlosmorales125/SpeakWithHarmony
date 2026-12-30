@@ -106,9 +106,14 @@ export const modelTargetSchema = z.object({
 });
 export type ModelTarget = z.infer<typeof modelTargetSchema>;
 
-/** Where a request goes, as saved with each turn. */
-export const placeOf = ({ onThisComputer, baseUrl }: ModelTarget) =>
-  onThisComputer ? 'this_computer' : baseUrl;
+/**
+ * Where a request goes, as saved with each turn. On a server elsewhere, one model can run right
+ * there and the next can pass text on to the internet, so there the model counts too.
+ */
+export function placeOf({ onThisComputer, provider, baseUrl, model }: ModelTarget): string {
+  if (onThisComputer) return 'this_computer';
+  return provider === 'openrouter' ? baseUrl : `${baseUrl}#${model}`;
+}
 
 /**
  * Whether a turn may be sent again. Someone who talked to a model on their own computer and then

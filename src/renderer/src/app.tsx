@@ -5,13 +5,17 @@ import type { Settings } from '@shared/settings';
 import { Button, Problem } from '@/components/ai/ui';
 import { Chat } from '@/components/chat/chat';
 import { HarmonyFace } from '@/components/harmony-face';
+import { accepted, LegalGate } from '@/components/about/legal-gate';
 import { LanguageQuestion } from '@/components/language-question';
 import { Setup } from '@/components/setup/setup';
 import { StorageNotice } from '@/components/storage-notice';
 import { useSpeech } from '@/lib/use-speech';
 import questions from '@/locales/questions.json';
 
-type Saved = Pick<Settings, 'known_language' | 'learning_language' | 'setup_done'>;
+type Saved = Pick<
+  Settings,
+  'known_language' | 'learning_language' | 'setup_done' | 'legal_accepted'
+>;
 
 export function App() {
   const { t } = useTranslation();
@@ -42,6 +46,7 @@ export function App() {
     );
   };
 
+  const agreed = languages !== null && accepted(languages.legal_accepted);
   const { known_language: known = null, learning_language: learning = null } = languages ?? {};
   return (
     <main className="grid h-dvh grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-10 p-8">
@@ -72,10 +77,16 @@ export function App() {
             <Button onClick={() => save({ known_language: null })}>{t('languages.back')}</Button>
           </LanguageQuestion>
         )}
-        {known && learning && !languages?.setup_done && (
+        {known && learning && !agreed && (
+          <LegalGate
+            again={languages?.legal_accepted !== null}
+            onAccept={(legal_accepted) => save({ legal_accepted })}
+          />
+        )}
+        {known && learning && agreed && !languages.setup_done && (
           <Setup onDone={() => save({ setup_done: true })} />
         )}
-        {known && learning && languages?.setup_done && (
+        {known && learning && agreed && languages.setup_done && (
           <Chat
             pair={{ known, learning }}
             onPair={(pair) =>

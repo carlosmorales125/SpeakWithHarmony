@@ -1,3 +1,4 @@
+import { readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { totalmem } from 'node:os';
 import {
@@ -11,8 +12,11 @@ import {
   systemPreferences,
 } from 'electron';
 import { EXTERNAL_LINKS, ipcEvents, type IpcEvent, type IpcPayload } from '@shared/ipc-contract';
+import { legalLinks } from '@shared/legal';
 import { firstTaught } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
+import electronUpdater from 'electron-updater';
+import type { UpdateStatus } from '@shared/updates';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase } from './db';
 import { looksEncrypted } from './db/encryption';
@@ -36,6 +40,8 @@ import { openStorage } from './storage';
 import { VoiceDownloads } from './voice/downloads';
 import { allowOnlyMicrophone, microphoneAllowed } from './voice/microphone-access';
 import { Voice } from './voice/voice';
+import { FakeUpdater } from './services/fake-updater';
+import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { createWindow, lockDownWebContents } from './window';
 import { workerEnvironment } from './worker-environment';
 
@@ -70,6 +76,66 @@ function fail(error: unknown): void {
   console.error(error);
   dialog.showErrorBox('SpeakWithHarmony', 'Harmony could not open. Please install her again.');
   app.exit(1);
+}
+
+/** Everything Harmony wrote. Chromium's own files in the folder hold nothing about lessons. */
+const OWN_FILES = [
+  'harmony.db',
+  'harmony.db-wal',
+  'harmony.db-shm',
+  'secrets.bin',
+  'voice-models',
+  'window.json',
+  '.updaterId',
+];
+function deleteEverything(userData: string): void {
+  for (const name of OWN_FILES) {
+    try {
+      rmSync(join(userData, name), { recursive: true, force: true, maxRetries: 3 });
+    } catch {
+      console.error(`Could not delete ${name}`);
+    }
+  }
+}
+
+function createUpdates(
+  settings: SettingsService,
+  onChange: (status: UpdateStatus) => void,
+): UpdateService {
+  // `install`, `download` or `latest`: what the stand-in finds.
+  const fake = testAddress('HARMONY_FAKE_UPDATE');
+  const { APPIMAGE: appImage } = process.env;
+  const realUpdater = () =>
+    updaterKind({ platform: process.platform, appImage }) === 'appimage'
+      ? new electronUpdater.AppImageUpdater()
+      : electronUpdater.autoUpdater;
+  // A copy started from the source code never checks.
+  const updater = app.isPackaged ? realUpdater() : new FakeUpdater(fake === 'latest');
+  // UpdateService logs what matters.
+  if ('logger' in updater) updater.logger = null;
+  return new UpdateService({
+    updater,
+    current: app.getVersion(),
+    installed: app.isPackaged || fake !== undefined,
+    install: fake
+      ? fake === 'install'
+      : canInstallUpdates({ platform: process.platform, macSigned: isMacSigned(), appImage }),
+    // Nothing goes online before the agreement is accepted.
+    automatic: () => settings.get().update_check && settings.get().legal_accepted !== null,
+    now: Date.now,
+    every: (run) => {
+      const timer = setInterval(() => void run(), 24 * 60 * 60 * 1_000);
+      return () => clearInterval(timer);
+    },
+    onChange,
+    log: (message) => console.warn(message),
+  });
+}
+
+/** Set by electron-builder.config.mjs when the build has a Developer ID signature. */
+function isMacSigned(): boolean {
+  const manifest = readFileSync(join(app.getAppPath(), 'package.json'), 'utf8');
+  return (JSON.parse(manifest) as { harmonyMacSigned?: boolean }).harmonyMacSigned === true;
 }
 
 function openWindow(): void {
@@ -247,15 +313,36 @@ async function start(): Promise<void> {
   handle('voice:stopListening', () => voice.stopListening());
   handle('voice:frames', (samples) => worker.call('voice:frames', samples));
 
+  const updates = createUpdates(settings, (status) => tellWindow('updates:status', status));
+  handle('updates:status', () => updates.status());
+  handle('updates:check', () => updates.check());
+  handle('updates:install', () => updates.install());
+
+  handle('app:openLegalLink', async (url) => {
+    if (!legalLinks().includes(url)) throw new Error('Refused to open an address');
+    await shell.openExternal(url);
+  });
+  let deleting = false;
+  handle('app:deleteEverything', () => {
+    deleting = true;
+    // After the answer has reached the window.
+    setImmediate(() => app.quit());
+  });
+
   let stopped = false;
   app.on('will-quit', (event) => {
     if (stopped) return;
     event.preventDefault();
     conversation.stop();
     teacher.close();
+    updates.stop();
     void Promise.allSettled([worker.stop(), downloads.stopAll()]).then(() => {
       stopped = true;
       storage.database?.close();
+      if (deleting) {
+        deleteEverything(userData);
+        if (app.isPackaged) app.relaunch();
+      }
       app.quit();
     });
   });
@@ -264,6 +351,7 @@ async function start(): Promise<void> {
   serveApp(join(import.meta.dirname, '../renderer'));
   worker.start();
   openWindow();
+  void updates.start();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) openWindow();
   });

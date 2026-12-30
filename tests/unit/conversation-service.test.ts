@@ -408,10 +408,17 @@ describe('teaching', () => {
     await teacher.reviewAll();
     expect(reviews).toHaveLength(1);
     expect(JSON.stringify(reviews)).not.toContain('private');
+    // Another model on the same server elsewhere may pass text on.
+    const network = { ...MODEL, baseUrl: 'http://192.168.1.5:11434', onThisComputer: false };
+    target = network;
+    await converse('In my network');
+    target = { ...network, model: 'big:cloud' };
+    service.send('Cloud');
+    expect((await askedTimes(6)).input.history).toEqual([greeted]);
     // Another online server is somewhere new.
     target = { ...ONLINE, baseUrl: 'https://other.test/v1' };
     service.send('Elsewhere');
-    expect((await askedTimes(5)).input.history).toEqual([greeted]);
+    expect((await askedTimes(7)).input.history).toEqual([greeted]);
   });
 
   it('looks back at a private lesson once a model on this computer is there again', async () => {

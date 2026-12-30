@@ -79,6 +79,13 @@ The repository is named `SpeakWithHarmony`. It is public, under the same AGPL-3.
 
 The design for milestone 2 is in [conversation.md](conversation.md), for milestone 3 in [voice.md](voice.md), and for milestone 4 in [teaching.md](teaching.md). Milestone 5 is described in [conversation.md](conversation.md#first-open-two-questions-and-a-guide).
 
+### Milestone 6, so far
+
+- **Built:** update checks on GitHub Releases, the agreement and privacy policy (drafts in `legal/`, accepted before anything goes online), the license list, "Delete everything", installers that sign themselves once the secrets exist, and a release workflow that a `v*` tag starts. It makes a draft: publishing is done by hand.
+- **No tray icon.** Alex has one because its job queue works in the background. Harmony does nothing while her window is closed.
+- **Still to do:** the interface in 31 languages, the website, and the email API.
+- **Voice license settled in the texts:** Supertonic's OpenRAIL-M asks for its use rules to be part of our agreement and for a copy of the license. Both are in. A test compares the rules word for word.
+
 ### What milestone 1 left
 
 - The window, her moving face and a silent greeting (`src/`), unit tests, tests of the real window, and a CI workflow started by hand.
@@ -123,7 +130,7 @@ The website, DNS, email sign-up API and the rules for touching Carlos's account 
 
 - **Small models may teach mistakes.** Before recommending any model, a test set checks its grammar, corrections and translations in each launch language.
 - **Slow computers.** A local model, listening and speaking share one machine. Milestone 3 measures the wait before Harmony's first word.
-- **Voice license.** The voice download includes an MIT license, but [a copy of its model page](https://huggingface.co/q3146dq4/supertonic-3) says the model is under OpenRAIL-M, a license type that can restrict use. This must be settled before release.
+- **Voice license.** Supertonic's code is under MIT, and its model under BigScience Open RAIL-M, which restricts some uses. Our agreement passes those rules on. A lawyer should confirm that this is enough.
 - **Legal texts.** Alex's lawyer-reviewed agreement and privacy policy don't cover Harmony. She needs her own, with the minimum age of 16, and a lawyer should review them.
 - **Unsigned installers.** As with Alex, Windows and macOS warn people until the app is signed with paid certificates.
 

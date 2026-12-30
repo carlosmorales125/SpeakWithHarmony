@@ -62,16 +62,20 @@ export class ModelService {
 
   /** Where the worker should send the next request. Null when no model can be used. */
   async target(): Promise<ModelTarget | null> {
+    const { local_server: server } = this.options.settings.get();
     const { chosen, openRouter, local } = await this.overview();
+    // The models listed must be those of the server that gets the request.
+    if (this.options.settings.get().local_server.address !== server.address) return this.target();
     if (!chosen) return null;
     const info = this.find(chosen, [...local.models, ...openRouter.models]);
-    const { local_server: server } = this.options.settings.get();
+    const checked = checkAddress(server.address);
     const common = {
       model: chosen.model,
       structured: info?.structured ?? ('none' as const),
       contextLength: info?.contextLength ?? null,
       free: info !== null && isFree(info),
-      onThisComputer: info?.runs === 'this_computer',
+      onThisComputer:
+        info?.runs === 'this_computer' && checked.ok && checked.scope === 'this_computer',
     };
     if (chosen.provider === 'openrouter') {
       return { provider: 'openrouter', baseUrl: `${this.options.openRouterUrl}/api/v1`, ...common };

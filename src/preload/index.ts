@@ -32,6 +32,15 @@ const api = {
   app: {
     status: () => invoke('app:status'),
     openLink: (link: ExternalLink) => invoke('app:openLink', link),
+    openLegalLink: (url: string) => invoke('app:openLegalLink', url),
+    deleteEverything: () => invoke('app:deleteEverything'),
+  },
+  updates: {
+    status: () => invoke('updates:status'),
+    check: () => invoke('updates:check'),
+    install: () => invoke('updates:install'),
+    onStatus: (listener: (status: IpcPayload<'updates:status'>) => void) =>
+      listen('updates:status', listener),
   },
   settings: {
     get: () => invoke('settings:get'),
