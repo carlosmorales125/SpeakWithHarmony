@@ -5,12 +5,14 @@ import { MAX_MESSAGE_LENGTH } from '@shared/conversation';
 export const SEND_AFTER_MS = 2_000;
 
 /** What the learner is about to send, typed or said. What was said sends itself after a moment. */
-export function useDraft(onSend: (text: string) => Promise<boolean>) {
+export function useDraft(onSend: (text: string, spoken: boolean) => Promise<boolean>) {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   /** It holds something Harmony heard and is about to be sent. */
   const [waiting, setWaiting] = useState(false);
   const busy = useRef(false);
+  /** Some of it was said, so it may be misheard. */
+  const spoken = useRef(false);
   const latest = useRef(onSend);
   useEffect(() => {
     latest.current = onSend;
@@ -23,9 +25,11 @@ export function useDraft(onSend: (text: string) => Promise<boolean>) {
     setSending(true);
     setWaiting(false);
     // Something typed or said in the meantime stays.
-    if (await latest.current(message)) {
+    const wasSpoken = spoken.current;
+    spoken.current = false;
+    if (await latest.current(message, wasSpoken)) {
       setText((now) => (now.startsWith(text) ? now.slice(text.length).trimStart() : now));
-    }
+    } else spoken.current ||= wasSpoken;
     busy.current = false;
     setSending(false);
   }, [text]);
@@ -40,9 +44,11 @@ export function useDraft(onSend: (text: string) => Promise<boolean>) {
   const hold = useCallback(() => setWaiting(false), []);
   const edit = useCallback((next: string) => {
     setWaiting(false);
+    if (!next.trim()) spoken.current = false;
     setText(next);
   }, []);
   const hear = useCallback((said: string) => {
+    spoken.current = true;
     setText((now) => `${now.trimEnd()} ${said}`.trim().slice(0, MAX_MESSAGE_LENGTH));
     setWaiting(true);
   }, []);

@@ -65,7 +65,8 @@ it.each(CASES)('%s', async (message, allowed, known = 'en') => {
   });
   const started = Date.now();
   const { label, problem } = await tutor.ask({
-    ...{ askId: 'eval', target, message, history: [] },
+    ...{ askId: 'eval', target, message, history: [], spoken: false },
+    plan: { method: 'conversation', level: null, turn: 1, of: 8, practise: [] },
     ...{ knownLanguage: known, learningLanguage: known === 'es' ? 'en' : 'es' },
   });
   const right = problem === null && label !== null && allowed.includes(label);

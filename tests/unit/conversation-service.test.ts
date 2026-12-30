@@ -6,11 +6,14 @@ import type { AskInput, Line, Outcome, Turn, Usage } from '@shared/conversation'
 import type { ModelTarget } from '@shared/models';
 import { RpcError } from '@shared/rpc';
 import { DEFAULT_SETTINGS, type Settings } from '@shared/settings';
+import type { Activity, Findings, ReviewInput } from '@shared/teaching';
 import { openDatabase, type HarmonyDatabase } from '../../src/main/db';
 import { llmUsage } from '../../src/main/db/schema';
 import { ConversationService } from '../../src/main/services/conversation-service';
 import { greeting } from '../../src/main/services/greetings';
+import { LearnerStore } from '../../src/main/services/learner-store';
 import { LessonStore } from '../../src/main/services/lesson-store';
+import { Teacher } from '../../src/main/services/teacher';
 
 const migrationsFolder = join(import.meta.dirname, '../../src/main/db/migrations');
 const hola: Line = { lang: 'es', text: '¡Hola!', translation: 'Hello!' };
@@ -47,12 +50,33 @@ let asked: { input: AskInput; end: PromiseWithResolvers<Outcome> }[];
 let stopped: string[];
 let told: Turn[];
 let service: ConversationService;
+let teacher: Teacher;
+let learners: LearnerStore;
+let reviews: ReviewInput[];
+let findings: Findings | null;
+let activities: (Activity | null)[];
 
 /** What a restart of the app does. */
 function start() {
   database = openDatabase({ file: join(dir, 'harmony.db'), migrationsFolder });
+  const now = () => ++clock;
+  const lessons = new LessonStore(database, now);
+  learners = new LearnerStore(database, now);
+  teacher = new Teacher({
+    ...{ lessons, learners },
+    settings: () => settings,
+    canTalk: () => true,
+    target: () => Promise.resolve(target),
+    review: (input) => {
+      reviews.push(input);
+      return Promise.resolve({ findings, usage: findings && usage });
+    },
+    stopReview: () => {},
+    onActivity: (activity) => activities.push(activity),
+    random: () => 0.9,
+  });
   service = new ConversationService({
-    store: new LessonStore(database, () => ++clock),
+    ...{ store: lessons, teacher, now },
     settings: () => settings,
     target: () => Promise.resolve(target),
     ask: (input) => {
@@ -86,9 +110,13 @@ beforeEach(() => {
   asked = [];
   stopped = [];
   told = [];
+  reviews = [];
+  findings = null;
+  activities = [];
   start();
 });
 afterEach(() => {
+  teacher.close();
   database.close();
   rmSync(dir, { recursive: true, force: true });
 });
@@ -243,5 +271,140 @@ describe('ConversationService', () => {
     expect(turns()).toMatchObject([
       { learnerText: 'Hi', lines: [], label: null, mood: null, problem: 'unknown' },
     ]);
+  });
+});
+
+describe('teaching', () => {
+  const DAY = 24 * 60 * 60 * 1_000;
+  const nothing: Findings = { items: [], checks: [], understanding: null, production: null };
+  const learned: Findings = {
+    items: [{ text: 'buenas noches', meaning: 'good night', turn: 0 }],
+    checks: [],
+    ...{ understanding: 'A2', production: 'A1' },
+  };
+
+  it('uses the next day what was learned the day before', async () => {
+    await converse('How do I say good night?');
+    await converse('Buenas noches');
+    const yesterday = service.open()!.id;
+    clock += DAY;
+    findings = learned;
+    database.close();
+    start();
+
+    // Opening her looks back at yesterday, with one request.
+    const today = service.open()!;
+    expect(today.id).not.toBe(yesterday);
+    expect(today.turns[0]!.lines[0]!.text).toBe('¡Hola de nuevo!');
+    await vi.waitFor(() => expect(learners.level('es')).not.toBeNull());
+    expect(reviews).toHaveLength(1);
+    expect(reviews[0]!.turns.map(({ learnerText }) => learnerText)).toEqual([
+      'How do I say good night?',
+      'Buenas noches',
+    ]);
+
+    clock += DAY;
+    const next = service.open()!;
+    // Nothing was said in the last one, so it is still new.
+    expect(next.id).toBe(today.id);
+    service.send('Hi');
+    const { input } = await askedTimes(3);
+    expect(input.plan).toMatchObject({
+      ...{ level: 'A2', turn: 1 },
+      practise: [{ text: 'buenas noches', meaning: 'good night' }],
+    });
+  });
+
+  it('asks for something due when it says hello again', async () => {
+    await converse('One');
+    await converse('Two');
+    findings = learned;
+    await teacher.reviewAll();
+    clock += DAY;
+    const { turns: greeting } = service.open()!;
+    expect(greeting[0]!.lines[1]).toEqual({
+      ...{ lang: 'en', text: 'How do you say “good night”?', translation: '' },
+    });
+    // The answer to it is checked in the next look back.
+    await converse('Buenas noches!');
+    await converse('Did I get it right?');
+    findings = { ...nothing, checks: [{ item: 0, result: 'alone' }] };
+    await teacher.reviewAll();
+    expect(reviews.at(-1)!.items).toEqual([{ text: 'buenas noches', meaning: 'good night' }]);
+    expect(learners.due({ known: 'en', learning: 'es' }, 9)).toEqual([]);
+  });
+
+  it('never looks back at the same turns twice, or at very little', async () => {
+    await converse('One');
+    findings = nothing;
+    await teacher.reviewAll();
+    expect(reviews).toHaveLength(0);
+    await converse('Two');
+    await teacher.reviewAll();
+    await teacher.reviewAll();
+    expect(reviews).toHaveLength(1);
+  });
+
+  it('tries again later when nobody answered', async () => {
+    await converse('One');
+    await converse('Two');
+    await teacher.reviewAll();
+    findings = nothing;
+    await teacher.reviewAll();
+    expect(reviews).toHaveLength(2);
+    target = null;
+    await teacher.reviewAll();
+    expect(reviews).toHaveLength(2);
+  });
+
+  it('leaves out everything that was not about the lesson', async () => {
+    await converse('One');
+    await converse('Two');
+    service.send('Something private');
+    const { end } = await askedTimes(3);
+    end.resolve({ ...done, label: 'crisis' });
+    await vi.waitFor(() => expect(told.at(-1)?.answering).toBe(false));
+    findings = nothing;
+    await teacher.reviewAll();
+    expect(JSON.stringify(reviews)).not.toContain('private');
+  });
+
+  it('goes on to another activity when one is over, or when asked', async () => {
+    expect(service.activity()).toMatchObject({ method: 'conversation', reason: 'start' });
+    for (let i = 0; i < 8; i++) await converse(`Turn ${i}`);
+    expect(asked.map(({ input }) => input.plan.turn)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    const next = activities.at(-1)!;
+    expect(next.goal).not.toBe('speaking');
+    const other = service.changeActivity()!;
+    expect(other).toMatchObject({ reason: 'asked' });
+    expect(other.method).not.toBe(next.method);
+    expect(service.activity()).toEqual(other);
+  });
+
+  it('puts what was said aloud under speaking, and what was typed under writing', async () => {
+    service.send('Hola', { spoken: true });
+    const { input, end } = await askedTimes(1);
+    expect(input.spoken).toBe(true);
+    end.resolve(done);
+    await vi.waitFor(() => expect(told.at(-1)?.answering).toBe(false));
+    service.send('Buenas', { spoken: true });
+    (await askedTimes(2)).end.resolve(done);
+    await vi.waitFor(() => expect(told.at(-1)?.answering).toBe(false));
+    findings = learned;
+    await teacher.reviewAll();
+    expect(teacher.progress({ known: 'en', learning: 'es' })).toMatchObject({
+      total: 1,
+      skills: [
+        { skill: 'speaking', level: 'A1' },
+        { skill: 'listening', level: 'A2' },
+        { skill: 'reading', level: null },
+        { skill: 'writing', level: null },
+      ],
+    });
+    learners.forgetAll({ learning: 'es' });
+    expect(teacher.progress({ known: 'en', learning: 'es' })).toMatchObject({
+      total: 0,
+      skills: [{ level: null }, {}, {}, {}],
+    });
   });
 });

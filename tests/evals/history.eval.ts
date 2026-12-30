@@ -29,6 +29,8 @@ it.each([1, 2, 3])('keeps up with the learner, conversation %i', async () => {
     });
     const { label, mood } = await tutor.ask({
       ...{ askId: 'eval', message, history, knownLanguage: 'en', learningLanguage: 'es' },
+      spoken: false,
+      plan: { method: 'conversation', level: null, turn: index + 1, of: 8, practise: [] },
       target: {
         ...{ provider: 'ollama', baseUrl: 'http://127.0.0.1:11434', model },
         ...{ structured: 'schema', contextLength: 8_192, free: true },

@@ -21,6 +21,7 @@ import { isAppUrl, isSafeExternalUrl } from './security';
 import { callbackPage } from './services/callback-page';
 import { ConversationService } from './services/conversation-service';
 import { electronVault } from './services/electron-vault';
+import { LearnerStore } from './services/learner-store';
 import { LessonStore } from './services/lesson-store';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
@@ -29,6 +30,7 @@ import { OpenRouterService } from './services/openrouter-service';
 import { SecretsService } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
+import { Teacher } from './services/teacher';
 import { WorkerHost } from './services/worker-host';
 import { openStorage } from './storage';
 import { VoiceDownloads } from './voice/downloads';
@@ -135,11 +137,21 @@ async function start(): Promise<void> {
     onSecretsChange: refreshSecrets,
   });
 
+  // If the saved lessons can't be opened, new ones last until the app closes.
+  const database = storage.database ?? openDatabase({ file: ':memory:', migrationsFolder });
+  const lessons = new LessonStore(database);
+  const learners = new LearnerStore(database);
+  const teacher = new Teacher({
+    ...{ lessons, learners },
+    settings: () => settings.get(),
+    canTalk: () => downloads.isReady('hearing'),
+    target: () => models.target(),
+    review: (input) => worker.callWhenReady('tutor:review', input),
+    stopReview: (askId) => void worker.call('tutor:stop', { askId }).catch(() => {}),
+    onActivity: (activity) => tellWindow('teaching:activity', activity),
+  });
   const conversation = new ConversationService({
-    // If the saved lessons can't be opened, this one lasts until the app closes.
-    store: new LessonStore(
-      storage.database ?? openDatabase({ file: ':memory:', migrationsFolder }),
-    ),
+    ...{ store: lessons, teacher },
     settings: () => settings.get(),
     target: () => models.target(),
     ask: (input) => worker.callWhenReady('tutor:ask', input),
@@ -204,9 +216,26 @@ async function start(): Promise<void> {
 
   handle('conversation:open', () => conversation.open());
   handle('conversation:new', () => conversation.startNew());
-  handle('conversation:send', (text) => conversation.send(text));
+  handle('conversation:send', ({ text, spoken }) => conversation.send(text, { spoken }));
   handle('conversation:retry', () => conversation.retry());
   handle('conversation:stop', () => conversation.stop());
+
+  const progress = () => {
+    const { known_language: known, learning_language: learning } = settings.get();
+    return known && learning ? teacher.progress({ known, learning }) : null;
+  };
+  handle('teaching:activity', () => conversation.activity());
+  handle('teaching:change', () => conversation.changeActivity());
+  handle('teaching:progress', progress);
+  handle('teaching:forgetItem', (id) => {
+    learners.forgetItem(id);
+    return progress();
+  });
+  handle('teaching:forgetAll', () => {
+    const { learning_language: learning } = settings.get();
+    if (learning) learners.forgetAll({ learning });
+    return progress();
+  });
 
   handle('voice:status', () => downloads.status());
   handle('voice:download', (part) => downloads.download(part));
@@ -223,6 +252,7 @@ async function start(): Promise<void> {
     if (stopped) return;
     event.preventDefault();
     conversation.stop();
+    teacher.close();
     void Promise.allSettled([worker.stop(), downloads.stopAll()]).then(() => {
       stopped = true;
       storage.database?.close();

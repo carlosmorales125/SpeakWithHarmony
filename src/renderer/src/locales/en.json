@@ -192,5 +192,91 @@
       "failed": "Harmony can’t listen right now. Try again, or type."
     },
     "hears": "Harmony hears you…"
+  },
+  "teaching": {
+    "change": "Do something else",
+    "goal": {
+      "speaking": "Speaking",
+      "reading": "Reading",
+      "writing": "Writing",
+      "words_and_grammar": "Words and grammar"
+    },
+    "reason": {
+      "start": "to get to know you",
+      "balance": "to keep speaking, reading and writing in balance",
+      "due": "because words from earlier are due",
+      "liked": "because you like it",
+      "works": "because you remembered more after it",
+      "variety": "to try something different",
+      "asked": "because you wanted something else"
+    },
+    "method": {
+      "conversation": {
+        "name": "Conversation",
+        "about": "Talk about something you care about."
+      },
+      "tasks": {
+        "name": "Real-life task",
+        "about": "Play a scene, such as ordering dinner."
+      },
+      "shadowing": {
+        "name": "Speaking along",
+        "about": "Say phrases together with Harmony. Needs a microphone."
+      },
+      "retelling": {
+        "name": "Retelling",
+        "about": "Tell the same story three times, faster each time. Needs a microphone."
+      },
+      "stories": {
+        "name": "Easy story",
+        "about": "Read and hear a short story, and answer questions about it."
+      },
+      "writing": {
+        "name": "Writing",
+        "about": "Write something short, then make it better."
+      },
+      "recall": {
+        "name": "Remembering",
+        "about": "Bring back words just before you forget them."
+      },
+      "explanation": {
+        "name": "A bit of grammar",
+        "about": "One rule, two examples, then you use it."
+      }
+    }
+  },
+  "progress": {
+    "open": "Progress",
+    "title": "Your {{language}}",
+    "lead": "Harmony keeps this on your computer and uses it to plan your lessons.",
+    "levels": "Levels",
+    "skill": {
+      "speaking": "Speaking",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing"
+    },
+    "unknown": "Not yet",
+    "estimate": "These are Harmony’s estimates, from A1 (beginner) to C2 (mastery). She can be wrong. Only an official exam can certify a level.",
+    "time": "You’ve spent about {{hours}} hours in lessons.",
+    "path": "English speakers in full-time classes need about {{hours}} hours to work in {{language}}.",
+    "pathAny": "Becoming fluent takes hundreds of hours.",
+    "words": "Words and phrases",
+    "noWords": "None yet. After a lesson, Harmony notes what you learned and brings it back the next day.",
+    "counts": "Learned: {{total}}. To practise now: {{due}}. Likely to stay for weeks: {{lasting}}.",
+    "due": "To practise now",
+    "forget": "Remove",
+    "forgetWord": "Remove {{word}}",
+    "methods": "Activities",
+    "methodsLead": "Choose what you’d like more or less of. A little of everything stays, because speaking, reading and writing all need practice.",
+    "prefer": {
+      "more": "More",
+      "usual": "Usual",
+      "less": "Less"
+    },
+    "forgetAll": "Forget my progress",
+    "sure": "This deletes your words and levels in {{language}}. It can’t be undone. Your lessons stay.",
+    "yes": "Delete",
+    "no": "Keep"
   }
 }

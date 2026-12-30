@@ -25,7 +25,7 @@ Status: approved by Carlos on 2026-12-29. Steps 1 to 5 are built. In step 6, the
 5. `lesson` and `crisis` show the model's lines. The other seven labels drop them and show a prepared line. A missing or unknown label is an error. The first `crisis` answer always ends with a prepared line that points to local emergency services and a crisis line, because small models forget it or name a number from another country.
 6. The lines are saved with the turn. Stop, a crash or a lost connection keeps the learner's message, so they can try again.
 
-The model judges the learner's level from the chat. Words due for review come with milestone 4.
+The request also carries the activity, the learner's level from earlier lessons and phrases to bring back. See [teaching.md](teaching.md).
 
 The prepared lines are in `src/main/harness/prepared-lines.json`, eight for each of the 31 languages, always said in the language the learner knows. No native speaker has checked them yet.
 

@@ -95,11 +95,12 @@ export function useLesson(
   }, []);
 
   return {
+    id: lesson?.id ?? null,
     turns: lesson?.turns ?? [],
     failed,
-    send: (text: string) => {
+    send: (text: string, spoken: boolean) => {
       hush();
-      return attempt(() => window.api.conversation.send(text));
+      return attempt(() => window.api.conversation.send({ text, spoken }));
     },
     retry: () => {
       hush();

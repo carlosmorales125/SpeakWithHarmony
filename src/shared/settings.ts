@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { TAUGHT_LANGUAGES } from './languages';
 import { DEFAULT_ADDRESSES, localServerSchema } from './local-server';
 import { modelRefSchema } from './models';
+import { preferencesSchema } from './plan';
 import { SPEAKERS } from './voice';
 
 /** Everything saved in the settings table. Unknown or damaged rows fall back to the defaults. */
@@ -23,6 +24,8 @@ export const settingsSchema = z.strictObject({
     .min(0)
     .max(SPEAKERS.length - 1),
   speak_slowly: z.boolean(),
+  /** Teaching methods the learner wants more or less of. */
+  method_preferences: preferencesSchema,
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type SettingKey = keyof Settings;
@@ -37,6 +40,7 @@ export const settingsPatchSchema = z.strictObject({
   voice_on: settingsSchema.shape.voice_on.exactOptional(),
   speaker: settingsSchema.shape.speaker.exactOptional(),
   speak_slowly: settingsSchema.shape.speak_slowly.exactOptional(),
+  method_preferences: settingsSchema.shape.method_preferences.exactOptional(),
 });
 
 /** What the window may change itself. The server's address goes through `models:setLocalServer`. */
@@ -51,4 +55,5 @@ export const DEFAULT_SETTINGS: Settings = {
   voice_on: true,
   speaker: 0,
   speak_slowly: false,
+  method_preferences: {},
 };

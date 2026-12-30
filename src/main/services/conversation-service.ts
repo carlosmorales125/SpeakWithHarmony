@@ -3,13 +3,23 @@ import type { AskInput, Lesson, Outcome, Said, Turn } from '@shared/conversation
 import type { ModelTarget } from '@shared/models';
 import { RpcError } from '@shared/rpc';
 import type { Settings } from '@shared/settings';
-import { greeting } from './greetings';
-import type { LanguagePair, LessonStore, SavedTurn } from './lesson-store';
+import type { SavedActivity } from './learner-store';
+import { greeting, welcomeBack } from './greetings';
+import type { LanguagePair, LessonStore, SavedLesson, SavedTurn } from './lesson-store';
+import type { Teacher } from './teacher';
+
+/** After a longer break, the next words start a new lesson. */
+export const BREAK_MS = 6 * 60 * 60 * 1_000;
 
 interface Options {
   store: LessonStore;
   settings: () => Settings;
   target: () => Promise<ModelTarget | null>;
+  teacher: Pick<
+    Teacher,
+    'activity' | 'change' | 'plan' | 'answered' | 'busy' | 'reviewAll' | 'recall'
+  >;
+  now?: () => number;
   /** Asks the worker. Rejects when it isn't there. */
   ask: (input: AskInput) => Promise<Outcome>;
   stopAsking: (askId: string) => void;
@@ -20,6 +30,7 @@ interface Options {
 interface Active {
   askId: string;
   turn: SavedTurn;
+  lesson: SavedLesson;
 }
 
 /** The lesson the learner is in. Harmony answers one message at a time. */
@@ -32,12 +43,27 @@ export class ConversationService {
   open(): Lesson | null {
     const pair = this.pair();
     if (!pair) return null;
-    const { store } = this.options;
-    const lesson = store.latest(pair) ?? store.create(pair);
+    const { store, teacher } = this.options;
+    const latest = store.latest(pair);
+    if (latest && this.isOver(latest)) store.create(pair);
+    const lesson = this.current()!;
     // She was answering in another lesson.
     if (this.active && this.active.turn.lessonId !== lesson.id) this.stop();
-    if (!store.lastTurn(lesson.id)) store.addGreeting(lesson.id, greeting(pair));
+    // Lessons that ended without a look back, such as yesterday's.
+    void teacher.reviewAll({ except: lesson.id });
     return { ...lesson, turns: store.turns(lesson.id).map((turn) => this.show(turn)) };
+  }
+
+  /** What the lesson is doing now. */
+  activity(): SavedActivity | null {
+    const lesson = this.current();
+    return lesson && this.options.teacher.activity(lesson);
+  }
+
+  /** The learner wants to do something else. */
+  changeActivity(): SavedActivity | null {
+    const lesson = this.current();
+    return lesson && this.options.teacher.change(lesson);
   }
 
   /** Starts fresh. The old lesson stays saved. */
@@ -54,17 +80,17 @@ export class ConversationService {
   }
 
   /** Saves the message and returns at once. Her answer follows through `onTurn`. */
-  send(text: string): Turn {
+  send(text: string, { spoken = false } = {}): Turn {
     this.stop();
-    const lesson = this.open();
+    const lesson = this.current();
     if (!lesson) throw new Error('No languages are chosen');
-    return this.answer(this.options.store.addTurn(lesson.id, text), lesson);
+    return this.answer(this.options.store.addTurn(lesson.id, text, { spoken }), lesson);
   }
 
   /** Asks again about the last message, when there is no whole answer to it. */
   retry(): Turn {
     this.stop();
-    const lesson = this.open();
+    const lesson = this.current();
     const last = lesson && this.options.store.lastTurn(lesson.id);
     if (!last?.problem || last.learnerText === null) throw new Error('Nothing to try again');
     const cleared = this.options.store.updateTurn(last.id, {
@@ -92,16 +118,46 @@ export class ConversationService {
     this.options.onTurn(this.show(this.active.turn));
   }
 
-  private answer(turn: SavedTurn, lesson: Lesson): Turn {
+  /** The lesson new words go to, with a greeting if it has nothing yet. */
+  private current(): SavedLesson | null {
+    const pair = this.pair();
+    if (!pair) return null;
+    const { store, teacher } = this.options;
+    const lesson = store.latest(pair) ?? store.create(pair);
+    if (!store.lastTurn(lesson.id)) {
+      const lines = store.hasLearned(pair)
+        ? welcomeBack(pair, teacher.recall(pair))
+        : greeting(pair);
+      store.addGreeting(lesson.id, lines);
+    }
+    return lesson;
+  }
+
+  private isOver(lesson: SavedLesson): boolean {
+    const { store, now = Date.now } = this.options;
+    const last = store.lastTurn(lesson.id);
+    return !!last && last.learnerText !== null && now() - store.lastUsed(lesson.id) > BREAK_MS;
+  }
+
+  private answer(turn: SavedTurn, lesson: SavedLesson): Turn {
+    const { store, teacher } = this.options;
+    teacher.busy();
+    const { plan, activity } = teacher.plan(lesson);
+    const planned = store.updateTurn(turn.id, { activityId: activity.id });
     const askId = randomUUID();
-    this.active = { askId, turn };
-    const shown = this.show(turn);
+    this.active = { askId, turn: planned, lesson };
+    const shown = this.show(planned);
     this.options.onTurn(shown);
-    void this.request(askId, turn, lesson);
+    void this.request(askId, planned, lesson, plan);
     return shown;
   }
 
-  private async request(askId: string, turn: SavedTurn, lesson: Lesson): Promise<void> {
+  private async request(
+    askId: string,
+    turn: SavedTurn,
+    lesson: SavedLesson,
+    plan: AskInput['plan'],
+  ): Promise<void> {
     const { store } = this.options;
     let outcome: Outcome;
     try {
@@ -115,6 +171,8 @@ export class ConversationService {
         learningLanguage: lesson.learningLanguage,
         history: store.history(turn),
         message: turn.learnerText!,
+        spoken: turn.spoken,
+        plan,
       });
     } catch (error) {
       if (this.active?.askId !== askId) return;
@@ -129,9 +187,11 @@ export class ConversationService {
   }
 
   private finish(change: Pick<SavedTurn, 'problem'> & Partial<SavedTurn>): void {
-    const { turn } = this.active!;
+    const { turn, lesson } = this.active!;
     this.active = null;
-    this.options.onTurn(this.show(this.options.store.updateTurn(turn.id, change)));
+    const finished = this.options.store.updateTurn(turn.id, change);
+    this.options.onTurn(this.show(finished));
+    this.options.teacher.answered(finished, lesson);
   }
 
   private show(turn: SavedTurn): Turn {

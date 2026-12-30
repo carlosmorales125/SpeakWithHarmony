@@ -46,9 +46,20 @@ function earlierTurn({ learnerText, lines }: PastTurn): Record<string, string>[]
  */
 export function gather(ask: Omit<AskInput, 'askId' | 'target'>, contextLength: number | null) {
   const languages = { known: ask.knownLanguage, learning: ask.learningLanguage };
-  const system = new SystemMessage(conversationPrompt(languages, answerFormat(languages)));
+  const system = new SystemMessage(
+    conversationPrompt(languages, answerFormat(languages), ask.plan.method),
+  );
+  const { level, turn, of, practise } = ask.plan;
+  const now = {
+    ...(level ? { level } : {}),
+    turn: `${turn} of ${of}`,
+    ...(practise.length > 0
+      ? { practise: practise.map(({ text, meaning }) => ({ ask_for: meaning, secret: text })) }
+      : {}),
+    ...(ask.spoken ? { said_aloud: true } : {}),
+  };
   const said = (earlier: Record<string, string>[]) =>
-    new HumanMessage(JSON.stringify({ earlier, learner: ask.message }));
+    new HumanMessage(JSON.stringify({ earlier, ...now, learner: ask.message }));
 
   let room =
     (contextLength ?? MIN_CONTEXT) -

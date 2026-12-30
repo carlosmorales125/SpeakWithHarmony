@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { TAUGHT_LANGUAGES } from './languages';
 import { modelTargetSchema } from './models';
+import { planSchema } from './plan';
 
 /** What a learner's message is about. Always the first thing the model says. */
 export const LABELS = [
@@ -78,6 +79,8 @@ export const turnSchema = z.object({
   lessonId: z.string(),
   /** Null for her greeting. */
   learnerText: z.string().nullable(),
+  /** Said into the microphone, so it may have been misheard. */
+  spoken: z.boolean(),
   label: labelSchema.nullable(),
   mood: moodSchema.nullable(),
   lines: z.array(lineSchema),
@@ -113,6 +116,8 @@ export const askInputSchema = z.object({
   learningLanguage: languageSchema,
   history: z.array(pastTurnSchema).max(MAX_HISTORY),
   message: messageSchema,
+  spoken: z.boolean(),
+  plan: planSchema,
 });
 export type AskInput = z.infer<typeof askInputSchema>;
 

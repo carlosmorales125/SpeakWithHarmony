@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AiSettings, modelName, useAi } from '@/components/ai/ai-settings';
 import { Button, Problem } from '@/components/ai/ui';
+import { ActivityBar } from '@/components/teaching/activity-bar';
+import { ProgressDialog } from '@/components/teaching/progress';
 import { VoiceSettings } from '@/components/voice/voice-settings';
 import { useDraft } from '@/lib/use-draft';
 import { useLesson } from '@/lib/use-lesson';
@@ -34,6 +36,7 @@ export function Chat({
   const voice = useVoice();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [progressOpen, setProgressOpen] = useState(false);
   const log = useRef<HTMLDivElement>(null);
 
   const { turns } = lesson;
@@ -104,6 +107,7 @@ export function Chat({
         <LanguageMenus pair={pair} onPick={onPair} />
         <Button onClick={() => void lesson.startNew()}>{t('chat.new')}</Button>
       </div>
+      <ActivityBar lesson={lesson.id} />
       <div
         ref={log}
         role="log"
@@ -160,11 +164,13 @@ export function Chat({
             </>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button onClick={() => setProgressOpen(true)}>{t('progress.open')}</Button>
           <Button onClick={openVoice}>{t('voice.settings')}</Button>
           <Button onClick={openSettings}>{t('ai.settings')}</Button>
         </div>
       </div>
+      <ProgressDialog {...pair} open={progressOpen} onClose={() => setProgressOpen(false)} />
       <VoiceSettings voice={voice} open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <AiSettings state={ai} open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </>

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { askInputSchema, outcomeSchema, saidSchema } from './conversation';
+import { askInputSchema, outcomeSchema, saidSchema, usageSchema } from './conversation';
+import { findingsSchema, reviewInputSchema } from './teaching';
 import {
   framesSchema,
   soundSchema,
@@ -33,6 +34,11 @@ export const workerMethods = {
   /** Answers one message. Her lines come first, as `tutor:said`. Resolves when she is done. */
   'tutor:ask': { input: askInputSchema, output: outcomeSchema },
   'tutor:stop': { input: z.object({ askId: z.string() }), output: z.void() },
+  /** Looks back at a lesson. Usage is null when no answer came. */
+  'tutor:review': {
+    input: reviewInputSchema,
+    output: z.object({ findings: findingsSchema.nullable(), usage: usageSchema.nullable() }),
+  },
   'voice:speak': { input: workerSpeakSchema, output: soundSchema },
   /** Resolves when she is ready to hear. */
   'voice:listen': { input: workerListenSchema, output: z.void() },

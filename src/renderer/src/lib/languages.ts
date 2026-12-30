@@ -10,3 +10,7 @@ export function ownName(language: TaughtLanguage): string {
 export const LANGUAGES = TAUGHT_LANGUAGES.map((code) => ({ code, name: ownName(code) })).sort(
   (a, b) => a.name.localeCompare(b.name, 'en'),
 );
+
+/** What a language is called in another one, such as Spanish in English. */
+export const nameIn = (inLanguage: string, language: TaughtLanguage) =>
+  new Intl.DisplayNames(inLanguage, { type: 'language' }).of(language) ?? language;

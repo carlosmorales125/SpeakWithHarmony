@@ -54,11 +54,20 @@ const api = {
   conversation: {
     open: () => invoke('conversation:open'),
     startNew: () => invoke('conversation:new'),
-    send: (text: string) => invoke('conversation:send', text),
+    send: (message: IpcInput<'conversation:send'>) => invoke('conversation:send', message),
     retry: () => invoke('conversation:retry'),
     stop: () => invoke('conversation:stop'),
     onTurn: (listener: (turn: IpcPayload<'conversation:turn'>) => void) =>
       listen('conversation:turn', listener),
+  },
+  teaching: {
+    activity: () => invoke('teaching:activity'),
+    change: () => invoke('teaching:change'),
+    progress: () => invoke('teaching:progress'),
+    forgetItem: (id: number) => invoke('teaching:forgetItem', id),
+    forgetAll: () => invoke('teaching:forgetAll'),
+    onActivity: (listener: (activity: IpcPayload<'teaching:activity'>) => void) =>
+      listen('teaching:activity', listener),
   },
   voice: {
     status: () => invoke('voice:status'),

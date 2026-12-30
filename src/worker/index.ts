@@ -31,6 +31,7 @@ function serve(endpoint: Endpoint): void {
         memory.secrets = next;
       },
       'tutor:ask': (input) => tutor.ask(input),
+      'tutor:review': (input) => tutor.review(input),
       'tutor:stop': ({ askId }) => tutor.stop(askId),
       'voice:speak': (input) => voice.speak(input),
       'voice:listen': (input) => voice.listen(input),

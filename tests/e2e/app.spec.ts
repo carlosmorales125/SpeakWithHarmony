@@ -407,7 +407,7 @@ test('switches languages, comes back to the lesson, and starts a new one', async
     await expect(log(page)).toContainText('Remember this');
     await page.getByRole('button', { name: 'New lesson' }).click();
     await expect(log(page)).not.toContainText('Remember this');
-    await expect(log(page)).toContainText('Me llamo Harmony');
+    await expect(log(page)).toContainText('¡Hola de nuevo!');
     expect(problems).toEqual([]);
   } finally {
     await server.close();
@@ -513,4 +513,54 @@ test('listens, shows what she heard, and sends it', async ({ launch, userData })
   } finally {
     await server.close();
   }
+});
+
+test('plans the lesson, and shows what was learned', async ({ launch, userData }) => {
+  const server = await startModelServer();
+  const found = JSON.stringify({
+    items: [{ n: 0, text: '¡Buenas noches!', meaning: 'Good night!' }],
+    checks: [],
+    understanding: 'A2',
+    production: 'A1',
+  });
+  const isReview = (body: Record<string, unknown>) => JSON.stringify(body).includes('"checks');
+  server.state.answers = [({ body }) => (isReview(body) ? found : reply('¡Buenas noches!'))];
+  try {
+    const { page, problems } = await launch({ HARMONY_OLLAMA_URL: server.url });
+    await pickLanguages(page);
+    await page.evaluate(
+      (address) => window.api.models.setLocalServer({ kind: 'ollama', address }),
+      server.url,
+    );
+    await expect(page.getByText('Conversation', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Do something else' }).click();
+    await expect(page.getByText('because you wanted something else')).toBeVisible();
+    for (const text of ['How do I say good night?', 'Buenas noches']) {
+      await say(page, text);
+      await expect(log(page).getByText(text, { exact: true })).toBeVisible();
+      await expect(page.getByText('Harmony is thinking…')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Stop' })).toHaveCount(0, { timeout: 15_000 });
+    }
+    // A new lesson looks back at the last one.
+    await page.getByRole('button', { name: 'New lesson' }).click();
+    await expect(log(page)).toContainText('¡Hola de nuevo!');
+    await expect
+      .poll(() => page.evaluate(async () => (await window.api.teaching.progress())?.total))
+      .toBe(1);
+    await page.getByRole('button', { name: 'Progress' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByText('Good night!')).toBeVisible();
+    await expect(dialog.getByText('A2')).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await dialog.getByRole('combobox', { name: /^Writing/ }).selectOption('less');
+    await dialog.getByRole('button', { name: 'Remove ¡Buenas noches!' }).click();
+    await expect(dialog.getByText('Good night!')).toHaveCount(0);
+    expect(await page.evaluate(() => window.api.settings.get())).toMatchObject({
+      method_preferences: { writing: 'less' },
+    });
+    expect(problems).toEqual([]);
+  } finally {
+    await server.close();
+  }
+  expect(existsSync(join(userData, 'harmony.db'))).toBe(true);
 });

@@ -47,7 +47,7 @@ describe('openStorage', () => {
   it('deletes the turns of a deleted lesson', () => {
     const { database } = openStorage({ file, migrationsFolder, key: { state: 'none' } });
     const { client } = database!;
-    client.exec(`insert into lessons values ('a', 'en', 'es', 1, 1);
+    client.exec(`insert into lessons values ('a', 'en', 'es', 1, 1, 0);
       insert into turns (lesson_id, learner_text, created_at) values ('a', 'Hola', 1);
       delete from lessons;`);
     expect(client.prepare('select count(*) as n from turns').get()).toEqual({ n: 0 });

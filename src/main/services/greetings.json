@@ -2,156 +2,249 @@
   "ar": {
     "hello": "مرحبًا! اسمي هارموني.",
     "name": "ما اسمك؟",
-    "welcome": "يسعدني وجودك هنا. سنتعلّم معًا على مهل."
+    "welcome": "يسعدني وجودك هنا. سنتعلّم معًا على مهل.",
+    "again": "مرحبًا من جديد!",
+    "recall": "كيف تقول «{{meaning}}»؟",
+    "today": "كيف حالك اليوم؟"
   },
   "bg": {
     "hello": "Здравей! Казвам се Harmony.",
     "name": "Как се казваш?",
-    "welcome": "Радвам се, че си тук. Ще учим заедно с твоето темпо."
+    "welcome": "Радвам се, че си тук. Ще учим заедно с твоето темпо.",
+    "again": "Здравей отново!",
+    "recall": "Как се казва „{{meaning}}“?",
+    "today": "Как си днес?"
   },
   "cs": {
     "hello": "Ahoj! Jmenuju se Harmony.",
     "name": "Jak se jmenuješ?",
-    "welcome": "Mám radost, že jsi tady. Budeme se učit tvým tempem."
+    "welcome": "Mám radost, že jsi tady. Budeme se učit tvým tempem.",
+    "again": "Ahoj, ráda tě zase vidím!",
+    "recall": "Jak se řekne „{{meaning}}“?",
+    "today": "Jak se dnes máš?"
   },
   "da": {
     "hello": "Hej! Jeg hedder Harmony.",
     "name": "Hvad hedder du?",
-    "welcome": "Jeg er så glad for, at du er her. Vi lærer sammen i dit tempo."
+    "welcome": "Jeg er så glad for, at du er her. Vi lærer sammen i dit tempo.",
+    "again": "Hej igen!",
+    "recall": "Hvordan siger man “{{meaning}}”?",
+    "today": "Hvordan har du det i dag?"
   },
   "de": {
     "hello": "Hallo! Ich heiße Harmony.",
     "name": "Wie heißt du?",
-    "welcome": "Schön, dass du da bist. Wir lernen zusammen, in deinem Tempo."
+    "welcome": "Schön, dass du da bist. Wir lernen zusammen, in deinem Tempo.",
+    "again": "Hallo, schön, dich wiederzusehen!",
+    "recall": "Wie sagt man „{{meaning}}“?",
+    "today": "Wie geht es dir heute?"
   },
   "el": {
     "hello": "Γεια σου! Με λένε Harmony.",
     "name": "Πώς σε λένε;",
-    "welcome": "Χαίρομαι πολύ που είσαι εδώ. Θα μάθουμε μαζί, με τον δικό σου ρυθμό."
+    "welcome": "Χαίρομαι πολύ που είσαι εδώ. Θα μάθουμε μαζί, με τον δικό σου ρυθμό.",
+    "again": "Γεια σου και πάλι!",
+    "recall": "Πώς λέμε «{{meaning}}»;",
+    "today": "Πώς είσαι σήμερα;"
   },
   "en": {
     "hello": "Hello! My name is Harmony.",
     "name": "What is your name?",
-    "welcome": "I'm so happy you're here. We'll learn together, at your pace."
+    "welcome": "I'm so happy you're here. We'll learn together, at your pace.",
+    "again": "Hello again!",
+    "recall": "How do you say “{{meaning}}”?",
+    "today": "How are you today?"
   },
   "es": {
     "hello": "¡Hola! Me llamo Harmony.",
     "name": "¿Cómo te llamas?",
-    "welcome": "Me alegra mucho que estés aquí. Vamos a aprender juntos, a tu ritmo."
+    "welcome": "Me alegra mucho que estés aquí. Vamos a aprender juntos, a tu ritmo.",
+    "again": "¡Hola de nuevo!",
+    "recall": "¿Cómo se dice «{{meaning}}»?",
+    "today": "¿Cómo estás hoy?"
   },
   "et": {
     "hello": "Tere! Minu nimi on Harmony.",
     "name": "Mis sinu nimi on?",
-    "welcome": "Mul on nii hea meel, et oled siin. Õpime koos, sinu tempos."
+    "welcome": "Mul on nii hea meel, et oled siin. Õpime koos, sinu tempos.",
+    "again": "Tere jälle!",
+    "recall": "Kuidas öelda „{{meaning}}“?",
+    "today": "Kuidas sul täna läheb?"
   },
   "fi": {
     "hello": "Hei! Minun nimeni on Harmony.",
     "name": "Mikä sinun nimesi on?",
-    "welcome": "Ihanaa, että olet täällä. Opimme yhdessä sinun tahtiisi."
+    "welcome": "Ihanaa, että olet täällä. Opimme yhdessä sinun tahtiisi.",
+    "again": "Hei taas!",
+    "recall": "Miten sanotaan ”{{meaning}}”?",
+    "today": "Mitä sinulle kuuluu tänään?"
   },
   "fr": {
     "hello": "Bonjour ! Je m’appelle Harmony.",
     "name": "Comment tu t’appelles ?",
-    "welcome": "Je suis ravie que tu sois là. On va apprendre ensemble, à ton rythme."
+    "welcome": "Je suis ravie que tu sois là. On va apprendre ensemble, à ton rythme.",
+    "again": "Bonjour, quel plaisir de te revoir !",
+    "recall": "Comment dit-on « {{meaning}} » ?",
+    "today": "Comment vas-tu aujourd'hui ?"
   },
   "hi": {
     "hello": "नमस्ते! मेरा नाम हार्मनी है।",
     "name": "आपका नाम क्या है?",
-    "welcome": "मुझे बहुत खुशी है कि आप यहाँ हैं। हम साथ मिलकर आपकी गति से सीखेंगे।"
+    "welcome": "मुझे बहुत खुशी है कि आप यहाँ हैं। हम साथ मिलकर आपकी गति से सीखेंगे।",
+    "again": "फिर से नमस्ते!",
+    "recall": "“{{meaning}}” कैसे कहते हैं?",
+    "today": "आज आप कैसे हैं?"
   },
   "hr": {
     "hello": "Bok! Zovem se Harmony.",
     "name": "Kako se zoveš?",
-    "welcome": "Drago mi je što si ovdje. Učit ćemo zajedno, tvojim tempom."
+    "welcome": "Drago mi je što si ovdje. Učit ćemo zajedno, tvojim tempom.",
+    "again": "Bok, drago mi je što se opet vidimo!",
+    "recall": "Kako se kaže „{{meaning}}”?",
+    "today": "Kako si danas?"
   },
   "hu": {
     "hello": "Szia! Harmony vagyok.",
     "name": "Hogy hívnak?",
-    "welcome": "Nagyon örülök, hogy itt vagy. Együtt tanulunk, a te tempódban."
+    "welcome": "Nagyon örülök, hogy itt vagy. Együtt tanulunk, a te tempódban.",
+    "again": "Szia újra!",
+    "recall": "Hogy mondják azt, hogy „{{meaning}}”?",
+    "today": "Hogy vagy ma?"
   },
   "id": {
     "hello": "Halo! Namaku Harmony.",
     "name": "Siapa namamu?",
-    "welcome": "Aku senang sekali kamu ada di sini. Kita akan belajar bersama, sesuai kecepatanmu."
+    "welcome": "Aku senang sekali kamu ada di sini. Kita akan belajar bersama, sesuai kecepatanmu.",
+    "again": "Halo lagi!",
+    "recall": "Bagaimana cara mengatakan “{{meaning}}”?",
+    "today": "Apa kabar hari ini?"
   },
   "it": {
     "hello": "Ciao! Mi chiamo Harmony.",
     "name": "Come ti chiami?",
-    "welcome": "Sono felice che tu sia qui. Impareremo insieme, al tuo ritmo."
+    "welcome": "Sono felice che tu sia qui. Impareremo insieme, al tuo ritmo.",
+    "again": "Ciao, che bello rivederti!",
+    "recall": "Come si dice «{{meaning}}»?",
+    "today": "Come stai oggi?"
   },
   "ja": {
     "hello": "こんにちは！ハーモニーです。",
     "name": "お名前は何ですか？",
-    "welcome": "来てくれてうれしいです。あなたのペースで、一緒に学びましょう。"
+    "welcome": "来てくれてうれしいです。あなたのペースで、一緒に学びましょう。",
+    "again": "こんにちは、また会えましたね！",
+    "recall": "「{{meaning}}」は何と言いますか？",
+    "today": "今日の調子はどうですか？"
   },
   "ko": {
     "hello": "안녕하세요! 저는 하모니예요.",
     "name": "이름이 뭐예요?",
-    "welcome": "만나서 정말 반가워요. 편한 속도로 함께 배워요."
+    "welcome": "만나서 정말 반가워요. 편한 속도로 함께 배워요.",
+    "again": "안녕하세요, 또 만났네요!",
+    "recall": "“{{meaning}}”은(는) 어떻게 말해요?",
+    "today": "오늘 기분이 어때요?"
   },
   "lt": {
     "hello": "Sveiki! Mano vardas Harmony.",
     "name": "Koks jūsų vardas?",
-    "welcome": "Labai džiaugiuosi, kad esate čia. Mokysimės kartu, jūsų tempu."
+    "welcome": "Labai džiaugiuosi, kad esate čia. Mokysimės kartu, jūsų tempu.",
+    "again": "Labas, malonu vėl tave matyti!",
+    "recall": "Kaip pasakyti „{{meaning}}“?",
+    "today": "Kaip šiandien laikaisi?"
   },
   "lv": {
     "hello": "Sveiki! Mani sauc Harmony.",
     "name": "Kā tevi sauc?",
-    "welcome": "Es ļoti priecājos, ka esi šeit. Mācīsimies kopā, tavā tempā."
+    "welcome": "Es ļoti priecājos, ka esi šeit. Mācīsimies kopā, tavā tempā.",
+    "again": "Sveiki, prieks tevi atkal redzēt!",
+    "recall": "Kā pateikt “{{meaning}}”?",
+    "today": "Kā tev šodien klājas?"
   },
   "nl": {
     "hello": "Hallo! Ik heet Harmony.",
     "name": "Hoe heet jij?",
-    "welcome": "Wat fijn dat je er bent. We leren samen, in jouw tempo."
+    "welcome": "Wat fijn dat je er bent. We leren samen, in jouw tempo.",
+    "again": "Hallo, fijn je weer te zien!",
+    "recall": "Hoe zeg je ‘{{meaning}}’?",
+    "today": "Hoe gaat het vandaag met je?"
   },
   "pl": {
     "hello": "Cześć! Mam na imię Harmony.",
     "name": "Jak masz na imię?",
-    "welcome": "Bardzo się cieszę, że tu jesteś. Będziemy uczyć się razem, w twoim tempie."
+    "welcome": "Bardzo się cieszę, że tu jesteś. Będziemy uczyć się razem, w twoim tempie.",
+    "again": "Cześć, miło cię znowu widzieć!",
+    "recall": "Jak powiedzieć „{{meaning}}”?",
+    "today": "Jak się dziś masz?"
   },
   "pt": {
     "hello": "Olá! Meu nome é Harmony.",
     "name": "Qual é o seu nome?",
-    "welcome": "Que bom ter você aqui. Vamos aprender juntos, no seu ritmo."
+    "welcome": "Que bom ter você aqui. Vamos aprender juntos, no seu ritmo.",
+    "again": "Olá de novo!",
+    "recall": "Como se diz “{{meaning}}”?",
+    "today": "Como você está hoje?"
   },
   "ro": {
     "hello": "Bună! Mă numesc Harmony.",
     "name": "Cum te cheamă?",
-    "welcome": "Mă bucur mult că ești aici. Vom învăța împreună, în ritmul tău."
+    "welcome": "Mă bucur mult că ești aici. Vom învăța împreună, în ritmul tău.",
+    "again": "Bună din nou!",
+    "recall": "Cum se spune „{{meaning}}”?",
+    "today": "Ce mai faci astăzi?"
   },
   "ru": {
     "hello": "Привет! Меня зовут Гармония.",
     "name": "Как тебя зовут?",
-    "welcome": "Я очень рада, что ты здесь. Будем учиться вместе, в твоём темпе."
+    "welcome": "Я очень рада, что ты здесь. Будем учиться вместе, в твоём темпе.",
+    "again": "Привет, рада снова тебя видеть!",
+    "recall": "Как сказать «{{meaning}}»?",
+    "today": "Как у тебя сегодня дела?"
   },
   "sk": {
     "hello": "Ahoj! Volám sa Harmony.",
     "name": "Ako sa voláš?",
-    "welcome": "Teším sa, že si tu. Budeme sa učiť spolu, tvojím tempom."
+    "welcome": "Teším sa, že si tu. Budeme sa učiť spolu, tvojím tempom.",
+    "again": "Ahoj, rada ťa zase vidím!",
+    "recall": "Ako sa povie „{{meaning}}“?",
+    "today": "Ako sa dnes máš?"
   },
   "sl": {
     "hello": "Živijo! Ime mi je Harmony.",
     "name": "Kako ti je ime?",
-    "welcome": "Vesela sem, da si tu. Učili se bomo skupaj, v tvojem tempu."
+    "welcome": "Vesela sem, da si tu. Učili se bomo skupaj, v tvojem tempu.",
+    "again": "Živijo, lepo te je spet videti!",
+    "recall": "Kako se reče „{{meaning}}“?",
+    "today": "Kako si danes?"
   },
   "sv": {
     "hello": "Hej! Jag heter Harmony.",
     "name": "Vad heter du?",
-    "welcome": "Vad roligt att du är här. Vi lär oss tillsammans, i din takt."
+    "welcome": "Vad roligt att du är här. Vi lär oss tillsammans, i din takt.",
+    "again": "Hej igen!",
+    "recall": "Hur säger man ”{{meaning}}”?",
+    "today": "Hur mår du i dag?"
   },
   "tr": {
     "hello": "Merhaba! Benim adım Harmony.",
     "name": "Senin adın ne?",
-    "welcome": "Burada olmana çok sevindim. Senin hızında, birlikte öğreneceğiz."
+    "welcome": "Burada olmana çok sevindim. Senin hızında, birlikte öğreneceğiz.",
+    "again": "Tekrar merhaba!",
+    "recall": "“{{meaning}}” nasıl denir?",
+    "today": "Bugün nasılsın?"
   },
   "uk": {
     "hello": "Привіт! Мене звати Harmony.",
     "name": "Як тебе звати?",
-    "welcome": "Я дуже рада, що ти тут. Будемо вчитися разом, у твоєму темпі."
+    "welcome": "Я дуже рада, що ти тут. Будемо вчитися разом, у твоєму темпі.",
+    "again": "Привіт, рада знову тебе бачити!",
+    "recall": "Як сказати «{{meaning}}»?",
+    "today": "Як у тебе сьогодні справи?"
   },
   "vi": {
     "hello": "Xin chào! Tôi tên là Harmony.",
     "name": "Bạn tên là gì?",
-    "welcome": "Tôi rất vui vì bạn ở đây. Chúng ta sẽ cùng học theo nhịp độ của bạn."
+    "welcome": "Tôi rất vui vì bạn ở đây. Chúng ta sẽ cùng học theo nhịp độ của bạn.",
+    "again": "Chào bạn, rất vui được gặp lại!",
+    "recall": "“{{meaning}}” nói thế nào?",
+    "today": "Hôm nay bạn thế nào?"
   }
 }

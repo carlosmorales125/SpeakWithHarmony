@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { and, asc, desc, eq, isNotNull, lt } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, gte, isNotNull, isNull, lt } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   labelSchema,
@@ -21,11 +21,18 @@ export interface LanguagePair {
   known: TaughtLanguage;
   learning: TaughtLanguage;
 }
-export type SavedTurn = Omit<Turn, 'answering'>;
-export type TurnChange = Partial<Pick<SavedTurn, 'label' | 'mood' | 'lines' | 'problem'>>;
-type SavedLesson = Omit<Lesson, 'turns'>;
+export type SavedTurn = Omit<Turn, 'answering'> & { activityId: number | null };
+export type TurnChange = Partial<
+  Pick<SavedTurn, 'label' | 'mood' | 'lines' | 'problem' | 'activityId'>
+>;
+export type SavedLesson = Omit<Lesson, 'turns'>;
 
 const linesSchema = z.array(lineSchema);
+const ABOUT_THE_LESSON = and(
+  eq(turns.label, 'lesson'),
+  isNotNull(turns.learnerText),
+  isNull(turns.problem),
+);
 const languageSchema = z.enum(TAUGHT_LANGUAGES);
 
 /** A damaged value is left out, so one bad row can't close a lesson. */
@@ -40,6 +47,8 @@ function readTurn(row: typeof turns.$inferSelect): SavedTurn {
     id: row.id,
     lessonId: row.lessonId,
     learnerText: row.learnerText,
+    spoken: row.spoken,
+    activityId: row.activityId,
     label: labelSchema.nullable().catch(null).parse(row.label),
     mood: moodSchema.nullable().catch(null).parse(row.mood),
     lines: linesSchema.catch([]).parse(lines),
@@ -80,6 +89,7 @@ export class LessonStore {
       learningLanguage: learning,
       createdAt: at,
       updatedAt: at,
+      reviewedTurn: 0,
     };
     this.database.db.insert(lessons).values(row).run();
     return readLesson(row);
@@ -127,12 +137,19 @@ export class LessonStore {
    * Saves what the learner said, before Harmony is asked. It counts as interrupted until her
    * answer ends, so a crash needs no cleaning up.
    */
-  addTurn(lessonId: string, learnerText: string): SavedTurn {
+  addTurn(
+    lessonId: string,
+    learnerText: string,
+    { spoken = false, activityId = null }: { spoken?: boolean; activityId?: number | null } = {},
+  ): SavedTurn {
     return this.database.db.transaction((tx) => {
       const at = this.now();
       const row = tx
         .insert(turns)
-        .values({ lessonId, learnerText, problem: 'interrupted', createdAt: at })
+        .values({
+          ...{ lessonId, learnerText, spoken, activityId },
+          ...{ problem: 'interrupted', createdAt: at },
+        })
         .returning()
         .get();
       tx.update(lessons).set({ updatedAt: at }).where(eq(lessons.id, lessonId)).run();
@@ -159,6 +176,64 @@ export class LessonStore {
       .returning()
       .get();
     return readTurn(row);
+  }
+
+  /** When the learner last said something in it, or when it began. */
+  lastUsed(lessonId: string): number {
+    const row = this.database.db.select().from(lessons).where(eq(lessons.id, lessonId)).get();
+    return row?.updatedAt ?? 0;
+  }
+
+  /** Whether the learner ever had an answer in these languages. */
+  hasLearned({ known, learning }: LanguagePair): boolean {
+    const row = this.database.db
+      .select({ id: turns.id })
+      .from(turns)
+      .innerJoin(lessons, eq(turns.lessonId, lessons.id))
+      .where(
+        and(
+          eq(lessons.knownLanguage, known),
+          eq(lessons.learningLanguage, learning),
+          ABOUT_THE_LESSON,
+        ),
+      )
+      .limit(1)
+      .get();
+    return row !== undefined;
+  }
+
+  /** Lessons with at least this many answered turns that no review has seen, oldest first. */
+  unreviewed(atLeast: number): SavedLesson[] {
+    return this.database.db
+      .select({ lesson: lessons })
+      .from(lessons)
+      .innerJoin(turns, eq(turns.lessonId, lessons.id))
+      .where(and(gt(turns.id, lessons.reviewedTurn), ABOUT_THE_LESSON))
+      .groupBy(lessons.id)
+      .having(gte(count(), atLeast))
+      .orderBy(asc(lessons.updatedAt))
+      .all()
+      .map(({ lesson }) => readLesson(lesson));
+  }
+
+  /** Only turns about the lesson: nothing else the learner said is looked at again. */
+  toReview(lessonId: string): SavedTurn[] {
+    const rows = this.database.db
+      .select({ turn: turns })
+      .from(turns)
+      .innerJoin(lessons, eq(turns.lessonId, lessons.id))
+      .where(and(eq(lessons.id, lessonId), gt(turns.id, lessons.reviewedTurn), ABOUT_THE_LESSON))
+      .orderBy(asc(turns.id))
+      .all();
+    return rows.map(({ turn }) => readTurn(turn));
+  }
+
+  setReviewed(lessonId: string, turnId: number): void {
+    this.database.db
+      .update(lessons)
+      .set({ reviewedTurn: turnId })
+      .where(eq(lessons.id, lessonId))
+      .run();
   }
 
   addUsage(usage: Usage): void {

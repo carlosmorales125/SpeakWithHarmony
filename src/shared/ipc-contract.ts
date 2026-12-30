@@ -9,6 +9,7 @@ import {
   saveKeyInputSchema,
 } from './openrouter';
 import { settingsSchema, windowPatchSchema } from './settings';
+import { activitySchema, progressSchema } from './teaching';
 import {
   framesSchema,
   listenResultSchema,
@@ -76,9 +77,19 @@ export const ipcContract = {
   'conversation:open': { input: z.void(), output: lessonSchema.nullable() },
   'conversation:new': { input: z.void(), output: lessonSchema.nullable() },
   /** Returns once the message is saved. The turn itself comes as `conversation:turn` events. */
-  'conversation:send': { input: messageSchema, output: turnSchema },
+  'conversation:send': {
+    input: z.strictObject({ text: messageSchema, spoken: z.boolean() }),
+    output: turnSchema,
+  },
   'conversation:retry': { input: z.void(), output: turnSchema },
   'conversation:stop': { input: z.void(), output: z.void() },
+  /** What the lesson is doing now. */
+  'teaching:activity': { input: z.void(), output: activitySchema.nullable() },
+  /** The learner wants to do something else. */
+  'teaching:change': { input: z.void(), output: activitySchema.nullable() },
+  'teaching:progress': { input: z.void(), output: progressSchema.nullable() },
+  'teaching:forgetItem': { input: z.number().int(), output: progressSchema.nullable() },
+  'teaching:forgetAll': { input: z.void(), output: progressSchema.nullable() },
   'voice:status': { input: z.void(), output: voiceStatusSchema },
   /** Returns at once. Progress comes as `voice:status` events. */
   'voice:download': { input: z.enum(VOICE_PARTS), output: z.void() },
@@ -97,6 +108,8 @@ export const ipcContract = {
 export const ipcEvents = {
   /** A turn as it is now. Sent when it starts, for every line, and when she is done. */
   'conversation:turn': turnSchema,
+  /** The next activity began. */
+  'teaching:activity': activitySchema.nullable(),
   'voice:status': voiceStatusSchema,
   ...voiceEvents,
 };

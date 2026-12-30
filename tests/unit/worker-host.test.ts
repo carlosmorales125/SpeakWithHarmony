@@ -46,6 +46,7 @@ class FakeProcess implements WorkerProcess {
             usage: null,
           }),
           'tutor:stop': () => {},
+          'tutor:review': () => ({ findings: null, usage: null }),
           'voice:speak': () => null,
           'voice:listen': () => {},
           'voice:stopListening': () => {},
