@@ -3,7 +3,7 @@ import { TAUGHT_LANGUAGES, type TaughtLanguage } from '../../../src/shared/langu
 
 /**
  * A page's address in a language: English at the root, the others under their code. Pages end in
- * a slash, as Cloudflare Pages serves them.
+ * a slash, as Cloudflare serves them.
  */
 export const localePath = (code: TaughtLanguage, path = '/') =>
   `${code === 'en' ? '' : `/${code}`}${path.endsWith('/') ? path : `${path}/`}`;

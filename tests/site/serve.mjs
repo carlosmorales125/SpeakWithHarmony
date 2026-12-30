@@ -1,4 +1,4 @@
-// Serves the built site the way Cloudflare Pages does, with the headers of `_headers`, and stands
+// Serves the built site the way Cloudflare does, with the headers of `_headers`, and stands
 // in for the email API.
 import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';

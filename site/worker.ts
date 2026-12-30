@@ -1,11 +1,11 @@
 /**
- * Cloudflare Pages Function for `/` only: a first visit goes to the reader's language, chosen from
+ * Runs for `/` only (`run_worker_first` in wrangler.toml): a first visit goes to the reader's language, chosen from
  * the browser's Accept-Language header the same way the app chooses (`firstTaught`). Deep links
  * never come here, so they always open what was shared. A language picked in the switcher is kept
  * in localStorage, which a server can't read: the page this sends to (`?from=root`) checks it and
  * moves on if the reader chose another language (`site/src/components/language-memory.ts`).
  */
-import { firstTaught } from '../../src/shared/languages';
+import { firstTaught } from '../src/shared/languages';
 
 /** The site's URL segment for the best language in an Accept-Language header ('en' for none). */
 export function languageFromHeader(header: string | null): string {
@@ -43,12 +43,12 @@ const secured = (response: Response) => {
   return response;
 };
 
-interface Context {
-  request: Request;
-  next: () => Promise<Response>;
+interface Env {
+  /** The built site. */
+  ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
-export async function onRequest({ request, next }: Context): Promise<Response> {
+async function answer(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   // A click on the site (such as the language switcher), or a visit that asks for English.
   const stay =
@@ -64,8 +64,10 @@ export async function onRequest({ request, next }: Context): Promise<Response> {
       }),
     );
   }
-  const page = await next();
+  const page = await env.ASSETS.fetch(request);
   const reply = new Response(page.body, page);
   reply.headers.append('vary', 'Accept-Language');
   return secured(reply);
 }
+
+export default { fetch: answer };

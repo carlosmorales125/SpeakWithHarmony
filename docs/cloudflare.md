@@ -4,9 +4,8 @@ Status on 2026-12-30:
 
 - **Live:** the email API (`harmony-email` at api.speakwithharmony.com), its database `harmony-signups`, and the Turnstile widget "SpeakWithHarmony Support". The site key is in the repository variable `SITE_TURNSTILE_SITE_KEY`, and the secret only in the Worker.
 - **Made by accident:** a Worker called `speakwithharmony`, a copy of the email API without an address. Wrangler 4.177.0 no longer creates a Pages project with `wrangler pages project create`: it deploys the current folder as a Worker, and took api.speakwithharmony.com along until `harmony-email` was deployed again. Don't run `wrangler pages` commands in this repo. The copy can be deleted once Carlos agrees.
-- **Not created yet:** a home for the website. Carlos chooses between Workers and Pages.
-- **Decided by Carlos on 2026-12-30:** the site goes live when the first download is available. Publishing the 1.0 release starts the Site workflow, which refuses to deploy while the newest release has no downloads. Before that release: choose the site's home and adjust the workflow to it, merge to `main` (the workflow runs from there), and add the two Cloudflare secrets on GitHub.
-- **At launch:** deploy `harmony-www`.
+- **Prepared, not deployed:** the website as the Worker `harmony-site` (`site/wrangler.toml`), and `harmony-www`. Workers replaced the planned Pages project because Wrangler now steers Pages to Workers, and a Worker connects the main domain by itself.
+- **Decided by Carlos on 2026-12-30:** the site goes live when the first download is available. Publishing the 1.0 release starts the Site workflow, which refuses to deploy while the newest release has no downloads. The two Cloudflare secrets are on GitHub since 2026-12-30. Before that release: merge to `main`, because the workflow runs from there.
 
 The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's `worker/` folder, `site/` folder and Site workflow.
 
@@ -14,14 +13,11 @@ The domain speakwithharmony.com is registered on Cloudflare. The model is Alex's
 
 | Piece | Name | Command |
 | --- | --- | --- |
-| Website | Pages project `speakwithharmony` | `npx wrangler pages project create speakwithharmony`, then `npx wrangler pages deploy` from the Site workflow |
+| Website | Worker `harmony-site` at `speakwithharmony.com` (`custom_domain = true`) | `npx wrangler deploy --config site/wrangler.toml`, only from the Site workflow |
 | Email API | Worker `harmony-email` at `api.speakwithharmony.com` (`custom_domain = true`, which creates the DNS record) | `npx wrangler deploy` |
 | Email list | D1 database `harmony-signups` | `npx wrangler d1 create harmony-signups`, then `npx wrangler d1 migrations apply harmony-signups --remote` |
 | Bot check | Turnstile widget for speakwithharmony.com | `npx wrangler turnstile widget` (alpha), or the dashboard |
 | www redirect | Worker `harmony-www` at `www.speakwithharmony.com` (`custom_domain = true`) | `npx wrangler deploy --config www/wrangler.toml` |
-| Main domain | `speakwithharmony.com` on the Pages project | Not in Wrangler, see below |
-
-Wrangler (checked in 4.177.0) has no command for DNS records or for attaching a domain to Pages. Use the Cloudflare API with a token limited to Pages: Edit and DNS: Edit for the speakwithharmony.com zone: attach the domain to the project, then add the CNAME to the project's `pages.dev` address. Without a token, Carlos attaches the domain in the Pages dashboard, which adds the record by itself.
 
 ## Email API
 

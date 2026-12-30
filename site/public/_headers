@@ -1,4 +1,4 @@
-# Cloudflare Pages headers. No cookies, no third-party scripts, except Turnstile on the email form.
+# Cloudflare headers. No cookies, no third-party scripts, except Turnstile on the email form.
 # `no-transform`: Cloudflare must not change the pages. It would put a script in place of each email
 # address, which breaks those links without JavaScript, and may add its analytics script.
 /*
