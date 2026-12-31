@@ -27,6 +27,8 @@ const menu = [
   { href: '/download', text: t('nav.download') },
   { href: '/support', text: t('nav.support') },
 ];
+// The company's name in the sentence is the link.
+const [before, after] = t('footer.by').split('Quanhex');
 const languages = TAUGHT_LANGUAGES.map((one) => ({
   code: one,
   name: ownName(one),
@@ -78,7 +80,7 @@ const languages = TAUGHT_LANGUAGES.map((one) => ({
         </ul>
       </nav>
       <details class="picker">
-        <summary>{t('nav.language')}: <span lang={code}>{ownName(code)}</span></summary>
+        <summary><span class="picker-label">{t('nav.language')}: </span><span lang={code}>{ownName(code)}</span></summary>
         <ul>
           {
             languages.map((one) => (
@@ -114,7 +116,7 @@ const languages = TAUGHT_LANGUAGES.map((one) => ({
             <li><a href={`mailto:${CONTACT}`}>{t('footer.contact')}</a></li>
           </ul>
         </nav>
-        <p>{t('footer.by')}</p>
+        <p>{before}<a href="https://quanhex.com">Quanhex</a>{after}</p>
       </div>
     </footer>
     <script>
