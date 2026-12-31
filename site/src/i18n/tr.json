@@ -9,7 +9,8 @@
     "main": "Ana menü",
     "download": "İndir",
     "support": "Harmony’yi destekle",
-    "language": "Dil"
+    "language": "Dil",
+    "blog": "Blog"
   },
   "home": {
     "title": "Yüz yüze konuşabileceğin ücretsiz bir dil öğretmeni.",
@@ -126,6 +127,15 @@
     "binding": "Geçerli olan İngilizce metindir.",
     "version": "{{date}} tarihli sürüm",
     "draft": "Taslak: Bu metni henüz bir avukat incelemedi."
+  },
+  "blog": {
+    "lead": "Harmony’den haberler ve dil öğrenme fikirleri.",
+    "english": "Bu metin henüz Türkçe olmadığı için İngilizce gösteriliyor.",
+    "back": "Tüm yazılar"
+  },
+  "changelog": {
+    "title": "Değişiklikler",
+    "lead": "Harmony’nin her sürümünde neler değişti."
   },
   "footer": {
     "label": "Harmony hakkında daha fazlası",

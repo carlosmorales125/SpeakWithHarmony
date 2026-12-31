@@ -9,7 +9,8 @@
     "main": "Huvudmeny",
     "download": "Ladda ner",
     "support": "Stöd Harmony",
-    "language": "Språk"
+    "language": "Språk",
+    "blog": "Blogg"
   },
   "home": {
     "title": "En gratis språklärare som du kan prata med, ansikte mot ansikte.",
@@ -126,6 +127,15 @@
     "binding": "Det är den engelska texten som gäller.",
     "version": "Version från {{date}}",
     "draft": "Utkast: texten har inte granskats av en jurist än."
+  },
+  "blog": {
+    "lead": "Nytt om Harmony och idéer för språkinlärning.",
+    "english": "Den här texten finns inte på svenska än, så den visas på engelska.",
+    "back": "Alla inlägg"
+  },
+  "changelog": {
+    "title": "Ändringar",
+    "lead": "Vad som har ändrats i varje version av Harmony."
   },
   "footer": {
     "label": "Mer om Harmony",

@@ -9,7 +9,8 @@
     "main": "Menú principal",
     "download": "Descargar",
     "support": "Apoyar a Harmony",
-    "language": "Idioma"
+    "language": "Idioma",
+    "blog": "Blog"
   },
   "home": {
     "title": "Una tutora de idiomas gratuita con la que puedes hablar, cara a cara.",
@@ -126,6 +127,15 @@
     "binding": "El texto en inglés es el que tiene validez.",
     "version": "Versión del {{date}}",
     "draft": "Borrador: un abogado aún no ha revisado este texto."
+  },
+  "blog": {
+    "lead": "Novedades de Harmony e ideas para aprender idiomas.",
+    "english": "Este texto aún no está disponible en español, por eso se muestra en inglés.",
+    "back": "Todas las entradas"
+  },
+  "changelog": {
+    "title": "Cambios",
+    "lead": "Qué cambió en cada versión de Harmony."
   },
   "footer": {
     "label": "Más sobre Harmony",

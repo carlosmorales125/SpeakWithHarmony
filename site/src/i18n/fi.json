@@ -9,7 +9,8 @@
     "main": "Päävalikko",
     "download": "Lataa",
     "support": "Tue Harmonya",
-    "language": "Kieli"
+    "language": "Kieli",
+    "blog": "Blogi"
   },
   "home": {
     "title": "Ilmainen kieltenopettaja, jonka kanssa voit puhua kasvotusten.",
@@ -126,6 +127,15 @@
     "binding": "Englanninkielinen teksti on sitova.",
     "version": "Versio: {{date}}",
     "draft": "Luonnos: juristi ei ole vielä tarkistanut tätä tekstiä."
+  },
+  "blog": {
+    "lead": "Uutisia Harmonysta ja ideoita kielen oppimiseen.",
+    "english": "Tätä tekstiä ei ole vielä suomeksi, joten se näytetään englanniksi.",
+    "back": "Kaikki julkaisut"
+  },
+  "changelog": {
+    "title": "Muutokset",
+    "lead": "Mitä kussakin Harmonyn versiossa on muuttunut."
   },
   "footer": {
     "label": "Lisää Harmonysta",

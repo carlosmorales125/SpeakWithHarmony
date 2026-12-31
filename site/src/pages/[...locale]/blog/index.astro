@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { translator } from '../../../i18n';
+import { languagePaths, localePath } from '../../../i18n/paths';
+import { postsFor } from '../../../lib/blog';
+
+export const getStaticPaths = languagePaths;
+const { code } = Astro.props;
+const i18n = translator(code);
+const { t } = i18n;
+---
+
+<Base i18n={i18n} path="/blog" title={t('nav.blog')} description={t('blog.lead')}>
+  <div class="wrap page">
+    <h1>{t('nav.blog')}</h1>
+    <p class="lead">{t('blog.lead')}</p>
+    <ul class="posts">
+      {
+        postsFor(code).map(({ slug, title, description, date, language }) => (
+          <li>
+            <h2 lang={language} dir="auto">
+              <a href={localePath(code, `/blog/${slug}`)}>{title}</a>
+            </h2>
+            <p class="soft">
+              <time datetime={date}>{i18n.date(date)}</time>
+            </p>
+            <p lang={language} dir="auto">
+              {description}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <p><a href={`${localePath(code, '/blog')}rss.xml`}>RSS</a></p>
+  </div>
+</Base>

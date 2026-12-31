@@ -4,7 +4,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TAUGHT_LANGUAGES } from '../../src/shared/languages';
 
-const PAGES = ['/', '/download/', '/support/', '/terms/', '/privacy/'];
+const POSTS = readdirSync('site/src/content/blog/en').map(
+  (file) => `/blog/${file.replace(/\.md$/, '')}/`,
+);
+const PAGES = [
+  ...['/', '/download/', '/support/', '/terms/', '/privacy/', '/changelog/', '/blog/'],
+  ...POSTS,
+];
 const at = (code: string, path: string) => (code === 'en' ? path : `/${code}${path}`);
 
 function watch(page: Page): string[] {
@@ -78,6 +84,26 @@ test('keeps the header tidy on a phone, in every language', async ({ page }) => 
   await expect(page.getByRole('link', { name: 'Français' })).toBeVisible();
   const wide = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(wide).toBeLessThanOrEqual(360);
+});
+
+test('shows posts and changes, and says when they are in English', async ({ page }) => {
+  await page.goto('/es/');
+  await page.getByRole('link', { name: 'Blog' }).click();
+  await page.getByRole('link', { name: /Meet Harmony/ }).click();
+  await expect(page.getByText('Este texto aún no está disponible en español')).toBeVisible();
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    'https://speakwithharmony.com/blog/meet-harmony/',
+  );
+  // Links in a post stay in the reader's language.
+  await page.getByRole('link', { name: 'Download Harmony' }).click();
+  await expect(page).toHaveURL('/es/download/');
+  await page.getByRole('link', { name: 'Cambios' }).click();
+  await expect(page.getByRole('heading', { name: /1\.0\.0/ })).toBeVisible();
+  // HTML in the notes is shown as text.
+  await expect(page.getByText('<script>alert(1)</script>')).toBeVisible();
+  const feed = await page.request.get('/blog/rss.xml');
+  expect(await feed.text()).toContain('https://speakwithharmony.com/blog/meet-harmony/');
 });
 
 test('remembers the language someone picked', async ({ page }) => {

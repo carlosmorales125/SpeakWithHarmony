@@ -9,7 +9,8 @@
     "main": "Hovedmenu",
     "download": "Download",
     "support": "Støt Harmony",
-    "language": "Sprog"
+    "language": "Sprog",
+    "blog": "Blog"
   },
   "home": {
     "title": "En gratis sproglærer, du kan tale med ansigt til ansigt.",
@@ -126,6 +127,15 @@
     "binding": "Det er den engelske tekst, der gælder.",
     "version": "Version fra {{date}}",
     "draft": "Udkast: En jurist har ikke gennemgået teksten endnu."
+  },
+  "blog": {
+    "lead": "Nyt om Harmony og idéer til at lære et sprog.",
+    "english": "Denne tekst findes endnu ikke på dansk, så den vises på engelsk.",
+    "back": "Alle indlæg"
+  },
+  "changelog": {
+    "title": "Ændringer",
+    "lead": "Hvad der er ændret i hver version af Harmony."
   },
   "footer": {
     "label": "Mere om Harmony",

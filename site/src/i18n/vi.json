@@ -9,7 +9,8 @@
     "main": "Menu chính",
     "download": "Tải xuống",
     "support": "Ủng hộ Harmony",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "blog": "Blog"
   },
   "home": {
     "title": "Gia sư ngôn ngữ miễn phí để bạn trò chuyện, mặt đối mặt.",
@@ -126,6 +127,15 @@
     "binding": "Bản tiếng Anh là bản có giá trị.",
     "version": "Phiên bản ngày {{date}}",
     "draft": "Bản nháp: luật sư chưa xem xét văn bản này."
+  },
+  "blog": {
+    "lead": "Tin tức về Harmony và ý tưởng học ngôn ngữ.",
+    "english": "Bài này chưa có bằng tiếng Việt nên được hiển thị bằng tiếng Anh.",
+    "back": "Tất cả bài viết"
+  },
+  "changelog": {
+    "title": "Nhật ký thay đổi",
+    "lead": "Những thay đổi trong từng phiên bản Harmony."
   },
   "footer": {
     "label": "Thêm về Harmony",

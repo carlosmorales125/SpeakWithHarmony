@@ -9,7 +9,8 @@
     "main": "Menu główne",
     "download": "Pobierz",
     "support": "Wesprzyj Harmony",
-    "language": "Język"
+    "language": "Język",
+    "blog": "Blog"
   },
   "home": {
     "title": "Darmowa nauczycielka języków, z którą porozmawiasz twarzą w twarz.",
@@ -126,6 +127,15 @@
     "binding": "Wiążący jest tekst angielski.",
     "version": "Wersja z dnia {{date}}",
     "draft": "Wersja robocza: tego tekstu nie sprawdził jeszcze prawnik."
+  },
+  "blog": {
+    "lead": "Nowości o Harmony i pomysły na naukę języka.",
+    "english": "Tego tekstu nie ma jeszcze po polsku, dlatego jest po angielsku.",
+    "back": "Wszystkie wpisy"
+  },
+  "changelog": {
+    "title": "Lista zmian",
+    "lead": "Co zmieniło się w każdej wersji Harmony."
   },
   "footer": {
     "label": "Więcej o Harmony",

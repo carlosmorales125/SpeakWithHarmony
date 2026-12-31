@@ -2,6 +2,7 @@
   {
     "tag_name": "v1.0.0",
     "html_url": "https://github.com/carlosmorales125/SpeakWithHarmony/releases/tag/v1.0.0",
+    "body": "The first version.\n\n- One\n- See [the download page](/download).\n\n<script>alert(1)</script>",
     "published_at": "2026-12-30T12:00:00Z",
     "assets": [
       {

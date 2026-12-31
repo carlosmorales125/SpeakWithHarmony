@@ -9,7 +9,8 @@
     "main": "Galvenā izvēlne",
     "download": "Lejupielādēt",
     "support": "Atbalstīt Harmony",
-    "language": "Valoda"
+    "language": "Valoda",
+    "blog": "Blogs"
   },
   "home": {
     "title": "Bezmaksas valodu skolotāja, ar kuru vari runāt aci pret aci.",
@@ -126,6 +127,15 @@
     "binding": "Noteicošais ir teksts angļu valodā.",
     "version": "Versijas datums: {{date}}",
     "draft": "Melnraksts: jurists šo tekstu vēl nav pārskatījis."
+  },
+  "blog": {
+    "lead": "Jaunumi par Harmony un idejas valodu apguvei.",
+    "english": "Šis teksts vēl nav pieejams latviešu valodā, tāpēc tas ir angļu valodā.",
+    "back": "Visi raksti"
+  },
+  "changelog": {
+    "title": "Izmaiņas",
+    "lead": "Kas mainījies katrā Harmony versijā."
   },
   "footer": {
     "label": "Vairāk par Harmony",

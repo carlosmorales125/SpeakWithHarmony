@@ -9,7 +9,8 @@
     "main": "Hauptmenü",
     "download": "Herunterladen",
     "support": "Harmony unterstützen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "blog": "Blog"
   },
   "home": {
     "title": "Eine kostenlose Sprachlehrerin, mit der du von Angesicht zu Angesicht sprechen kannst.",
@@ -126,6 +127,15 @@
     "binding": "Maßgeblich ist der englische Text.",
     "version": "Fassung vom {{date}}",
     "draft": "Entwurf: Dieser Text wurde noch nicht anwaltlich geprüft."
+  },
+  "blog": {
+    "lead": "Neues über Harmony und Ideen zum Sprachenlernen.",
+    "english": "Diesen Text gibt es noch nicht auf Deutsch, deshalb erscheint er auf Englisch.",
+    "back": "Alle Beiträge"
+  },
+  "changelog": {
+    "title": "Änderungen",
+    "lead": "Was sich in jeder Version von Harmony geändert hat."
   },
   "footer": {
     "label": "Mehr über Harmony",

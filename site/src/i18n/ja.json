@@ -9,7 +9,8 @@
     "main": "メインメニュー",
     "download": "ダウンロード",
     "support": "Harmonyを応援",
-    "language": "言語"
+    "language": "言語",
+    "blog": "ブログ"
   },
   "home": {
     "title": "顔を見ながら話せる、無料の語学の先生。",
@@ -126,6 +127,15 @@
     "binding": "正式な文書は英語版です。",
     "version": "{{date}}版",
     "draft": "下書き：この文書はまだ弁護士の確認を受けていません。"
+  },
+  "blog": {
+    "lead": "Harmonyのお知らせと、言語学習のヒント。",
+    "english": "この文章はまだ日本語になっていないため、英語で表示しています。",
+    "back": "記事一覧"
+  },
+  "changelog": {
+    "title": "変更履歴",
+    "lead": "Harmonyの各バージョンの変更点。"
   },
   "footer": {
     "label": "Harmonyの関連情報",

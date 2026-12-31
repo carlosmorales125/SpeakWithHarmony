@@ -9,7 +9,8 @@
     "main": "Főmenü",
     "download": "Letöltés",
     "support": "Harmony támogatása",
-    "language": "Nyelv"
+    "language": "Nyelv",
+    "blog": "Blog"
   },
   "home": {
     "title": "Ingyenes nyelvtanár, akivel szemtől szemben beszélgethetsz.",
@@ -126,6 +127,15 @@
     "binding": "Az angol szöveg az irányadó.",
     "version": "Változat dátuma: {{date}}",
     "draft": "Tervezet: ezt a szöveget jogász még nem nézte át."
+  },
+  "blog": {
+    "lead": "Hírek Harmonyról és ötletek a nyelvtanuláshoz.",
+    "english": "Ez a szöveg még nem érhető el magyarul, ezért angolul jelenik meg.",
+    "back": "Minden bejegyzés"
+  },
+  "changelog": {
+    "title": "Változások",
+    "lead": "Mi változott Harmony egyes verzióiban."
   },
   "footer": {
     "label": "Továbbiak Harmonyról",

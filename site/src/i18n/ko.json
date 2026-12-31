@@ -9,7 +9,8 @@
     "main": "주 메뉴",
     "download": "다운로드",
     "support": "Harmony 후원",
-    "language": "언어"
+    "language": "언어",
+    "blog": "블로그"
   },
   "home": {
     "title": "얼굴을 보며 대화하는 무료 언어 선생님.",
@@ -126,6 +127,15 @@
     "binding": "영어 원문이 우선해요.",
     "version": "{{date}} 버전",
     "draft": "초안: 아직 변호사가 검토하지 않은 문서예요."
+  },
+  "blog": {
+    "lead": "Harmony 소식과 언어 학습 아이디어.",
+    "english": "이 글은 아직 한국어로 제공되지 않아 영어로 표시돼요.",
+    "back": "모든 글"
+  },
+  "changelog": {
+    "title": "변경 내역",
+    "lead": "Harmony 버전별로 달라진 점."
   },
   "footer": {
     "label": "Harmony 더 알아보기",

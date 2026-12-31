@@ -9,7 +9,8 @@
     "main": "Menu utama",
     "download": "Unduh",
     "support": "Dukung Harmony",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "blog": "Blog"
   },
   "home": {
     "title": "Tutor bahasa gratis yang bisa kamu ajak bicara, tatap muka.",
@@ -126,6 +127,15 @@
     "binding": "Yang berlaku adalah teks bahasa Inggris.",
     "version": "Versi {{date}}",
     "draft": "Draf: teks ini belum ditinjau pengacara."
+  },
+  "blog": {
+    "lead": "Kabar tentang Harmony dan ide untuk belajar bahasa.",
+    "english": "Teks ini belum tersedia dalam bahasa Indonesia, jadi ditampilkan dalam bahasa Inggris.",
+    "back": "Semua artikel"
+  },
+  "changelog": {
+    "title": "Perubahan",
+    "lead": "Apa yang berubah di setiap versi Harmony."
   },
   "footer": {
     "label": "Lebih lanjut tentang Harmony",
