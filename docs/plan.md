@@ -81,12 +81,12 @@ The design for milestone 2 is in [conversation.md](conversation.md), for milesto
 
 ### Milestone 6, so far
 
-- **Built:** update checks on GitHub Releases, the agreement and privacy policy (drafts in `legal/`, accepted before anything goes online), the license list, "Delete everything", installers that sign themselves once the secrets exist, and a release workflow that a `v*` tag starts. It makes a draft: publishing is done by hand.
+- **Built:** update checks on GitHub Releases, the agreement and privacy policy (in `legal/`, accepted before anything goes online), the license list, "Delete everything", installers that sign themselves once the secrets exist, and a release workflow that a `v*` tag starts. It makes a draft: publishing is done by hand.
 - **No tray icon.** Alex has one because its job queue works in the background. Harmony does nothing while her window is closed.
 - **Interface in 31 languages.** It follows the language the learner speaks, and the computer's language before that. `tests/unit/locales.test.ts` checks that every translation is complete and made from the current English. After changing an English text, update all 30 others and run `node scripts/hash-locales.mjs`. AI wrote the translations: a native speaker of each language must read them, above all the agreement's checkbox, the email consent, and the Windows and macOS button names on the download page.
-- **Website** (`site/`): home, download, support, agreement and privacy, in 31 languages. `pnpm site:dev` shows it and `pnpm site:check` tests it. It goes online together with the first download, see [cloudflare.md](cloudflare.md). No blog, changelog or accessibility page so far.
+- **Website** (`site/`): home, download, support, agreement and privacy, in 31 languages. `pnpm site:dev` shows it and `pnpm site:check` tests it. It went online with version 1.0.0, see [cloudflare.md](cloudflare.md). No blog, changelog or accessibility page so far.
 - **Email API:** live, see [cloudflare.md](cloudflare.md).
-- **Still to do:** put the site online, publish version 1.0, and the checks by people listed under Risks.
+- **Version 1.0.0 is out** since 2026-12-30, and the website with it. Still to do: the checks by people listed under Risks.
 - **Voice license settled in the texts:** Supertonic's OpenRAIL-M asks for its use rules to be part of our agreement and for a copy of the license. Both are in. A test compares the rules word for word.
 
 ### What milestone 1 left
