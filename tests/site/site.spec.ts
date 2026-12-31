@@ -57,28 +57,33 @@ for (const code of ['en', 'ar', 'de']) {
   });
 }
 
-test('keeps the header tidy on a phone, in every language', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  for (const code of TAUGHT_LANGUAGES) {
+// One test per language: together they can take longer than one test may on a slow machine.
+for (const code of TAUGHT_LANGUAGES) {
+  test(`keeps the header tidy on a phone: ${code}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(at(code, '/'));
-    const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
-    const [brand, picker, menu] = [
-      await top('.brand'),
-      await top('.picker summary'),
-      await top('.site-header nav'),
-    ];
+    const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
+    const brand = await box('.brand');
+    const picker = await box('.picker summary');
+    const menu = await box('.site-header nav');
     // Her name and the language share a line, and the menu is below both.
-    expect(Math.abs(brand.y + brand.height / 2 - picker.y - picker.height / 2), code).toBeLessThan(4);
-    expect(menu.y, code).toBeGreaterThanOrEqual(Math.max(brand.y + brand.height, picker.y + picker.height));
+    expect(Math.abs(brand.y + brand.height / 2 - picker.y - picker.height / 2)).toBeLessThan(4);
+    expect(menu.y).toBeGreaterThanOrEqual(
+      Math.max(brand.y + brand.height, picker.y + picker.height),
+    );
     // No link breaks into two lines.
     for (const link of await page.locator('.site-header nav a').all()) {
-      expect((await link.boundingBox())!.height, code).toBeLessThan(50);
+      expect((await link.boundingBox())!.height).toBeLessThan(50);
     }
     await expect(page.locator('footer').getByRole('link', { name: 'Quanhex' })).toHaveAttribute(
       'href',
       'https://quanhex.com',
     );
-  }
+  });
+}
+
+test('fits the language list on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
   await page.locator('.picker summary').click();
   await expect(page.getByRole('link', { name: 'Français' })).toBeVisible();
