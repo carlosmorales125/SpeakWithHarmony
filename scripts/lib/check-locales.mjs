@@ -7,7 +7,15 @@ import { createHash } from 'node:crypto';
 export const hashOf = (text) => createHash('sha256').update(text).digest('hex').slice(0, 10);
 
 /** Names that stay as they are in every language. */
-const NAMES = ['Harmony', 'Quanhex LLC', 'OpenRouter', 'Ollama', 'LM Studio', 'SpeakWithHarmony'];
+const NAMES = [
+  'Harmony',
+  'Quanhex LLC',
+  'Quanhex',
+  'OpenRouter',
+  'Ollama',
+  'LM Studio',
+  'SpeakWithHarmony',
+];
 const placeholders = (text) => (text.match(/\{\{\w+\}\}/g) ?? []).sort().join(' ');
 
 export function flatten(value, path = '', out = new Map()) {

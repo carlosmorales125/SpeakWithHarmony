@@ -51,6 +51,35 @@ for (const code of ['en', 'ar', 'de']) {
   });
 }
 
+test('keeps the header tidy on a phone, in every language', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const code of TAUGHT_LANGUAGES) {
+    await page.goto(at(code, '/'));
+    const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
+    const [brand, picker, menu] = [
+      await top('.brand'),
+      await top('.picker summary'),
+      await top('.site-header nav'),
+    ];
+    // Her name and the language share a line, and the menu is below both.
+    expect(Math.abs(brand.y + brand.height / 2 - picker.y - picker.height / 2), code).toBeLessThan(4);
+    expect(menu.y, code).toBeGreaterThanOrEqual(Math.max(brand.y + brand.height, picker.y + picker.height));
+    // No link breaks into two lines.
+    for (const link of await page.locator('.site-header nav a').all()) {
+      expect((await link.boundingBox())!.height, code).toBeLessThan(50);
+    }
+    await expect(page.locator('footer').getByRole('link', { name: 'Quanhex' })).toHaveAttribute(
+      'href',
+      'https://quanhex.com',
+    );
+  }
+  await page.goto('/');
+  await page.locator('.picker summary').click();
+  await expect(page.getByRole('link', { name: 'Français' })).toBeVisible();
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(wide).toBeLessThanOrEqual(360);
+});
+
 test('remembers the language someone picked', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Language:').click();
