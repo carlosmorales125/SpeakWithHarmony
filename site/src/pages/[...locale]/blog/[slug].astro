@@ -1,0 +1,41 @@
+---
+import { TAUGHT_LANGUAGES } from '@shared/languages';
+import Base from '../../../layouts/Base.astro';
+import { translator } from '../../../i18n';
+import { localePath } from '../../../i18n/paths';
+import { postsFor, render } from '../../../lib/blog';
+
+export const getStaticPaths = () =>
+  TAUGHT_LANGUAGES.flatMap((code) =>
+    postsFor(code).map((post) => ({
+      params: { locale: code === 'en' ? undefined : code, slug: post.slug },
+      props: { code, post },
+    })),
+  );
+const { code, post } = Astro.props;
+const i18n = translator(code);
+const { t } = i18n;
+---
+
+<Base
+  i18n={i18n}
+  path={`/blog/${post.slug}`}
+  title={post.title}
+  description={post.description}
+  writtenIn={post.languages}
+>
+  <article class="wrap page">
+    <p><a href={localePath(code, '/blog')}>{t('blog.back')}</a></p>
+    {post.language !== code && <p class="note">{t('blog.english')}</p>}
+    <h1 lang={post.language} dir="auto">{post.title}</h1>
+    <p class="soft">
+      {post.author}, <time datetime={post.date}>{i18n.date(post.date)}</time>
+    </p>
+    <div
+      class="legal"
+      lang={post.language}
+      dir={post.language === 'ar' ? 'rtl' : 'ltr'}
+      set:html={render(post.body, code)}
+    />
+  </article>
+</Base>

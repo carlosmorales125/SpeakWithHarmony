@@ -21,6 +21,8 @@ export interface Release {
   version: string;
   date: string;
   url: string;
+  /** Markdown, written on GitHub when the version is published. */
+  notes: string;
   downloads: Download[];
 }
 
@@ -40,6 +42,7 @@ const releaseSchema = (value: unknown) => {
     prerelease?: unknown;
     published_at?: unknown;
     html_url?: unknown;
+    body?: unknown;
     assets?: { name?: unknown; size?: unknown; browser_download_url?: unknown }[];
   };
   if (typeof release.tag_name !== 'string' || typeof release.html_url !== 'string') return null;
@@ -49,6 +52,7 @@ const releaseSchema = (value: unknown) => {
     tag: release.tag_name,
     date: release.published_at,
     url: release.html_url,
+    notes: typeof release.body === 'string' ? release.body : '',
     assets: (Array.isArray(release.assets) ? release.assets : []).flatMap((asset) =>
       typeof asset.name === 'string' &&
       typeof asset.size === 'number' &&
@@ -96,6 +100,7 @@ export async function readReleases(source: Source = {}): Promise<Release[]> {
         version: release.tag.replace(/^v/, ''),
         date: release.date,
         url: release.url,
+        notes: release.notes,
         downloads,
       };
     });

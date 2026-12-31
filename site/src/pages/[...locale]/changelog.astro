@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { translator } from '../../i18n';
+import { languagePaths } from '../../i18n/paths';
+import { render } from '../../lib/blog';
+import { releases } from '../../lib/releases';
+
+export const getStaticPaths = languagePaths;
+const { code } = Astro.props;
+const i18n = translator(code);
+const { t } = i18n;
+const all = await releases();
+---
+
+<Base i18n={i18n} path="/changelog" title={t('changelog.title')} description={t('changelog.lead')}>
+  <article class="wrap page">
+    <h1>{t('changelog.title')}</h1>
+    <p class="lead">{t('changelog.lead')}</p>
+    {all.length === 0 && <p class="note">{t('download.none')}</p>}
+    {all.length > 0 && code !== 'en' && <p class="note">{t('blog.english')}</p>}
+    {
+      all.map(({ version, date, url, notes }) => (
+        <section class="release">
+          <h2>
+            <a href={url}>{t('download.version', { version, date: i18n.date(date) })}</a>
+          </h2>
+          <div class="legal" lang="en" dir="ltr" set:html={render(notes, code)} />
+        </section>
+      ))
+    }
+  </article>
+</Base>

@@ -9,7 +9,8 @@
     "main": "Peamenüü",
     "download": "Laadi alla",
     "support": "Toeta Harmonyt",
-    "language": "Keel"
+    "language": "Keel",
+    "blog": "Blogi"
   },
   "home": {
     "title": "Tasuta keeleõpetaja, kellega saad silmast silma rääkida.",
@@ -126,6 +127,15 @@
     "binding": "Määrav on ingliskeelne tekst.",
     "version": "Versiooni kuupäev: {{date}}",
     "draft": "Mustand: jurist pole seda teksti veel üle vaadanud."
+  },
+  "blog": {
+    "lead": "Uudised Harmony kohta ja mõtteid keeleõppeks.",
+    "english": "Seda teksti ei ole veel eesti keeles, seepärast on see inglise keeles.",
+    "back": "Kõik postitused"
+  },
+  "changelog": {
+    "title": "Muudatused",
+    "lead": "Mis on igas Harmony versioonis muutunud."
   },
   "footer": {
     "label": "Rohkem Harmonyst",

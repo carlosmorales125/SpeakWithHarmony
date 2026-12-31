@@ -9,7 +9,8 @@
     "main": "Hoofdmenu",
     "download": "Downloaden",
     "support": "Harmony steunen",
-    "language": "Taal"
+    "language": "Taal",
+    "blog": "Blog"
   },
   "home": {
     "title": "Een gratis taaldocente met wie je kunt praten, van gezicht tot gezicht.",
@@ -126,6 +127,15 @@
     "binding": "De Engelse tekst is bindend.",
     "version": "Versie van {{date}}",
     "draft": "Concept: deze tekst is nog niet door een jurist beoordeeld."
+  },
+  "blog": {
+    "lead": "Nieuws over Harmony en ideeën om een taal te leren.",
+    "english": "Deze tekst is er nog niet in het Nederlands en staat hier daarom in het Engels.",
+    "back": "Alle berichten"
+  },
+  "changelog": {
+    "title": "Wijzigingen",
+    "lead": "Wat er in elke versie van Harmony is veranderd."
   },
   "footer": {
     "label": "Meer over Harmony",

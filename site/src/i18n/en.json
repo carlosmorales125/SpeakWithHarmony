@@ -9,7 +9,8 @@
     "main": "Main menu",
     "download": "Download",
     "support": "Support Harmony",
-    "language": "Language"
+    "language": "Language",
+    "blog": "Blog"
   },
   "home": {
     "title": "A free language tutor you can talk to, face to face.",
@@ -126,6 +127,15 @@
     "binding": "The English text is the one that counts.",
     "version": "Version of {{date}}",
     "draft": "Draft: a lawyer hasn’t reviewed this text yet."
+  },
+  "blog": {
+    "lead": "News about Harmony, and ideas for learning a language.",
+    "english": "This text isn’t available in your language yet, so it’s shown in English.",
+    "back": "All posts"
+  },
+  "changelog": {
+    "title": "Changelog",
+    "lead": "What changed in each version of Harmony."
   },
   "footer": {
     "label": "More about Harmony",

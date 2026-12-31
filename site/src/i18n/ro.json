@@ -9,7 +9,8 @@
     "main": "Meniu principal",
     "download": "Descarcă",
     "support": "Susține-o pe Harmony",
-    "language": "Limbă"
+    "language": "Limbă",
+    "blog": "Blog"
   },
   "home": {
     "title": "O profesoară de limbi gratuită cu care poți vorbi, față în față.",
@@ -126,6 +127,15 @@
     "binding": "Textul în engleză este cel valabil.",
     "version": "Versiunea din {{date}}",
     "draft": "Ciornă: un avocat nu a verificat încă acest text."
+  },
+  "blog": {
+    "lead": "Noutăți despre Harmony și idei pentru învățarea unei limbi.",
+    "english": "Acest text nu este încă disponibil în română, așa că apare în engleză.",
+    "back": "Toate articolele"
+  },
+  "changelog": {
+    "title": "Modificări",
+    "lead": "Ce s-a schimbat în fiecare versiune Harmony."
   },
   "footer": {
     "label": "Mai multe despre Harmony",

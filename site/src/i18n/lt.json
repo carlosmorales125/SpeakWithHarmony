@@ -9,7 +9,8 @@
     "main": "Pagrindinis meniu",
     "download": "Atsisiųsti",
     "support": "Paremti Harmony",
-    "language": "Kalba"
+    "language": "Kalba",
+    "blog": "Tinklaraštis"
   },
   "home": {
     "title": "Nemokama kalbų mokytoja, su kuria galite kalbėtis akis į akį.",
@@ -126,6 +127,15 @@
     "binding": "Galioja tekstas anglų kalba.",
     "version": "Versijos data: {{date}}",
     "draft": "Juodraštis: teisininkas šio teksto dar neperžiūrėjo."
+  },
+  "blog": {
+    "lead": "Naujienos apie „Harmony“ ir idėjos, kaip mokytis kalbos.",
+    "english": "Šio teksto lietuvių kalba dar nėra, todėl jis rodomas anglų kalba.",
+    "back": "Visi įrašai"
+  },
+  "changelog": {
+    "title": "Pakeitimai",
+    "lead": "Kas pasikeitė kiekvienoje „Harmony“ versijoje."
   },
   "footer": {
     "label": "Daugiau apie Harmony",

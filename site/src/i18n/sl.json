@@ -9,7 +9,8 @@
     "main": "Glavni meni",
     "download": "Prenesi",
     "support": "Podpri Harmony",
-    "language": "Jezik"
+    "language": "Jezik",
+    "blog": "Blog"
   },
   "home": {
     "title": "Brezplačna učiteljica jezikov, s katero se pogovarjaš iz oči v oči.",
@@ -126,6 +127,15 @@
     "binding": "Zavezujoče je angleško besedilo.",
     "version": "Različica z dne {{date}}",
     "draft": "Osnutek: tega besedila še ni pregledal pravnik."
+  },
+  "blog": {
+    "lead": "Novice o Harmony in zamisli za učenje jezika.",
+    "english": "To besedilo še ni na voljo v slovenščini, zato je prikazano v angleščini.",
+    "back": "Vse objave"
+  },
+  "changelog": {
+    "title": "Spremembe",
+    "lead": "Kaj se je spremenilo v posamezni različici Harmony."
   },
   "footer": {
     "label": "Več o Harmony",

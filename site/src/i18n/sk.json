@@ -9,7 +9,8 @@
     "main": "Hlavná ponuka",
     "download": "Stiahnuť",
     "support": "Podporiť Harmony",
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "blog": "Blog"
   },
   "home": {
     "title": "Bezplatná lektorka jazykov, s ktorou sa rozprávaš tvárou v tvár.",
@@ -126,6 +127,15 @@
     "binding": "Záväzné je anglické znenie.",
     "version": "Verzia zo dňa {{date}}",
     "draft": "Návrh: tento text zatiaľ neskontroloval právnik."
+  },
+  "blog": {
+    "lead": "Novinky o Harmony a nápady, ako sa učiť jazyk.",
+    "english": "Tento text zatiaľ nie je v slovenčine, preto je zobrazený v angličtine.",
+    "back": "Všetky články"
+  },
+  "changelog": {
+    "title": "Zoznam zmien",
+    "lead": "Čo sa zmenilo v každej verzii Harmony."
   },
   "footer": {
     "label": "Viac o Harmony",
